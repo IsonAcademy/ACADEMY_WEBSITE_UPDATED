@@ -1,0 +1,992 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Management Primavera – Ison Academy</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background:#f8f9fa;
+}
+
+/* NAVBAR */
+.navbar{
+  background:white;
+  box-shadow:0 2px 10px rgba(0,0,0,0.08);
+  padding:20px 50px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1000;
+}
+
+.navbar-brand img{
+  width:120px;
+}
+
+.nav-links{
+  display:flex;
+  gap:30px;
+  align-items:center;
+}
+
+.nav-links a{
+  color:#2d3748;
+  text-decoration:none;
+  font-weight:600;
+  font-size:16px;
+  transition:all 0.3s ease;
+  position:relative;
+}
+
+.nav-links a:hover{
+  color:#154ba8;
+}
+
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  bottom:-5px;
+  left:0;
+  width:0;
+  height:2px;
+  background:#154ba8;
+  transition:width 0.3s ease;
+}
+
+.nav-links a:hover::after{
+  width:100%;
+}
+
+.menu-toggle{
+  display:none;
+  cursor:pointer;
+  font-size:28px;
+  color:#2d3748;
+  transition:0.3s;
+  user-select:none;
+}
+
+.menu-toggle.active{
+  color:#154ba8;
+}
+
+/* HERO SECTION WITH BACKGROUND IMAGE */
+.course-hero{
+  position:relative;
+  overflow:hidden;
+  padding:120px 0 80px;
+  margin-top:70px;
+  background:linear-gradient(135deg, rgba(21,75,168,0.9), rgba(13,58,122,0.85)), url("{% static 'img/arc2.jpeg' %}") center/cover no-repeat;
+  min-height:550px;
+  display:flex;
+  align-items:center;
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 40px;
+  color:white;
+}
+
+.hero-content h1{
+  font-size:58px;
+  font-weight:900;
+  margin-bottom:25px;
+  text-shadow:2px 2px 4px rgba(0,0,0,0.3);
+  background:linear-gradient(to right, #fff, #ffd700);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.hero-content p{
+  font-size:20px;
+  line-height:1.7;
+  margin-bottom:35px;
+  max-width:850px;
+}
+
+.course-meta-box{
+  display:inline-block;
+  background:linear-gradient(135deg, rgba(251,55,47,0.25), rgba(255,215,0,0.2));
+  backdrop-filter:blur(15px);
+  padding:30px 40px;
+  border-radius:20px;
+  border:2px solid rgba(255,255,255,0.4);
+  box-shadow:0 10px 40px rgba(0,0,0,0.2);
+}
+
+.meta-item{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-bottom:15px;
+}
+
+.meta-item:last-child{
+  margin-bottom:0;
+}
+
+.meta-icon{
+  font-size:26px;
+  background:rgba(255,255,255,0.2);
+  padding:8px 12px;
+  border-radius:10px;
+}
+
+.meta-text{
+  font-size:18px;
+  font-weight:600;
+}
+
+/* COURSE DETAILS SECTION */
+.course-details-section{
+  padding:80px 40px;
+  background:linear-gradient(135deg, #fff 0%, #f0f4ff 100%);
+}
+
+.details-container{
+  max-width:1200px;
+  margin:0 auto;
+  display:flex;
+  gap:60px;
+  align-items:flex-start;
+}
+
+.course-description{
+  flex:1;
+}
+
+.course-description h2{
+  font-size:44px;
+  font-weight:900;
+  background:linear-gradient(135deg, #154ba8 0%, #fb372f 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:30px;
+}
+
+.course-description p{
+  font-size:18px;
+  line-height:1.9;
+  color:#4a5568;
+  margin-bottom:25px;
+  text-align:justify;
+}
+
+/* ENQUIRY FORM */
+.enquiry-form-box{
+  flex:0 0 420px;
+  background:linear-gradient(135deg, #fb372f 0%, #ff6b47 100%);
+  padding:40px;
+  border-radius:20px;
+  box-shadow:0 10px 40px rgba(251,55,47,0.3);
+  position:sticky;
+  top:100px;
+}
+
+.enquiry-form-box h3{
+  font-size:30px;
+  font-weight:800;
+  color:white;
+  margin-bottom:25px;
+  text-align:center;
+}
+
+.form-group{
+  margin-bottom:20px;
+}
+
+.form-control{
+  width:100%;
+  padding:15px;
+  font-size:16px;
+  border:2px solid rgba(255,255,255,0.5);
+  border-radius:10px;
+  transition:all 0.3s ease;
+  background:rgba(255,255,255,0.95);
+}
+
+.form-control:focus{
+  border-color:#ffd700;
+  box-shadow:0 0 0 3px rgba(255,215,0,0.3);
+  outline:none;
+}
+
+.submit-btn{
+  width:100%;
+  padding:16px;
+  background:#154ba8;
+  color:white;
+  border:none;
+  font-size:18px;
+  font-weight:700;
+  border-radius:10px;
+  cursor:pointer;
+  transition:all 0.3s ease;
+}
+
+.submit-btn:hover{
+  background:#0d3a7a;
+  transform:translateY(-2px);
+  box-shadow:0 10px 30px rgba(21,75,168,0.5);
+}
+
+/* TRAINING MODE SECTION */
+.training-mode-section{
+  padding:60px 40px;
+  background:#fff;
+}
+
+.training-container{
+  max-width:1200px;
+  margin:0 auto;
+}
+
+.section-title{
+  text-align:center;
+  font-size:44px;
+  font-weight:900;
+  background:linear-gradient(135deg, #154ba8 0%, #fb372f 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:50px;
+}
+
+.training-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+  gap:25px;
+}
+
+.training-card{
+  background:linear-gradient(135deg, #154ba8 0%, #0d3a7a 100%);
+  padding:30px 25px;
+  border-radius:15px;
+  text-align:center;
+  color:white;
+  transition:all 0.3s ease;
+  box-shadow:0 5px 20px rgba(21,75,168,0.2);
+}
+
+.training-card:hover{
+  transform:translateY(-8px) scale(1.03);
+  box-shadow:0 15px 40px rgba(21,75,168,0.4);
+}
+
+.training-icon{
+  font-size:40px;
+  margin-bottom:15px;
+}
+
+.training-card h4{
+  font-size:18px;
+  font-weight:700;
+  margin:0;
+}
+
+/* KEY AREAS SECTION */
+.key-areas-section{
+  padding:80px 40px;
+  background:linear-gradient(135deg, #f0f4ff 0%, #fff 100%);
+}
+
+.key-areas-container{
+  max-width:1200px;
+  margin:0 auto;
+}
+
+.areas-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(380px, 1fr));
+  gap:35px;
+}
+
+.area-card{
+  background:white;
+  padding:35px 30px;
+  border-radius:20px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.1);
+  transition:all 0.4s ease;
+  border-top:6px solid #fb372f;
+  position:relative;
+  overflow:hidden;
+}
+
+.area-card::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:6px;
+  background:linear-gradient(90deg, #154ba8, #ffd700);
+  transition:left 0.4s ease;
+}
+
+.area-card:hover::before{
+  left:0;
+}
+
+.area-card:hover{
+  transform:translateY(-12px) rotate(1deg);
+  box-shadow:0 20px 50px rgba(0,0,0,0.15);
+}
+
+.area-card h3{
+  font-size:24px;
+  font-weight:800;
+  color:#154ba8;
+  margin-bottom:20px;
+  position:relative;
+  padding-bottom:10px;
+}
+
+.area-card h3::after{
+  content:'';
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:50px;
+  height:3px;
+  background:#fb372f;
+}
+
+.area-card p{
+  font-size:16px;
+  color:#4a5568;
+  line-height:1.8;
+  margin:0;
+}
+
+/* HIGHLIGHTS SECTION */
+.highlights-section{
+  padding:80px 40px;
+  background:linear-gradient(135deg, #fb372f 0%, #ff6b47 100%);
+  color:white;
+}
+
+.highlights-container{
+  max-width:1200px;
+  margin:0 auto;
+}
+
+.highlights-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  gap:30px;
+}
+
+.highlight-item{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(10px);
+  padding:30px 25px;
+  border-radius:15px;
+  border:2px solid rgba(255,255,255,0.3);
+  transition:all 0.3s ease;
+  text-align:center;
+}
+
+.highlight-item:hover{
+  background:rgba(255,255,255,0.25);
+  transform:scale(1.05);
+}
+
+.highlight-icon{
+  font-size:45px;
+  margin-bottom:15px;
+}
+
+.highlight-item h4{
+  font-size:18px;
+  font-weight:700;
+  margin:0;
+}
+
+/* CAREER SECTION */
+.career-section{
+  padding:80px 40px;
+  background:#fff;
+}
+
+.career-container{
+  max-width:1200px;
+  margin:0 auto;
+}
+
+.career-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+  gap:30px;
+  margin-top:50px;
+}
+
+.career-card{
+  background:linear-gradient(135deg, #f0f4ff 0%, #fff 100%);
+  padding:30px;
+  border-radius:15px;
+  border-left:5px solid #154ba8;
+  box-shadow:0 5px 20px rgba(0,0,0,0.08);
+  transition:all 0.3s ease;
+}
+
+.career-card:hover{
+  border-left-color:#ffd700;
+  transform:translateX(10px);
+  box-shadow:0 10px 35px rgba(0,0,0,0.12);
+}
+
+.career-card h4{
+  font-size:20px;
+  font-weight:700;
+  color:#154ba8;
+  margin-bottom:10px;
+}
+
+.career-card p{
+  font-size:15px;
+  color:#4a5568;
+  margin:0;
+}
+
+/* FOOTER */
+footer{
+  background:#154ba8;
+  color:white;
+  padding:30px 20px;
+  text-align:center;
+  font-size:16px;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:768px){
+  .navbar{
+    padding:15px 20px;
+  }
+
+  .nav-links{
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    background:white;
+    display:grid;
+    grid-template-columns:repeat(6, 1fr);
+    grid-template-rows:repeat(2, auto);
+    gap:0;
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transform:translateY(-10px);
+    transition:max-height 0.5s ease, opacity 0.4s ease, transform 0.4s ease;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    z-index:999;
+  }
+
+  .nav-links.active{
+    max-height:400px;
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  .nav-links a{
+    display:block;
+    padding:20px 15px;
+    text-align:center;
+    position:relative;
+  }
+
+  .nav-links a::after{
+    content:'';
+    position:absolute;
+    bottom:8px;
+    left:50%;
+    transform:translateX(-50%);
+    width:40px;
+    height:2px;
+    background:rgba(21,75,168,0.2);
+  }
+
+  .nav-links a:nth-child(1){
+    grid-column:1 / 3;
+    grid-row:1;
+  }
+
+  .nav-links a:nth-child(2){
+    grid-column:3 / 5;
+    grid-row:1;
+  }
+
+  .nav-links a:nth-child(3){
+    grid-column:5 / 7;
+    grid-row:1;
+  }
+
+  .nav-links a:nth-child(4){
+    grid-column:2 / 4;
+    grid-row:2;
+  }
+
+  .nav-links a:nth-child(5){
+    grid-column:4 / 6;
+    grid-row:2;
+  }
+
+  .nav-links a:hover{
+    color:#ffd700;
+  }
+
+  .menu-toggle{
+    display:block;
+    transition:0.4s;
+  }
+
+  .menu-toggle.active{
+    transform:rotate(90deg);
+  }
+
+  .hero-content h1{
+    font-size:36px;
+  }
+
+  .hero-content p{
+    font-size:18px;
+  }
+
+  .details-container{
+    flex-direction:column;
+  }
+
+  .enquiry-form-box{
+    flex:0 0 auto;
+    width:100%;
+    position:relative;
+    top:0;
+  }
+
+  .areas-grid{
+    grid-template-columns:1fr;
+  }
+
+  .course-description h2{
+    font-size:32px;
+  }
+
+  .training-grid{
+    grid-template-columns:1fr;
+  }
+
+  .career-grid{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="navbar-brand" href="../">
+    <img src="{% static '/img/isonpnglogo.png' %}" alt="Ison Academy">
+  </a>
+  
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  
+  <div class="nav-links" id="navMenu">
+    <a href="../">Home</a>
+    <a href="../courses">Courses</a>
+    <a href="../gallery">Gallery</a>
+    <a href="../about">About Us</a>
+    <a href="../contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="course-hero">
+  <div class="hero-content">
+    <h1>Project Management – Primavera</h1>
+<p>
+Project Management – Primavera is an industry-oriented course that trains learners in professional project planning,
+ scheduling, monitoring, and control using Primavera software. </p>
+
+
+    
+    <div class="course-meta-box">
+      <div class="meta-item">
+        <span class="meta-icon">⏱️</span>
+        <span class="meta-text">Duration: 2 - 3 Months</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-icon">📚</span>
+        <span class="meta-text">60 - 90 Training Hours</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-icon">🎓</span>
+        <span class="meta-text">Professional Certificate</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSE DETAILS SECTION -->
+<section class="course-details-section">
+  <div class="details-container">
+    
+    <div class="course-description">
+      <h2>About the Course</h2>
+        <p>Project Management – Primavera is a professional, industry-oriented training program designed to equip learners with the skills required for effective project planning, scheduling, monitoring, and control using Primavera software. The course introduces systematic project management methodologies that are widely adopted across engineering and infrastructure-driven industries.</p>
+        <p>The curriculum focuses on practical project management techniques used in sectors such as construction, infrastructure, oil & gas, manufacturing, and engineering. Learners are trained to develop project schedules, track progress, manage dependencies, and generate reports that support informed decision-making throughout the project lifecycle.</p> 
+        <p>The program emphasizes hands-on experience in managing project timelines, resources, costs, and risks using real-world project scenarios. By aligning with global project management standards, the course prepares learners to deliver projects efficiently, improve coordination, and take on roles such as planning engineer, project coordinator, or Primavera scheduler.</p>
+
+    <!-- ENQUIRY FORM -->
+    <div class="enquiry-form-box">
+      <h3>Enquire Now</h3>
+      <form id="enquiryForm">
+        <div class="form-group">
+          <input type="text" id="name" class="form-control" placeholder="Your Name" required>
+        </div>
+        <div class="form-group">
+          <input type="email" id="email" class="form-control" placeholder="Your Email" required>
+        </div>
+        <div class="form-group">
+          <input type="tel" id="phone" class="form-control" placeholder="Phone Number" required>
+        </div>
+        <div class="form-group">
+          <textarea id="message" class="form-control" rows="4" placeholder="Your Message"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Submit Enquiry</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- TRAINING MODE SECTION -->
+<section class="training-mode-section">
+  <div class="training-container">
+    <h2 class="section-title">Training Modes</h2>
+    <div class="training-grid">
+
+      <div class="training-card">
+        <div class="training-icon">🏫</div>
+        <h4>Classroom Training</h4>
+      </div>
+
+      <div class="training-card">
+        <div class="training-icon">💻</div>
+        <h4>Online Live Instructor-Led Sessions</h4>
+      </div>
+
+      <div class="training-card">
+        <div class="training-icon">🔄</div>
+        <h4>Hybrid Mode (Classroom + Online)</h4>
+      </div>
+
+      <div class="training-card">
+        <div class="training-icon">🧪</div>
+        <h4>Practical Lab Sessions</h4>
+      </div>
+
+      <div class="training-card">
+        <div class="training-icon">🚀</div>
+        <h4>Real-Time Project Case Studies</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY AREAS SECTION -->
+<section class="key-areas-section">
+  <div class="key-areas-container">
+    <h2 class="section-title">Key Areas of Training</h2>
+    
+    <div class="areas-grid">
+
+      <div class="area-card">
+        <h3>Introduction to Project Management Concepts</h3>
+        <p>Project lifecycle, roles and responsibilities, planning techniques, and control methods.</p>
+      </div>
+
+      <div class="area-card">
+        <h3>Primavera Interface & Project Setup</h3>
+        <p>Navigation, enterprise project structure (EPS), OBS, and project creation.</p>
+      </div>
+
+      <div class="area-card">
+        <h3>Work Breakdown Structure (WBS)</h3>
+        <p>Creating, organizing, and managing WBS for effective project planning.</p>
+      </div>
+
+      <div class="area-card">
+        <h3>Activity Creation & Scheduling</h3>
+        <p>Defining activities, relationships, constraints, calendars, and scheduling logic.</p>
+      </div>
+
+      <div class="area-card">
+        <h3>Resource Planning & Allocation</h3>
+        <p>Assigning labor, materials, and equipment with optimization techniques.</p>
+      </div>
+
+      <div class="area-card">
+        <h3>Cost Management & Budget Control</h3>
+        <p>Budget creation, cost loading, expense tracking, and cash flow analysis.</p>
+      </div>
+
+      <div class="area-card">
+        <h3>Baseline, Tracking & Project Updating</h3>
+        <p>Baseline creation, progress updating, and performance comparison.</p>
+      </div>
+
+      <div class="area-card">
+        <h3>Project Monitoring & Reporting</h3>
+        <p>Progress reports, S-curves, earned value analysis, and dashboards.</p>
+      </div>
+
+      <div class="area-card">
+        <h3>Risk Management & Delay Analysis</h3>
+        <p>Risk identification, delay analysis, and recovery scheduling techniques.</p>
+      </div>
+
+      <div class="area-card">
+        <h3>Integration with Other Project Tools</h3>
+        <p>Coordination with engineering, planning, and construction workflows.</p>
+      </div>
+
+      <div class="area-card">
+        <h3>Practical Industry-Based Projects</h3>
+        <p>Real-world construction and infrastructure project simulations.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHTS SECTION -->
+<section class="highlights-section">
+  <div class="highlights-container">
+    <h2 class="section-title" style="color:white;">Course Highlights</h2>
+    <div class="highlights-grid">
+
+      <div class="highlight-item">
+        <div class="highlight-icon">🎯</div>
+        <h4>Industry-Relevant & Job-Oriented Curriculum</h4>
+      </div>
+
+      <div class="highlight-item">
+        <div class="highlight-icon">🛠️</div>
+        <h4>Hands-on Training with Primavera Software</h4>
+      </div>
+
+      <div class="highlight-item">
+        <div class="highlight-icon">📅</div>
+        <h4>Real-World Project Planning & Scheduling Exercises</h4>
+      </div>
+
+      <div class="highlight-item">
+        <div class="highlight-icon">🏗️</div>
+        <h4>Strong Focus on Construction & Infrastructure Projects</h4>
+      </div>
+
+      <div class="highlight-item">
+        <div class="highlight-icon">📊</div>
+        <h4>Improved Project Control & Decision-Making Skills</h4>
+      </div>
+
+      <div class="highlight-item">
+        <div class="highlight-icon">👨‍🏫</div>
+        <h4>Expert Trainers with Industry Experience</h4>
+      </div>
+
+      <div class="highlight-item">
+        <div class="highlight-icon">🎓</div>
+        <h4>Certification upon Successful Completion</h4>
+      </div>
+
+      <div class="highlight-item">
+        <div class="highlight-icon">🧑‍💼</div>
+        <h4>Career Guidance & Interview Preparation Support</h4>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<!-- CAREER OPPORTUNITIES SECTION -->
+<section class="career-section">
+  <div class="career-container">
+
+    <!-- Future Scope -->
+    <h2 class="section-title">Future Scope & Career Opportunities</h2>
+
+    <p style="text-align:center; font-size:18px; color:#4a5568; max-width:900px; margin:0 auto 40px;">
+      Project planning and control professionals trained in Primavera are in high demand across construction,
+      infrastructure, oil & gas, manufacturing, and industrial projects. This course prepares learners for
+      critical planning and scheduling roles in large-scale projects.
+    </p>
+
+    <div class="career-grid">
+      <div class="career-card">
+        <h4>Project Planner / Scheduler</h4>
+        <p>Develop project schedules, timelines, and planning strategies using Primavera.</p>
+      </div>
+
+      <div class="career-card">
+        <h4>Planning Engineer</h4>
+        <p>Plan, monitor, and control construction activities to ensure timely project delivery.</p>
+      </div>
+
+      <div class="career-card">
+        <h4>Project Control Engineer</h4>
+        <p>Track project progress, costs, and performance using planning and control tools.</p>
+      </div>
+
+      <div class="career-card">
+        <h4>Primavera Consultant</h4>
+        <p>Implement Primavera solutions and planning systems for organizations and projects.</p>
+      </div>
+
+      <div class="career-card">
+        <h4>Construction Project Coordinator</h4>
+        <p>Coordinate planning activities between site teams, engineers, and management.</p>
+      </div>
+
+      <div class="career-card">
+        <h4>Infrastructure Project Planner</h4>
+        <p>Plan and manage infrastructure projects such as roads, bridges, metros, and airports.</p>
+      </div>
+
+      <div class="career-card">
+        <h4>Freelance Planning Consultant</h4>
+        <p>Provide independent project planning and scheduling services to multiple clients.</p>
+      </div>
+    </div>
+
+    <p style="text-align:center; font-size:17px; color:#4a5568; max-width:950px; margin:40px auto 60px;">
+      With the rapid growth of large-scale infrastructure, real estate, and industrial developments,
+      Primavera-skilled professionals enjoy strong career prospects in India and internationally.
+    </p>
+
+    <!-- Who Can Join -->
+    <h2 class="section-title">Who Can Join</h2>
+
+    <div class="career-grid">
+      <div class="career-card">
+        <h4>Civil, Mechanical & Electrical Engineering Students</h4>
+      </div>
+      <div class="career-card">
+        <h4>Architecture & Construction Management Students</h4>
+      </div>
+      <div class="career-card">
+        <h4>Working Engineers & Site Professionals</h4>
+      </div>
+      <div class="career-card">
+        <h4>Project Coordinators & Supervisors</h4>
+      </div>
+      <div class="career-card">
+        <h4>Planning & Scheduling Professionals</h4>
+      </div>
+      <div class="career-card">
+        <h4>Freelancers & Consultants</h4>
+      </div>
+      <div class="career-card">
+        <h4>Anyone Interested in Project Planning & Management</h4>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  © 2025 Ison Academy. All Rights Reserved.
+</footer>
+
+<script>
+function toggleMenu() {
+  const menu = document.getElementById("navMenu");
+  const icon = document.querySelector(".menu-toggle");
+
+  menu.classList.toggle("active");
+  icon.classList.toggle("active");
+
+  icon.innerHTML = menu.classList.contains("active") ? "✖" : "☰";
+}
+
+// Close menu when clicking outside
+document.addEventListener('click', function(event) {
+  const navMenu = document.getElementById('navMenu');
+  const menuToggle = document.querySelector('.menu-toggle');
+  
+  if (!navMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+    navMenu.classList.remove('active');
+    menuToggle.classList.remove('active');
+    menuToggle.innerHTML = "☰";
+  }
+});
+
+// Close menu when clicking on a link
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', function() {
+    const navMenu = document.getElementById('navMenu');
+    const menuToggle = document.querySelector('.menu-toggle');
+    
+    navMenu.classList.remove('active');
+    menuToggle.classList.remove('active');
+    menuToggle.innerHTML = "☰";
+  });
+});
+
+// Form submission
+document.getElementById("enquiryForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let phone = document.getElementById("phone").value;
+  let message = document.getElementById("message").value;
+
+  let whatsappMessage = `New Enquiry - Architecture Design with AI:
+Name: ${name}
+Email: ${email}
+Phone: ${phone}
+Message: ${message}`;
+
+  let whatsappNumber = "917012707099";
+  let url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+  window.open(url, "_blank");
+});
+</script>
+
+</body>
+</html>

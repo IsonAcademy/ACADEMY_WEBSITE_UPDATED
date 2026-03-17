@@ -1,0 +1,670 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Diploma in Interior Designing – Ison Academy</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background:#f8f9fa;
+}
+
+/* NAVBAR */
+.navbar{
+  background:white;
+  box-shadow:0 2px 10px rgba(0,0,0,0.08);
+  padding:20px 50px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1000;
+}
+
+.navbar-brand img{
+  width:120px;
+}
+
+.nav-links{
+  display:flex;
+  gap:30px;
+  align-items:center;
+}
+
+.nav-links a{
+  color:#2d3748;
+  text-decoration:none;
+  font-weight:600;
+  font-size:16px;
+  transition:all 0.3s ease;
+  position:relative;
+}
+
+.nav-links a:hover{
+  color:#154ba8;
+}
+
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  bottom:-5px;
+  left:0;
+  width:0;
+  height:2px;
+  background:#154ba8;
+  transition:width 0.3s ease;
+}
+
+.nav-links a:hover::after{
+  width:100%;
+}
+
+.menu-toggle{
+  display:none;
+  cursor:pointer;
+  font-size:28px;
+  color:#2d3748;
+  transition:0.3s;
+  user-select:none;
+}
+
+.menu-toggle.active{
+  color:#154ba8;
+}
+
+/* HERO SECTION WITH BACKGROUND IMAGE */
+.course-hero{
+  position:relative;
+  overflow:hidden;
+  padding:120px 0 80px;
+  margin-top:70px;
+  background:linear-gradient(rgba(0, 106, 255, 0.604), rgba(255, 1, 1, 0.593)), url("{% static 'img/stddim.jpg' %}") center/cover no-repeat;
+  min-height:500px;
+  display:flex;
+  align-items:center;
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 40px;
+  color:white;
+}
+
+.hero-content h1{
+  font-size:56px;
+  font-weight:900;
+  margin-bottom:20px;
+  text-shadow:2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero-content p{
+  font-size:20px;
+  line-height:1.7;
+  margin-bottom:30px;
+  max-width:800px;
+}
+
+.course-meta-box{
+  display:inline-block;
+  background:rgba(255,255,255,0.2);
+  backdrop-filter:blur(10px);
+  padding:25px 35px;
+  border-radius:15px;
+  border:1px solid rgba(255,255,255,0.3);
+}
+
+.meta-item{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-bottom:15px;
+}
+
+.meta-item:last-child{
+  margin-bottom:0;
+}
+
+.meta-icon{
+  font-size:24px;
+}
+
+.meta-text{
+  font-size:18px;
+  font-weight:600;
+}
+
+/* COURSE DETAILS SECTION */
+.course-details-section{
+  padding:80px 40px;
+  background:white;
+}
+
+.details-container{
+  max-width:1200px;
+  margin:0 auto;
+  display:flex;
+  gap:60px;
+  align-items:flex-start;
+}
+
+.course-description{
+  flex:1;
+}
+
+.course-description h2{
+  font-size:42px;
+  font-weight:800;
+  color:#154ba8;
+  margin-bottom:30px;
+}
+
+.course-description p{
+  font-size:18px;
+  line-height:1.8;
+  color:#4a5568;
+  margin-bottom:20px;
+  text-align:justify;
+}
+
+/* ENQUIRY FORM */
+.enquiry-form-box{
+  flex:0 0 400px;
+  background:#f8f9fa;
+  padding:40px;
+  border-radius:15px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.1);
+  position:sticky;
+  top:100px;
+}
+
+.enquiry-form-box h3{
+  font-size:28px;
+  font-weight:800;
+  color:#154ba8;
+  margin-bottom:25px;
+  text-align:center;
+}
+
+.form-group{
+  margin-bottom:20px;
+}
+
+.form-control{
+  width:100%;
+  padding:15px;
+  font-size:16px;
+  border:2px solid #e2e8f0;
+  border-radius:10px;
+  transition:all 0.3s ease;
+}
+
+.form-control:focus{
+  border-color:#154ba8;
+  box-shadow:0 0 0 3px rgba(21,75,168,0.1);
+  outline:none;
+}
+
+.submit-btn{
+  width:100%;
+  padding:16px;
+  background:#fb372f;
+  color:white;
+  border:none;
+  font-size:18px;
+  font-weight:700;
+  border-radius:10px;
+  cursor:pointer;
+  transition:all 0.3s ease;
+}
+
+.submit-btn:hover{
+  background:#ff4f47;
+  transform:translateY(-2px);
+  box-shadow:0 10px 30px rgba(251,55,47,0.4);
+}
+
+/* KEY AREAS SECTION */
+.key-areas-section{
+  padding:80px 40px;
+  background:#f8f9fa;
+}
+
+.key-areas-container{
+  max-width:1200px;
+  margin:0 auto;
+}
+
+.section-title{
+  text-align:center;
+  font-size:42px;
+  font-weight:800;
+  color:#154ba8;
+  margin-bottom:60px;
+}
+
+.areas-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(350px, 1fr));
+  gap:30px;
+}
+
+.area-card{
+  background:white;
+  padding:35px 30px;
+  border-radius:15px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.1);
+  transition:all 0.3s ease;
+  border-left:6px solid #fb372f;
+}
+
+.area-card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 15px 40px rgba(0,0,0,0.15);
+  border-left-color:#154ba8;
+}
+
+.area-card h3{
+  font-size:24px;
+  font-weight:700;
+  color:#154ba8;
+  margin-bottom:20px;
+}
+
+.area-card ul{
+  list-style:none;
+  padding:0;
+}
+
+.area-card li{
+  font-size:16px;
+  color:#4a5568;
+  padding:8px 0;
+  padding-left:25px;
+  position:relative;
+}
+
+.area-card li:before{
+  content:'✓';
+  position:absolute;
+  left:0;
+  color:#fb372f;
+  font-weight:bold;
+  font-size:18px;
+}
+
+/* FOOTER */
+footer{
+  background:#fb372f;
+  color:white;
+  padding:30px 20px;
+  text-align:center;
+  font-size:16px;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:768px){
+  .navbar{
+    padding:15px 20px;
+  }
+
+  .nav-links{
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    background:white;
+    display:grid;
+    grid-template-columns:repeat(6, 1fr);
+    grid-template-rows:repeat(2, auto);
+    gap:0;
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transform:translateY(-10px);
+    transition:max-height 0.5s ease, opacity 0.4s ease, transform 0.4s ease;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    z-index:999;
+  }
+
+  .nav-links.active{
+    max-height:400px;
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  .nav-links a{
+    display:block;
+    padding:20px 15px;
+    text-align:center;
+    position:relative;
+  }
+
+  .nav-links a::after{
+    content:'';
+    position:absolute;
+    bottom:8px;
+    left:50%;
+    transform:translateX(-50%);
+    width:40px;
+    height:2px;
+    background:rgba(21,75,168,0.2);
+  }
+
+  .nav-links a:nth-child(1){
+    grid-column:1 / 3;
+    grid-row:1;
+  }
+
+  .nav-links a:nth-child(2){
+    grid-column:3 / 5;
+    grid-row:1;
+  }
+
+  .nav-links a:nth-child(3){
+    grid-column:5 / 7;
+    grid-row:1;
+  }
+
+  .nav-links a:nth-child(4){
+    grid-column:2 / 4;
+    grid-row:2;
+  }
+
+  .nav-links a:nth-child(5){
+    grid-column:4 / 6;
+    grid-row:2;
+  }
+
+  .nav-links a:hover{
+    color:#ffd700;
+  }
+
+  .menu-toggle{
+    display:block;
+    transition:0.4s;
+  }
+
+  .menu-toggle.active{
+    transform:rotate(90deg);
+  }
+
+  .hero-content h1{
+    font-size:36px;
+  }
+
+  .hero-content p{
+    font-size:18px;
+  }
+
+  .details-container{
+    flex-direction:column;
+  }
+
+  .enquiry-form-box{
+    flex:0 0 auto;
+    width:100%;
+    position:relative;
+    top:0;
+  }
+
+  .areas-grid{
+    grid-template-columns:1fr;
+  }
+
+  .course-description h2{
+    font-size:32px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="navbar-brand" href="../">
+    <img src="{% static '/img/isonpnglogo.png' %}" alt="Ison Academy">
+  </a>
+  
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  
+  <div class="nav-links" id="navMenu">
+    <a href="../">Home</a>
+    <a href="../courses">Courses</a>
+    <a href="../gallery">Gallery</a>
+    <a href="../about">About Us</a>
+    <a href="../contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="course-hero">
+  <div class="hero-content">
+    <h1>Professional Diploma in Interior Designing</h1>
+    <p>
+      Transform spaces into stunning environments with our comprehensive interior design program. 
+      Learn industry-standard techniques and software to create beautiful, functional interiors.
+    </p>
+    
+    <div class="course-meta-box">
+      <div class="meta-item">
+        <span class="meta-icon">⏱️</span>
+        <span class="meta-text">Duration: 6 Months</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-icon">🕐</span>
+        <span class="meta-text">Time: 2 Hours/Day</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-icon">🎓</span>
+        <span class="meta-text">Professional Certificate</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSE DETAILS SECTION -->
+<section class="course-details-section">
+  <div class="details-container">
+    
+    <div class="course-description">
+      <h2>Professional Diploma in Interior Designing</h2>
+      <p>
+        Our Professional Diploma in Interior Designing is a comprehensive program designed to equip students 
+        with the essential skills and knowledge required to excel in the dynamic field of interior design. 
+        This course covers everything from fundamental engineering drawing principles to advanced 3D modeling 
+        techniques using industry-standard software like AutoCAD and virtual prototype design tools.
+      </p>
+      <p>
+        Throughout the program, you'll master the art of creating technical drawings, understanding material 
+        properties, and developing complete design documentation. The curriculum emphasizes hands-on learning 
+        with real-world projects, ensuring you gain practical experience in production drawing, GD&T 
+        specifications, and sheet metal design. Our expert instructors guide you through each module, 
+        from basic engineering concepts to sophisticated 3D modeling and assembly design.
+      </p>
+      <p>
+        By the end of this diploma, you'll be proficient in using AutoCAD for 2D drafting and 3D modeling, 
+        creating professional production drawings with proper material specifications and bills of materials, 
+        and designing complex assemblies using virtual prototype software. This comprehensive training prepares 
+        you for a successful career in interior design, architectural firms, or manufacturing industries.
+      </p>
+    </div>
+
+    <!-- ENQUIRY FORM -->
+    <div class="enquiry-form-box">
+      <h3>Enquire Now</h3>
+      <form id="enquiryForm">
+        <div class="form-group">
+          <input type="text" id="name" class="form-control" placeholder="Your Name" required>
+        </div>
+        <div class="form-group">
+          <input type="email" id="email" class="form-control" placeholder="Your Email" required>
+        </div>
+        <div class="form-group">
+          <input type="tel" id="phone" class="form-control" placeholder="Phone Number" required>
+        </div>
+        <div class="form-group">
+          <textarea id="message" class="form-control" rows="4" placeholder="Your Message"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Submit Enquiry</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- KEY AREAS SECTION -->
+<section class="key-areas-section">
+  <div class="key-areas-container">
+    <h2 class="section-title">Key Areas of Training</h2>
+    
+    <div class="areas-grid">
+      
+      <div class="area-card">
+        <h3>Basics of Engineering Drawing</h3>
+        <ul>
+          <li>Engineering Drawings basics</li>
+          <li>Type of views</li>
+          <li>Angle of Projections</li>
+        </ul>
+      </div>
+
+      <div class="area-card">
+        <h3>Basic of GD&T</h3>
+        <ul>
+          <li>GD&T basics</li>
+          <li>Dimensional tolerance</li>
+          <li>GD&T Symbols and specifications</li>
+        </ul>
+      </div>
+
+      <div class="area-card">
+        <h3>Production Drawing</h3>
+        <ul>
+          <li>Part Identification</li>
+          <li>Symbols and representation</li>
+          <li>Material Specifications</li>
+          <li>Bill of Materials</li>
+        </ul>
+      </div>
+
+      <div class="area-card">
+        <h3>Material Engineering</h3>
+        <ul>
+          <li>Materials Classification</li>
+          <li>Properties of materials</li>
+          <li>Material selection guidelines</li>
+        </ul>
+      </div>
+
+      <div class="area-card">
+        <h3>Engineering Drawing using AutoCAD</h3>
+        <ul>
+          <li>Basic profiles</li>
+          <li>Layer management</li>
+          <li>Blocks and References</li>
+          <li>Layouts and Printing</li>
+          <li>Collaboration and Data Exchange</li>
+          <li>3D modelling</li>
+          <li>AutoLISP</li>
+        </ul>
+      </div>
+
+      <div class="area-card">
+        <h3>3D Modelling using Virtual Prototype Design</h3>
+        <ul>
+          <li>Creating profiles</li>
+          <li>Creating solid models</li>
+          <li>Assembly design</li>
+          <li>Creating Sheetmetal models</li>
+          <li>Creating surface models</li>
+          <li>Weldments</li>
+          <li>Drafting</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2025 Ison Academy. All Rights Reserved.
+</footer>
+
+<script>
+function toggleMenu() {
+  const menu = document.getElementById("navMenu");
+  const icon = document.querySelector(".menu-toggle");
+
+  menu.classList.toggle("active");
+  icon.classList.toggle("active");
+
+  icon.innerHTML = menu.classList.contains("active") ? "✖" : "☰";
+}
+
+// Close menu when clicking outside
+document.addEventListener('click', function(event) {
+  const navMenu = document.getElementById('navMenu');
+  const menuToggle = document.querySelector('.menu-toggle');
+  
+  if (!navMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+    navMenu.classList.remove('active');
+    menuToggle.classList.remove('active');
+    menuToggle.innerHTML = "☰";
+  }
+});
+
+// Close menu when clicking on a link
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', function() {
+    const navMenu = document.getElementById('navMenu');
+    const menuToggle = document.querySelector('.menu-toggle');
+    
+    navMenu.classList.remove('active');
+    menuToggle.classList.remove('active');
+    menuToggle.innerHTML = "☰";
+  });
+});
+
+// Form submission
+document.getElementById("enquiryForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let phone = document.getElementById("phone").value;
+  let message = document.getElementById("message").value;
+
+  let whatsappMessage = `New Enquiry - Interior Designing:
+Name: ${name}
+Email: ${email}
+Phone: ${phone}
+Message: ${message}`;
+
+  let whatsappNumber = "917012707099";
+  let url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+  window.open(url, "_blank");
+});
+</script>
+
+</body>
+</html>
