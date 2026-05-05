@@ -2,385 +2,445 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Courses – Ison Academy</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    *{ margin:0; padding:0; box-sizing:border-box; }
-    body{ font-family:'Poppins',sans-serif; background:#0f0f1e; overflow-x:hidden; color:#e2e8f0; }
-
-    /* NAVBAR */
-    .navbar{ background:rgba(15,15,30,0.95); backdrop-filter:blur(10px); box-shadow:0 4px 30px rgba(0,0,0,0.3); padding:20px 50px; display:flex; justify-content:space-between; align-items:center; position:fixed; top:0; left:0; width:100%; z-index:1000; border-bottom:1px solid rgba(139,92,246,0.2); }
-    .navbar-brand img{ width:130px; transition:transform 0.3s ease; }
-    .navbar-brand img:hover{ transform:scale(1.05); }
-    .nav-links{ display:flex; gap:35px; align-items:center; }
-    .nav-links > a, .nav-item-courses > a{ color:#cbd5e1; text-decoration:none; font-weight:600; font-size:15px; transition:all 0.3s ease; position:relative; letter-spacing:0.5px; }
-    .nav-links > a:hover, .nav-links > a.active, .nav-item-courses > a:hover{ color:#8b5cf6; transform:translateY(-2px); }
-    .nav-links > a::after{ content:''; position:absolute; bottom:-5px; left:50%; transform:translateX(-50%); width:0; height:2px; background:linear-gradient(90deg,#8b5cf6,#ec4899); transition:width 0.3s ease; }
-    .nav-links > a:hover::after, .nav-links > a.active::after{ width:100%; }
-    .nav-item-courses > a::after{ display:none; }
-    .menu-toggle{ display:none; cursor:pointer; font-size:28px; color:#8b5cf6; }
-
-    /* ===== DARK MEGA MENU (matches courses page dark theme) ===== */
-    .nav-item-courses{ position:relative; }
-    .nav-item-courses > a .caret{ display:inline-block; font-size:9px; margin-left:4px; vertical-align:middle; opacity:0.5; transition:transform 0.28s ease,opacity 0.2s; }
-    .nav-item-courses:hover > a .caret{ transform:rotate(180deg); opacity:1; }
-
-    .mega-menu{
-      position:absolute; top:calc(100% + 18px); left:50%;
-      transform:translateX(-50%) translateY(-8px);
-      width:900px; background:#1a1a35;
-      border:1px solid rgba(139,92,246,0.25);
-      border-radius:20px;
-      box-shadow:0 30px 70px rgba(0,0,0,0.5), 0 0 0 1px rgba(139,92,246,0.1);
-      padding:28px; opacity:0; visibility:hidden;
-      transition:all 0.26s cubic-bezier(0.4,0,0.2,1);
-      z-index:2000; pointer-events:none;
-    }
-    .mega-menu::before{
-      content:''; position:absolute; top:-9px; left:50%; transform:translateX(-50%);
-      border-left:10px solid transparent; border-right:10px solid transparent;
-      border-bottom:10px solid #1a1a35;
-    }
-    .nav-item-courses:hover .mega-menu{ opacity:1; visibility:visible; transform:translateX(-50%) translateY(0); pointer-events:all; }
-
-    .mm-head{ font-size:10px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:#64748b; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.06); }
-    .mm-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
-
-    .mm-col h5{ font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:1.4px; margin-bottom:9px; margin-top:14px; padding:7px 10px; border-radius:7px; display:flex; align-items:center; gap:7px; }
-    .mm-col h5:first-child{ margin-top:0; }
-    .mm-col h5.civil   { color:#93c5fd; background:rgba(59,130,246,0.15); border-left:3px solid #3b82f6; }
-    .mm-col h5.mech    { color:#67e8f9; background:rgba(6,182,212,0.15);  border-left:3px solid #06b6d4; }
-    .mm-col h5.elec    { color:#fcd34d; background:rgba(245,158,11,0.15); border-left:3px solid #f59e0b; }
-    .mm-col h5.office  { color:#6ee7b7; background:rgba(16,185,129,0.15); border-left:3px solid #10b981; }
-    .mm-col h5.it      { color:#f9a8d4; background:rgba(236,72,153,0.15); border-left:3px solid #ec4899; }
-    .mm-col h5.project { color:#c4b5fd; background:rgba(139,92,246,0.15); border-left:3px solid #8b5cf6; }
-
-    .mm-col ul{ list-style:none; padding:0; margin:0; }
-    .mm-col ul li a{ display:flex; align-items:flex-start; gap:6px; padding:4px 8px; border-radius:6px; font-size:12.5px; font-weight:500; color:#94a3b8 !important; text-decoration:none; transition:all 0.15s ease; line-height:1.45; }
-    .mm-col ul li a::after{ display:none !important; }
-    .mm-col ul li a::before{ content:'›'; font-size:15px; flex-shrink:0; margin-top:1px; opacity:0.3; transition:all 0.15s; }
-    .mm-col.civil   ul li a:hover{ background:rgba(59,130,246,0.15);  color:#93c5fd !important; }
-    .mm-col.mech    ul li a:hover{ background:rgba(6,182,212,0.15);   color:#67e8f9 !important; }
-    .mm-col.elec    ul li a:hover{ background:rgba(245,158,11,0.15);  color:#fcd34d !important; }
-    .mm-col.office  ul li a:hover{ background:rgba(16,185,129,0.15);  color:#6ee7b7 !important; }
-    .mm-col.it      ul li a:hover{ background:rgba(236,72,153,0.15);  color:#f9a8d4 !important; }
-    .mm-col.project ul li a:hover{ background:rgba(139,92,246,0.15);  color:#c4b5fd !important; }
-    .mm-col ul li a:hover::before{ opacity:1; transform:translateX(2px); }
-
-    .mm-footer{ margin-top:18px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.06); display:flex; justify-content:center; }
-    .mm-view-all{ display:inline-flex; align-items:center; gap:8px; padding:10px 30px; background:linear-gradient(135deg,#8b5cf6,#ec4899); color:#fff !important; border-radius:25px; font-size:13px; font-weight:700; text-decoration:none; transition:all 0.3s ease; }
-    .mm-view-all::before,.mm-view-all::after{ display:none !important; }
-    .mm-view-all:hover{ transform:translateY(-2px); box-shadow:0 8px 22px rgba(139,92,246,0.45); }
-
-    /* HERO */
-    .hero-section{ background:linear-gradient(135deg,#1e1b4b,#312e81,#4c1d95); padding:180px 40px 100px; position:relative; overflow:hidden; margin-top:90px; text-align:center; }
-    .hero-section::before{ content:''; position:absolute; top:-50%; right:-10%; width:800px; height:800px; background:radial-gradient(circle,rgba(139,92,246,0.15),transparent); animation:pulse 8s ease-in-out infinite; }
-    .hero-section::after{ content:''; position:absolute; bottom:-30%; left:-10%; width:600px; height:600px; background:radial-gradient(circle,rgba(236,72,153,0.12),transparent); animation:pulse 10s ease-in-out infinite reverse; }
-    @keyframes pulse{ 0%,100%{transform:scale(1);opacity:0.5}50%{transform:scale(1.1);opacity:0.8} }
-    .hero-content{ position:relative; z-index:2; }
-    .hero-content h1{ font-size:64px; font-weight:900; margin-bottom:20px; background:linear-gradient(135deg,#fff,#8b5cf6); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; letter-spacing:-2px; animation:fadeInUp 0.8s ease; }
-    .hero-content p{ font-size:20px; color:#cbd5e1; max-width:700px; margin:0 auto; animation:fadeInUp 1s ease; }
-    .hero-underline{ width:120px; height:4px; background:linear-gradient(90deg,#8b5cf6,#ec4899); margin:25px auto; border-radius:2px; animation:fadeInUp 1.2s ease; }
-    @keyframes fadeInUp{ from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)} }
-
-    /* CATEGORY ICONS */
-    .category-icons-section{ padding:80px 40px; background:linear-gradient(180deg,#0f0f1e,#1a1a2e); }
-    .category-icons-grid{ display:flex; justify-content:center; align-items:center; gap:30px; max-width:1400px; margin:0 auto; flex-wrap:wrap; }
-    .category-icon-card{ background:linear-gradient(135deg,#1e1e3f,#2a2a4a); padding:40px 25px; border-radius:20px; text-align:center; box-shadow:0 8px 32px rgba(0,0,0,0.4); transition:all 0.4s cubic-bezier(0.4,0,0.2,1); border:1px solid rgba(139,92,246,0.2); position:relative; overflow:hidden; cursor:pointer; flex:0 0 auto; width:200px; }
-    .category-icon-card::before{ content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(90deg,transparent,rgba(139,92,246,0.1),transparent); transition:left 0.5s ease; }
-    .category-icon-card:hover::before{ left:100%; }
-    .category-icon-card:hover{ transform:translateY(-10px) scale(1.02); box-shadow:0 15px 40px rgba(139,92,246,0.3); border-color:#8b5cf6; }
-    .category-icon-card img{ width:70px; height:70px; margin-bottom:20px; filter:drop-shadow(0 4px 12px rgba(139,92,246,0.4)); transition:transform 0.3s ease; }
-    .category-icon-card:hover img{ transform:scale(1.1) rotate(5deg); }
-    .category-icon-card h6{ font-size:18px; font-weight:700; background:linear-gradient(135deg,#8b5cf6,#ec4899); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; margin:0 0 8px; }
-    .category-icon-card p{ font-size:14px; color:#94a3b8; margin:0; }
-
-    /* COURSE SECTIONS */
-    .course-category-section{ padding:80px 40px; background:#1a1a2e; scroll-margin-top:90px; }
-    .course-category-section:nth-child(even){ background:#0f0f1e; }
-    .category-header-box{ background:linear-gradient(135deg,#8b5cf6,#7c3aed); padding:30px 40px; border-radius:16px; display:flex; align-items:center; gap:20px; max-width:1200px; margin:0 auto 50px; box-shadow:0 10px 40px rgba(139,92,246,0.4); position:relative; overflow:hidden; border:1px solid rgba(255,255,255,0.1); }
-    .category-header-box::before{ content:''; position:absolute; inset:0; background:linear-gradient(135deg,transparent,rgba(255,255,255,0.1)); opacity:0; transition:opacity 0.3s ease; }
-    .category-header-box:hover::before{ opacity:1; }
-    .category-header-box.civil   { background:linear-gradient(135deg,#3b82f6,#2563eb); }
-    .category-header-box.mechanical{ background:linear-gradient(135deg,#06b6d4,#0891b2); }
-    .category-header-box.electrical{ background:linear-gradient(135deg,#f59e0b,#d97706); }
-    .category-header-box.office  { background:linear-gradient(135deg,#10b981,#059669); }
-    .category-header-box.it      { background:linear-gradient(135deg,#ec4899,#db2777); }
-    .category-header-box.project { background:linear-gradient(135deg,#8b5cf6,#7c3aed); }
-    .category-header-box img{ width:60px; height:60px; filter:brightness(0) invert(1) drop-shadow(0 4px 8px rgba(0,0,0,0.3)); }
-    .category-header-box h3{ font-size:28px; font-weight:800; margin:0; flex:1; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,0.2); }
-    .courses-list{ display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:25px; max-width:1200px; margin:0 auto; padding:0 20px; }
-    .course-item{ background:linear-gradient(135deg,#1e1e3f,#2a2a4a); padding:25px 30px; border-radius:12px; border-left:4px solid #3b82f6; box-shadow:0 4px 15px rgba(0,0,0,0.3); transition:all 0.3s cubic-bezier(0.4,0,0.2,1); display:flex; align-items:center; gap:15px; position:relative; overflow:hidden; border:1px solid rgba(139,92,246,0.1); text-decoration:none; color:inherit; }
-    .course-item:hover{ transform:translateX(8px) translateY(-2px); box-shadow:0 8px 25px rgba(139,92,246,0.4); border-left-width:6px; }
-    .course-item::before{ content:'▶'; font-size:14px; transition:transform 0.3s ease; }
-    .course-item:hover::before{ transform:translateX(4px); }
-    .course-item.civil    { border-left-color:#3b82f6; } .course-item.civil::before    { color:#3b82f6; }
-    .course-item.mechanical{ border-left-color:#06b6d4; } .course-item.mechanical::before{ color:#06b6d4; }
-    .course-item.electrical{ border-left-color:#f59e0b; } .course-item.electrical::before{ color:#f59e0b; }
-    .course-item.office   { border-left-color:#10b981; } .course-item.office::before   { color:#10b981; }
-    .course-item.it       { border-left-color:#ec4899; } .course-item.it::before       { color:#ec4899; }
-    .course-item.project  { border-left-color:#8b5cf6; } .course-item.project::before  { color:#8b5cf6; }
-    .course-item span{ font-size:15px; font-weight:600; color:#e2e8f0; line-height:1.6; }
-
-  
-
-    @media(max-width:768px){
-      .navbar{ padding:15px 20px; }
-      .nav-links{ position:absolute; top:70px; left:0; width:100%; background:rgba(15,15,30,0.98); backdrop-filter:blur(10px); display:flex; flex-direction:column; gap:0; max-height:0; overflow:hidden; opacity:0; transition:max-height 0.5s ease,opacity 0.4s ease; box-shadow:0 10px 40px rgba(0,0,0,0.5); border-bottom:1px solid rgba(139,92,246,0.2); }
-      .nav-links.active{ max-height:400px; opacity:1; }
-      .nav-links > a, .nav-item-courses > a{ padding:20px; text-align:center; border-bottom:1px solid rgba(139,92,246,0.1); display:block; }
-      .menu-toggle{ display:block; }
-      .mega-menu{ display:none!important; }
-      .hero-content h1{ font-size:36px; }
-      .hero-content p{ font-size:16px; }
-      .category-icons-grid{ flex-direction:row; overflow-x:auto; justify-content:flex-start; padding-bottom:10px; }
-      .category-icon-card{ min-width:150px; width:150px; }
-      .courses-list{ grid-template-columns:1fr; }
-      .course-category-section{ padding:50px 20px; }
-      .category-header-box{ padding:20px 25px; }
-      .category-header-box h3{ font-size:20px; }
-      .category-header-box img{ width:45px; height:45px; }
-    }
-
-
-
-
-    /* ===== FOOTER ===== */
-footer{ background:#0f172a; color:#cbd5e1; font-size:15px; position:relative; overflow:hidden; }
-footer::before{ content:''; position:absolute; top:0;left:0;width:100%;height:4px; background:linear-gradient(90deg,#1e40af,#7c3aed,#ec4899,#f59e0b); }
-footer::after{ content:''; position:absolute; bottom:-100px;right:-100px; width:400px;height:400px; background:radial-gradient(circle,rgba(124,58,237,0.07),transparent 70%); border-radius:50%; pointer-events:none; }
-.footer-top{ padding:70px 60px 50px; display:grid; grid-template-columns:1.6fr 1fr 1fr 1.5fr; gap:50px; max-width:1300px; margin:0 auto; }
-.footer-logo{ width:140px; margin-bottom:22px; filter:brightness(0) invert(1); opacity:0.88; display:block; }
-.footer-brand p{ font-size:14px; line-height:1.85; color:#94a3b8; margin-bottom:28px; }
-.footer-social{ display:flex; gap:11px; flex-wrap:wrap; }
-.social-btn{ width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;text-decoration:none;color:#94a3b8;transition:all 0.3s ease;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1); }
-.social-btn:hover{ transform:translateY(-4px);background:linear-gradient(135deg,#1e40af,#7c3aed);border-color:transparent;color:#fff;box-shadow:0 6px 20px rgba(30,64,175,0.45); }
-.footer-col h4{ font-size:13px;font-weight:700;color:#f1f5f9;text-transform:uppercase;letter-spacing:2px;margin-bottom:28px;position:relative;padding-bottom:14px; }
-.footer-col h4::after{ content:'';position:absolute;bottom:0;left:0;width:32px;height:3px;background:linear-gradient(90deg,#1e40af,#7c3aed);border-radius:2px; }
-.footer-col ul{ list-style:none;padding:0;margin:0; }
-.footer-col ul li{ margin-bottom:13px; }
-.footer-col ul li a{ color:#94a3b8;text-decoration:none;font-size:14px;transition:all 0.3s ease;display:inline-flex;align-items:center;gap:8px; }
-.footer-col ul li a::before{ content:'›';color:#7c3aed;font-size:19px;line-height:1;transition:transform 0.3s ease; }
-.footer-col ul li a:hover{ color:#fbbf24;transform:translateX(5px); }
-.footer-col ul li a:hover::before{ transform:translateX(3px); }
-.footer-contact-item{ display:flex;gap:14px;margin-bottom:20px;align-items:flex-start; }
-.footer-contact-icon{ width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,rgba(30,64,175,0.18),rgba(124,58,237,0.18));border:1px solid rgba(124,58,237,0.2);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;transition:all 0.3s ease; }
-.footer-contact-item:hover .footer-contact-icon{ background:linear-gradient(135deg,#1e40af,#7c3aed);border-color:transparent; }
-.footer-contact-text{ font-size:13.5px;color:#94a3b8;line-height:1.65; }
-.footer-contact-text strong{ display:block;color:#cbd5e1;font-weight:600;margin-bottom:3px;font-size:11.5px;text-transform:uppercase;letter-spacing:1px; }
-.footer-contact-text a{ color:#94a3b8;text-decoration:none;transition:color 0.3s; }
-.footer-contact-text a:hover{ color:#fbbf24; }
-.footer-map{ border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);margin-top:8px;box-shadow:0 4px 20px rgba(0,0,0,0.3); }
-.footer-map iframe{ display:block;width:100%;height:145px;border:none;filter:grayscale(85%) invert(92%) contrast(80%);transition:filter 0.4s ease; }
-.footer-map:hover iframe{ filter:grayscale(0%) invert(0%) contrast(100%); }
-.footer-divider{ max-width:1300px;margin:0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),rgba(124,58,237,0.2),rgba(255,255,255,0.08),transparent); }
-.footer-bottom{ padding:24px 60px;max-width:1300px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px; }
-.footer-bottom p{ font-size:13px;color:#475569;margin:0; }
-.footer-bottom p strong{ color:#94a3b8; }
-.footer-bottom-links{ display:flex;gap:24px;flex-wrap:wrap; }
-.footer-bottom-links a{ color:#475569;text-decoration:none;font-size:13px;transition:color 0.3s; }
-.footer-bottom-links a:hover{ color:#fbbf24; }
-
-/* Footer mobile */
-@media(max-width:768px){
-  .footer-top{ grid-template-columns:1fr;padding:50px 25px 35px;gap:35px; }
-  .footer-bottom{ padding:20px 25px;flex-direction:column;text-align:center;gap:12px; }
-  .footer-bottom-links{ gap:16px;justify-content:center; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Courses | Ison Academy - CADD, Data Science, IT & Management Training</title>
+<meta name="description" content="Explore courses at Ison Academy including CADD (Civil, Mechanical, Electrical), BIM, AutoCAD, Revit, SolidWorks, Data Science, Python, Full Stack Development, SAP, Tally, and Project Management. Industry-focused training in Kerala.">
+<meta name="keywords" content="Ison Academy, AutoCAD Civil, AutoCAD Mechanical, STAAD, ETABS, Revit MEP, Revit Structure, BIM course, SolidWorks, CATIA, ANSYS, HVAC, Civil 3D, Navisworks, Dynamo, SketchUp, Lumion, V-Ray, Photoshop, Data Science, Python, Flutter, Web Development, Java, C++, C programming, MERN stack, MEAN stack, Django, Full Stack Development, Data Analytics, SAP, Tally, MS Office, Project Management, Kerala training institute">
+<meta name="author" content="Ison Academy">
+<meta property="og:title" content="Ison Academy | CADD, Data Science & IT Training in Kerala">
+<meta property="og:description" content="Join Ison Academy for CADD, BIM, Data Science, Python, Full Stack Development, SAP, and Project Management courses with practical training.">
+<meta property="og:url" content="https://isonacademy.com">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KLSWHQLR46"></script>
+<link rel="icon" href="/static/img/favicon.ico" type="image/x-icon">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KLSWHQLR46');
+</script>
+<style>
+:root {
+  --bg: #080818;
+  --surface: #0f0f2a;
+  --surface2: #14143a;
+  --violet: #8b5cf6;
+  --pink: #ec4899;
+  --cyan: #06b6d4;
+  --gold: #f59e0b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: rgba(139,92,246,0.2);
 }
-  </style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+
+/* CURSOR */
+.cursor{width:12px;height:12px;background:var(--violet);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transition:transform 0.1s ease;mix-blend-mode:difference;}
+.cursor-ring{width:36px;height:36px;border:1.5px solid rgba(139,92,246,0.5);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:transform 0.15s ease,width 0.3s,height 0.3s;}
+
+/* NAVBAR */
+.navbar{background:rgba(8,8,24,0.92);backdrop-filter:blur(20px);padding:18px 50px;display:flex;justify-content:space-between;align-items:center;position:fixed;top:0;left:0;width:100%;z-index:1000;border-bottom:1px solid var(--border);transition:padding 0.3s ease;}
+.navbar.scrolled{padding:12px 50px;}
+.navbar-brand img{width:120px;transition:transform 0.3s;}
+.navbar-brand img:hover{transform:scale(1.05);}
+.nav-links{display:flex;gap:32px;align-items:center;}
+.nav-links > a,.nav-item-courses > a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;letter-spacing:0.5px;position:relative;transition:color 0.3s;}
+.nav-links > a:hover,.nav-links > a.active,.nav-item-courses > a:hover{color:#fff;}
+.nav-links > a::after{content:'';position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:0;height:2px;background:linear-gradient(90deg,var(--violet),var(--pink));transition:width 0.3s ease;}
+.nav-links > a:hover::after,.nav-links > a.active::after{width:100%;}
+.nav-item-courses > a::after{display:none;}
+.menu-toggle{display:none;cursor:pointer;font-size:26px;color:var(--violet);}
+
+/* MEGA MENU */
+.nav-item-courses { position:relative; padding-bottom:18px; margin-bottom:-18px; }
+.nav-item-courses > a .caret { display:inline-block; font-size:9px; margin-left:4px; vertical-align:middle; opacity:0.5; transition:transform 0.28s ease,opacity 0.2s; }
+.nav-item-courses:hover > a .caret { transform:rotate(180deg); opacity:1; }
+.mega-menu { position:absolute; top:100%; left:50%; transform:translateX(-50%) translateY(-8px); width:900px; background:#1a1a35; border:1px solid rgba(139,92,246,0.25); border-radius:20px; box-shadow:0 30px 70px rgba(0,0,0,0.5),0 0 0 1px rgba(139,92,246,0.1); padding:28px; padding-top:36px; opacity:0; visibility:hidden; transition:all 0.26s cubic-bezier(0.4,0,0.2,1); z-index:2000; pointer-events:none; }
+.mega-menu::before { content:''; position:absolute; top:0; left:0; right:0; height:18px; background:transparent; }
+.nav-item-courses:hover .mega-menu{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);pointer-events:all;}
+.mm-head{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#64748b;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.06);}
+.mm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.mm-col h5{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.4px;margin-bottom:9px;margin-top:14px;padding:7px 10px;border-radius:7px;display:flex;align-items:center;gap:7px;}
+.mm-col h5:first-child{margin-top:0;}
+.mm-col h5.civil{color:#93c5fd;background:rgba(59,130,246,0.15);border-left:3px solid #3b82f6;}
+.mm-col h5.mech{color:#67e8f9;background:rgba(6,182,212,0.15);border-left:3px solid #06b6d4;}
+.mm-col h5.elec{color:#fcd34d;background:rgba(245,158,11,0.15);border-left:3px solid #f59e0b;}
+.mm-col h5.office{color:#6ee7b7;background:rgba(16,185,129,0.15);border-left:3px solid #10b981;}
+.mm-col h5.it{color:#f9a8d4;background:rgba(236,72,153,0.15);border-left:3px solid #ec4899;}
+.mm-col h5.project{color:#c4b5fd;background:rgba(139,92,246,0.15);border-left:3px solid #8b5cf6;}
+.mm-col ul{list-style:none;padding:0;margin:0;}
+.mm-col ul li a{display:flex;align-items:flex-start;gap:6px;padding:4px 8px;border-radius:6px;font-size:12.5px;font-weight:500;color:#94a3b8 !important;text-decoration:none;transition:all 0.15s ease;line-height:1.45;}
+.mm-col ul li a::after{display:none !important;}
+.mm-col ul li a::before{content:'›';font-size:15px;flex-shrink:0;margin-top:1px;opacity:0.3;transition:all 0.15s;}
+.mm-col.civil ul li a:hover{background:rgba(59,130,246,0.15);color:#93c5fd !important;}
+.mm-col.mech ul li a:hover{background:rgba(6,182,212,0.15);color:#67e8f9 !important;}
+.mm-col.elec ul li a:hover{background:rgba(245,158,11,0.15);color:#fcd34d !important;}
+.mm-col.office ul li a:hover{background:rgba(16,185,129,0.15);color:#6ee7b7 !important;}
+.mm-col.it ul li a:hover{background:rgba(236,72,153,0.15);color:#f9a8d4 !important;}
+.mm-col.project ul li a:hover{background:rgba(139,92,246,0.15);color:#c4b5fd !important;}
+.mm-col ul li a:hover::before{opacity:1;transform:translateX(2px);}
+.mm-footer{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.06);display:flex;justify-content:center;}
+.mm-view-all{display:inline-flex;align-items:center;gap:8px;padding:10px 30px;background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff !important;border-radius:25px;font-size:13px;font-weight:700;text-decoration:none;transition:all 0.3s ease;}
+.mm-view-all::before,.mm-view-all::after{display:none !important;}
+.mm-view-all:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(139,92,246,0.45);}
+
+/* HERO */
+.hero{position:relative;height:100vh;min-height:600px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding-top:80px;}
+#particles-canvas{position:absolute;inset:0;width:100%;height:100%;}
+.hero-mesh{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 20% 30%,rgba(139,92,246,0.25),transparent),radial-gradient(ellipse 60% 80% at 80% 70%,rgba(236,72,153,0.18),transparent),radial-gradient(ellipse 50% 50% at 50% 50%,rgba(6,182,212,0.1),transparent);animation:meshPulse 8s ease-in-out infinite alternate;}
+@keyframes meshPulse{0%{opacity:0.6;transform:scale(1)}100%{opacity:1;transform:scale(1.05)}}
+.hero-shape{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;}
+.shape-1{width:500px;height:500px;background:rgba(139,92,246,0.15);top:-10%;left:-10%;animation:floatShape 12s ease-in-out infinite;}
+.shape-2{width:350px;height:350px;background:rgba(236,72,153,0.12);bottom:-5%;right:-5%;animation:floatShape 15s ease-in-out infinite reverse;}
+.shape-3{width:250px;height:250px;background:rgba(6,182,212,0.1);top:50%;left:60%;animation:floatShape 10s ease-in-out infinite 3s;}
+@keyframes floatShape{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-20px) scale(1.05)}66%{transform:translate(-20px,15px) scale(0.95)}}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 20px;}
+.hero-label{display:inline-flex;align-items:center;gap:8px;background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.4);color:var(--violet);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:8px 22px;border-radius:30px;margin-bottom:28px;animation:fadeSlideUp 0.8s ease both;}
+.hero-label::before{content:'✦';font-size:10px;}
+.hero-title{font-size:clamp(48px,9vw,100px);font-weight:900;line-height:1;letter-spacing:-3px;margin-bottom:20px;animation:fadeSlideUp 0.9s ease 0.1s both;}
+.hero-title .line-1{display:block;color:#fff;}
+.hero-title .line-2{display:block;background:linear-gradient(135deg,var(--violet),var(--pink),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:200%;animation:gradShift 4s ease infinite;}
+@keyframes gradShift{0%,100%{background-position:0%}50%{background-position:100%}}
+.hero-sub{font-size:18px;color:var(--muted);max-width:600px;margin:0 auto 30px;animation:fadeSlideUp 1s ease 0.2s both;}
+.hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:11px;letter-spacing:2px;text-transform:uppercase;animation:fadeIn 1.5s ease 1s both;}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--violet),transparent);animation:scrollPulse 2s ease-in-out infinite;}
+@keyframes scrollPulse{0%,100%{opacity:0.4;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.1)}}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* CATEGORY ICONS */
+.category-icons-section{padding:80px 40px;background:linear-gradient(180deg,var(--bg),var(--surface));}
+.cat-icons-grid{display:flex;justify-content:center;align-items:center;gap:24px;max-width:1200px;margin:0 auto;flex-wrap:wrap;}
+.cat-icon-card{background:linear-gradient(135deg,#1e1e3f,#2a2a4a);padding:32px 20px;border-radius:20px;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,0.4);transition:all 0.4s cubic-bezier(0.4,0,0.2,1);border:1px solid rgba(139,92,246,0.2);position:relative;overflow:hidden;cursor:pointer;flex:0 0 auto;width:175px;}
+.cat-icon-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(139,92,246,0.12),transparent);opacity:0;transition:opacity 0.3s;}
+.cat-icon-card:hover::before{opacity:1;}
+.cat-icon-card:hover{transform:translateY(-10px) scale(1.03);box-shadow:0 20px 50px rgba(139,92,246,0.25);border-color:rgba(139,92,246,0.5);}
+.cat-icon-card img{width:60px;height:60px;margin-bottom:16px;filter:drop-shadow(0 4px 12px rgba(139,92,246,0.4));transition:transform 0.3s ease;}
+.cat-icon-card:hover img{transform:scale(1.12) rotate(5deg);}
+.cat-icon-card h6{font-size:16px;font-weight:700;background:linear-gradient(135deg,var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin:0 0 6px;}
+.cat-icon-card p{font-size:12px;color:var(--muted);margin:0;}
+
+/* COURSE SECTIONS */
+.course-category-section{padding:80px 40px;background:var(--surface);scroll-margin-top:90px;}
+.course-category-section:nth-child(even){background:var(--bg);}
+
+.section-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;}
+.section-tag span{display:inline-block;width:30px;height:1px;background:linear-gradient(90deg,var(--violet),var(--pink));}
+
+.category-header-box{padding:28px 40px;border-radius:20px;display:flex;align-items:center;gap:20px;max-width:1200px;margin:0 auto 50px;box-shadow:0 12px 40px rgba(0,0,0,0.3);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.08);}
+.category-header-box::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,0.07));opacity:0;transition:opacity 0.3s;}
+.category-header-box:hover::after{opacity:1;}
+.category-header-box.civil{background:linear-gradient(135deg,rgba(59,130,246,0.3),rgba(37,99,235,0.2));}
+.category-header-box.mechanical{background:linear-gradient(135deg,rgba(6,182,212,0.3),rgba(8,145,178,0.2));}
+.category-header-box.electrical{background:linear-gradient(135deg,rgba(245,158,11,0.3),rgba(217,119,6,0.2));}
+.category-header-box.office{background:linear-gradient(135deg,rgba(16,185,129,0.3),rgba(5,150,105,0.2));}
+.category-header-box.it{background:linear-gradient(135deg,rgba(236,72,153,0.3),rgba(219,39,119,0.2));}
+.category-header-box.project{background:linear-gradient(135deg,rgba(139,92,246,0.3),rgba(124,58,237,0.2));}
+.category-header-box img{width:55px;height:55px;filter:brightness(0) invert(1) drop-shadow(0 4px 8px rgba(0,0,0,0.3));}
+.category-header-box h3{font-size:26px;font-weight:800;margin:0;flex:1;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,0.3);}
+.category-header-box .course-count{font-size:12px;font-weight:700;color:rgba(255,255,255,0.6);letter-spacing:2px;text-transform:uppercase;white-space:nowrap;}
+
+.courses-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;max-width:1200px;margin:0 auto;}
+.course-item{background:linear-gradient(135deg,#1e1e3f,#2a2a4a);padding:20px 24px;border-radius:14px;border-left:4px solid #3b82f6;box-shadow:0 4px 15px rgba(0,0,0,0.3);transition:all 0.3s cubic-bezier(0.4,0,0.2,1);display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;border:1px solid rgba(139,92,246,0.1);text-decoration:none;color:inherit;}
+.course-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;}
+.course-item:hover{transform:translateX(8px) translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,0.4);}
+.course-item .arrow{font-size:20px;transition:transform 0.3s ease;flex-shrink:0;}
+.course-item:hover .arrow{transform:translateX(4px);}
+.course-item.civil::before{background:#3b82f6;} .course-item.civil .arrow{color:#3b82f6;}
+.course-item.mechanical::before{background:#06b6d4;} .course-item.mechanical .arrow{color:#06b6d4;}
+.course-item.electrical::before{background:#f59e0b;} .course-item.electrical .arrow{color:#f59e0b;}
+.course-item.office::before{background:#10b981;} .course-item.office .arrow{color:#10b981;}
+.course-item.it::before{background:#ec4899;} .course-item.it .arrow{color:#ec4899;}
+.course-item.project::before{background:#8b5cf6;} .course-item.project .arrow{color:#8b5cf6;}
+.course-item.civil:hover{border-color:rgba(59,130,246,0.4);box-shadow:0 10px 30px rgba(59,130,246,0.15);}
+.course-item.mechanical:hover{border-color:rgba(6,182,212,0.4);box-shadow:0 10px 30px rgba(6,182,212,0.15);}
+.course-item.electrical:hover{border-color:rgba(245,158,11,0.4);box-shadow:0 10px 30px rgba(245,158,11,0.15);}
+.course-item.office:hover{border-color:rgba(16,185,129,0.4);box-shadow:0 10px 30px rgba(16,185,129,0.15);}
+.course-item.it:hover{border-color:rgba(236,72,153,0.4);box-shadow:0 10px 30px rgba(236,72,153,0.15);}
+.course-item.project:hover{border-color:rgba(139,92,246,0.4);box-shadow:0 10px 30px rgba(139,92,246,0.15);}
+.course-item span{font-size:14px;font-weight:600;color:#e2e8f0;line-height:1.5;flex:1;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(25px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* FOOTER */
+footer{background:#0f172a;color:#cbd5e1;font-size:15px;position:relative;overflow:hidden;}
+footer::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,#1e40af,#7c3aed,#ec4899,#f59e0b);}
+footer::after{content:'';position:absolute;bottom:-100px;right:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(124,58,237,0.07),transparent 70%);border-radius:50%;pointer-events:none;}
+.footer-top{padding:70px 60px 50px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1.5fr;gap:50px;max-width:1300px;margin:0 auto;}
+.footer-logo{width:140px;margin-bottom:22px;filter:brightness(0) invert(1);opacity:0.88;display:block;}
+.footer-brand p{font-size:14px;line-height:1.85;color:#94a3b8;margin-bottom:28px;}
+.footer-social{display:flex;gap:11px;flex-wrap:wrap;}
+.social-btn{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;text-decoration:none;color:#94a3b8;transition:all 0.3s ease;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);}
+.social-btn:hover{transform:translateY(-4px);background:linear-gradient(135deg,#1e40af,#7c3aed);border-color:transparent;color:#fff;box-shadow:0 6px 20px rgba(30,64,175,0.45);}
+.footer-col h4{font-size:13px;font-weight:700;color:#f1f5f9;text-transform:uppercase;letter-spacing:2px;margin-bottom:28px;position:relative;padding-bottom:14px;}
+.footer-col h4::after{content:'';position:absolute;bottom:0;left:0;width:32px;height:3px;background:linear-gradient(90deg,#1e40af,#7c3aed);border-radius:2px;}
+.footer-col ul{list-style:none;padding:0;margin:0;}
+.footer-col ul li{margin-bottom:13px;}
+.footer-col ul li a{color:#94a3b8;text-decoration:none;font-size:14px;transition:all 0.3s ease;display:inline-flex;align-items:center;gap:8px;}
+.footer-col ul li a::before{content:'›';color:#7c3aed;font-size:19px;line-height:1;transition:transform 0.3s ease;}
+.footer-col ul li a:hover{color:#fbbf24;transform:translateX(5px);}
+.footer-col ul li a:hover::before{transform:translateX(3px);}
+.footer-contact-item{display:flex;gap:14px;margin-bottom:20px;align-items:flex-start;}
+.footer-contact-icon{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,rgba(30,64,175,0.18),rgba(124,58,237,0.18));border:1px solid rgba(124,58,237,0.2);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;transition:all 0.3s ease;}
+.footer-contact-item:hover .footer-contact-icon{background:linear-gradient(135deg,#1e40af,#7c3aed);border-color:transparent;}
+.footer-contact-text{font-size:13.5px;color:#94a3b8;line-height:1.65;}
+.footer-contact-text strong{display:block;color:#cbd5e1;font-weight:600;margin-bottom:3px;font-size:11.5px;text-transform:uppercase;letter-spacing:1px;}
+.footer-contact-text a{color:#94a3b8;text-decoration:none;transition:color 0.3s;}
+.footer-contact-text a:hover{color:#fbbf24;}
+.footer-map{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);margin-top:8px;box-shadow:0 4px 20px rgba(0,0,0,0.3);}
+.footer-map iframe{display:block;width:100%;height:145px;border:none;filter:grayscale(85%) invert(92%) contrast(80%);transition:filter 0.4s ease;}
+.footer-map:hover iframe{filter:grayscale(0%) invert(0%) contrast(100%);}
+.footer-divider{max-width:1300px;margin:0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),rgba(124,58,237,0.2),rgba(255,255,255,0.08),transparent);}
+.footer-bottom{padding:24px 60px;max-width:1300px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.footer-bottom p{font-size:13px;color:#475569;margin:0;}
+.footer-bottom p strong{color:#94a3b8;}
+.footer-bottom-links{display:flex;gap:24px;flex-wrap:wrap;}
+.footer-bottom-links a{color:#475569;text-decoration:none;font-size:13px;transition:color 0.3s;}
+.footer-bottom-links a:hover{color:#fbbf24;}
+
+@media(max-width:768px){
+  .navbar{padding:15px 20px;}
+  .nav-links{position:absolute;top:64px;left:0;width:100%;background:rgba(8,8,24,0.98);backdrop-filter:blur(10px);flex-direction:column;gap:0;max-height:0;overflow:hidden;opacity:0;transition:max-height 0.5s ease,opacity 0.4s ease;border-bottom:1px solid var(--border);}
+  .nav-links.active{max-height:400px;opacity:1;}
+  .nav-links > a,.nav-item-courses > a{padding:18px 24px;border-bottom:1px solid rgba(139,92,246,0.08);display:block;}
+  .menu-toggle{display:block;}
+  .mega-menu{display:none !important;}
+  .hero-title{letter-spacing:-1px;}
+  .cat-icons-grid{flex-direction:row;overflow-x:auto;justify-content:flex-start;padding-bottom:10px;}
+  .cat-icon-card{min-width:140px;width:140px;}
+  .courses-list{grid-template-columns:1fr;}
+  .course-category-section{padding:50px 20px;}
+  .category-header-box{padding:20px 24px;}
+  .category-header-box h3{font-size:20px;}
+  .category-header-box img{width:40px;height:40px;}
+  .footer-top{grid-template-columns:1fr;padding:50px 25px 35px;gap:35px;}
+  .footer-bottom{padding:20px 25px;flex-direction:column;text-align:center;}
+  .footer-bottom-links{gap:16px;justify-content:center;}
+  .category-icons-section{padding:60px 20px;}
+}
+</style>
 </head>
 <body>
 
-  <!-- NAVBAR -->
-  <nav class="navbar">
-    <a class="navbar-brand" href="/">
-      <img src="{% static 'img/isonpnglogo.png' %}" alt="Ison Academy">
-    </a>
-    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
-    <div class="nav-links" id="navMenu">
-      <a href="/">Home</a>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
 
-      <div class="nav-item-courses">
-        <a href="/courses" class="active">Courses <span class="caret">▾</span></a>
-        <div class="mega-menu">
-          <div class="mm-head">Browse All Courses</div>
-          <div class="mm-grid">
-
-            <div class="mm-col civil">
-              <h5 class="civil">🏗️ Civil Engineering</h5>
-              <ul>
-                <li><a href="/arcdes">Diploma in Architectural Design with AI</a></li>
-                <li><a href="/diparc">Diploma in Interior Design with AI</a></li>
-                <li><a href="/bim">Diploma in BIM with AI</a></li>
-                <li><a href="/struct">Diploma in Structural Design with AI</a></li>
-                <li><a href="/bim">Advanced Diploma in BIM (12 Months)</a></li>
-                <li><a href="/autocad">Certificate in AutoCAD</a></li>
-                <li><a href="/revit">Certificate in Revit Architecture</a></li>
-                <li><a href="/revit">Certificate in Revit Structure / MEP</a></li>
-                <li><a href="/contact">Certificate in ETABS / STAAD</a></li>
-                <li><a href="/contact">Certificate in SketchUp / 3DS MAX</a></li>
-              </ul>
-            </div>
-
-            <div class="mm-col mech">
-              <h5 class="mech">⚙️ Mechanical Engineering</h5>
-              <ul>
-                <li><a href="/product_des">Diploma in Product Design with AI</a></li>
-                <li><a href="/contact">Certificate in SolidWorks</a></li>
-                <li><a href="/contact">Certificate in CATIA</a></li>
-                <li><a href="/contact">Certificate in ANSYS</a></li>
-                <li><a href="/contact">Certificate in Navisworks</a></li>
-              </ul>
-              <h5 class="elec">⚡ Electrical Engineering</h5>
-              <ul>
-                <li><a href="/contact">Certificate in Electrical CAD</a></li>
-              </ul>
-              <h5 class="office">🖥️ Office Automation</h5>
-              <ul>
-                <li><a href="/office">Office Automation (Microsoft Tools)</a></li>
-                <li><a href="/office">Advanced Excel</a></li>
-                <li><a href="/office">Microsoft Word & PowerPoint</a></li>
-                <li><a href="/office">Tally Financial Accounting</a></li>
-                <li><a href="/office">SAP Training</a></li>
-              </ul>
-            </div>
-
-            <div class="mm-col it">
-              <h5 class="it">💻 Information Technology</h5>
-              <ul>
-                <li><a href="/datasci">Diploma in Data Science with AI</a></li>
-                <li><a href="/analy">Diploma in Data Analytics (Power BI)</a></li>
-                <li><a href="/aiml">Diploma in AI & Machine Learning</a></li>
-                <li><a href="/fullstack">Diploma in Full Stack Dev (Python)</a></li>
-                <li><a href="/digi_market">Certificate in Digital Marketing</a></li>
-              </ul>
-              <h5 class="project">📊 Project Management</h5>
-              <ul>
-                <li><a href="/buss">Diploma in Business Accounting & Tax</a></li>
-                <li><a href="/hr">Certificate in HR Management</a></li>
-              </ul>
-            </div>
-
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a class="navbar-brand" href="/">
+    <img src="{% static 'img/isonpnglogo.png' %}" alt="Ison Academy">
+  </a>
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <div class="nav-links" id="navMenu">
+    <a href="/">Home</a>
+    <div class="nav-item-courses">
+      <a href="/courses" class="active">Courses <span class="caret">▾</span></a>
+      <div class="mega-menu">
+        <div class="mm-head">Browse All Courses</div>
+        <div class="mm-grid">
+          <div class="mm-col civil">
+            <h5 class="civil">🏗️ Civil Engineering</h5>
+            <ul>
+              <li><a href="/arcdes">Diploma in Architectural Design with AI</a></li>
+              <li><a href="/diparc">Diploma in Interior Design with AI</a></li>
+              <li><a href="/bim">Diploma in BIM with AI</a></li>
+              <li><a href="/struct">Diploma in Structural Design with AI</a></li>
+              <li><a href="/bim">Advanced Diploma in BIM (12 Months)</a></li>
+              <li><a href="/autocad">Certificate in AutoCAD</a></li>
+              <li><a href="/revit">Certificate in Revit Architecture</a></li>
+              <li><a href="/revit">Certificate in Revit Structure / MEP</a></li>
+              <li><a href="/contact">Certificate in ETABS / STAAD</a></li>
+              <li><a href="/contact">Certificate in SketchUp / 3DS MAX</a></li>
+            </ul>
           </div>
-          <div class="mm-footer">
-            <a href="/courses" class="mm-view-all">View All Courses &rarr;</a>
+          <div class="mm-col mech">
+            <h5 class="mech">⚙️ Mechanical Engineering</h5>
+            <ul>
+              <li><a href="/product_des">Diploma in Product Design with AI</a></li>
+              <li><a href="/contact">Certificate in SolidWorks</a></li>
+              <li><a href="/contact">Certificate in CATIA</a></li>
+              <li><a href="/contact">Certificate in ANSYS</a></li>
+              <li><a href="/contact">Certificate in Navisworks</a></li>
+            </ul>
+            <h5 class="elec">⚡ Electrical Engineering</h5>
+            <ul><li><a href="/contact">Certificate in Electrical CAD</a></li></ul>
+            <h5 class="office">🖥️ Office Automation</h5>
+            <ul>
+              <li><a href="/office">Office Automation (Microsoft Tools)</a></li>
+              <li><a href="/office">Advanced Excel</a></li>
+              <li><a href="/office">Microsoft Word & PowerPoint</a></li>
+              <li><a href="/office">Tally Financial Accounting</a></li>
+              <li><a href="/office">SAP Training</a></li>
+            </ul>
+          </div>
+          <div class="mm-col it">
+            <h5 class="it">💻 Information Technology</h5>
+            <ul>
+              <li><a href="/datasci">Diploma in Data Science with AI</a></li>
+              <li><a href="/analy">Diploma in Data Analytics (Power BI)</a></li>
+              <li><a href="/aiml">Diploma in AI & Machine Learning</a></li>
+              <li><a href="/fullstack">Diploma in Full Stack Dev (Python)</a></li>
+              <li><a href="/digi_market">Certificate in Digital Marketing</a></li>
+            </ul>
+            <h5 class="project">📊 Project Management</h5>
+            <ul>
+              <li><a href="/buss">Diploma in Business Accounting & Tax</a></li>
+              <li><a href="/hr">Certificate in HR Management</a></li>
+            </ul>
           </div>
         </div>
+        <div class="mm-footer"><a href="/courses" class="mm-view-all">View All Courses →</a></div>
       </div>
-
-      <a href="/gallery">Gallery</a>
-      <a href="/about">About Us</a>
-      <a href="/contact">Contact</a>
     </div>
-  </nav>
+    <a href="/gallery">Gallery</a>
+    <a href="/about">About Us</a>
+    <a href="/contact">Contact</a>
+  </div>
+</nav>
 
-  <!-- HERO -->
-  <section class="hero-section">
-    <div class="hero-content">
-      <h1>Courses We Offer</h1>
-      <div class="hero-underline"></div>
-      <p>Explore Our Diverse Range of Technical &amp; Professional Courses</p>
-    </div>
-  </section>
+<!-- HERO -->
+<section class="hero">
+  <canvas id="particles-canvas"></canvas>
+  <div class="hero-mesh"></div>
+  <div class="hero-shape shape-1"></div>
+  <div class="hero-shape shape-2"></div>
+  <div class="hero-shape shape-3"></div>
+  <div class="hero-content">
+    <div class="hero-label">Ison Academy</div>
+    <h1 class="hero-title">
+      <span class="line-1">Courses We</span>
+      <span class="line-2">Offer</span>
+    </h1>
+    <p class="hero-sub">Explore our diverse range of technical & professional courses designed for real-world career success</p>
+  </div>
+  <div class="hero-scroll"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
 
-  <!-- CATEGORY ICONS -->
-  <section class="category-icons-section">
-    <div class="category-icons-grid">
-      <div class="category-icon-card" data-category="civil"><img src="https://img.icons8.com/color/96/000000/building.png" alt="Civil"><h6>Civil</h6><p>Engineering</p></div>
-      <div class="category-icon-card" data-category="mechanical"><img src="https://img.icons8.com/color/96/000000/settings.png" alt="Mechanical"><h6>Mechanical</h6><p>Engineering</p></div>
-      <div class="category-icon-card" data-category="electrical"><img src="https://img.icons8.com/color/96/000000/electrical.png" alt="Electrical"><h6>Electrical</h6><p>Engineering</p></div>
-      <div class="category-icon-card" data-category="office"><img src="https://img.icons8.com/color/96/000000/monitor.png" alt="Office"><h6>Office</h6><p>Automation</p></div>
-      <div class="category-icon-card" data-category="it"><img src="https://img.icons8.com/color/96/000000/computer.png" alt="IT"><h6>Information Technology</h6><p>Courses</p></div>
-      <div class="category-icon-card" data-category="project"><img src="https://img.icons8.com/color/96/000000/project-management.png" alt="Project"><h6>Project</h6><p>Management</p></div>
-    </div>
-  </section>
+<!-- CATEGORY ICONS -->
+<section class="category-icons-section">
+  <div class="cat-icons-grid">
+    <div class="cat-icon-card reveal" data-category="civil"><img src="https://img.icons8.com/color/96/000000/building.png" alt="Civil"><h6>Civil</h6><p>Engineering</p></div>
+    <div class="cat-icon-card reveal" data-category="mechanical"><img src="https://img.icons8.com/color/96/000000/settings.png" alt="Mechanical"><h6>Mechanical</h6><p>Engineering</p></div>
+    <div class="cat-icon-card reveal" data-category="electrical"><img src="https://img.icons8.com/color/96/000000/electrical.png" alt="Electrical"><h6>Electrical</h6><p>Engineering</p></div>
+    <div class="cat-icon-card reveal" data-category="office"><img src="https://img.icons8.com/color/96/000000/monitor.png" alt="Office"><h6>Office</h6><p>Automation</p></div>
+    <div class="cat-icon-card reveal" data-category="it"><img src="https://img.icons8.com/color/96/000000/computer.png" alt="IT"><h6>Information</h6><p>Technology</p></div>
+    <div class="cat-icon-card reveal" data-category="project"><img src="https://img.icons8.com/color/96/000000/project-management.png" alt="Project"><h6>Project</h6><p>Management</p></div>
+  </div>
+</section>
 
-  <!-- CIVIL -->
-  <section class="course-category-section" id="civil-section">
-    <div class="category-header-box civil"><img src="https://img.icons8.com/ios-filled/50/000000/building.png" alt="Civil"><h3>Civil Engineering Courses</h3></div>
-    <div class="courses-list">
-      <a href="/arcdes" class="course-item civil"><span>Professional Diploma in Architectural Design with AI Tools</span></a>
-      <a href="/diparc" class="course-item civil"><span>Professional Diploma in Interior Design with AI Tools</span></a>
-      <a href="/bim" class="course-item civil"><span>Professional Diploma in BIM with AI Tools</span></a>
-      <a href="/contact" class="course-item civil"><span>Professional Diploma in MEP Design with AI Tools</span></a>
-      <a href="/struct" class="course-item civil"><span>Professional Diploma in Structural Design with AI Tools</span></a>
-      <a href="/bim" class="course-item civil"><span>Advanced Diploma in BIM with AI Tools (12 Months)</span></a>
-      <a href="/autocad" class="course-item civil"><span>Certificate in AutoCAD</span></a>
-      <a href="/revit" class="course-item civil"><span>Certificate in Revit Architecture</span></a>
-      <a href="/revit" class="course-item civil"><span>Certificate in Revit Structure</span></a>
-      <a href="/revit" class="course-item civil"><span>Certificate in Revit MEP</span></a>
-      <a href="/contact" class="course-item civil"><span>Certificate in Civil 3D</span></a>
-      <a href="/bim" class="course-item civil"><span>Certificate in Building Information Modeling (BIM)</span></a>
-      <a href="/contact" class="course-item civil"><span>Certificate in ETABS</span></a>
-      <a href="/contact" class="course-item civil"><span>Certificate in STAAD</span></a>
-      <a href="/contact" class="course-item civil"><span>Certificate in SketchUp</span></a>
-      <a href="/contact" class="course-item civil"><span>Certificate in VRAY</span></a>
-      <a href="/contact" class="course-item civil"><span>Certificate in 3DS MAX</span></a>
-      <a href="/contact" class="course-item civil"><span>Certificate in Photoshop</span></a>
-    </div>
-  </section>
+<!-- CIVIL -->
+<section class="course-category-section" id="civil-section">
+  <div class="category-header-box civil reveal">
+    <img src="https://img.icons8.com/ios-filled/50/000000/building.png" alt="Civil">
+    <h3>Civil Engineering Courses</h3>
+    <span class="course-count">18 Programs</span>
+  </div>
+  <div class="courses-list">
+    <a href="/arcdes" class="course-item civil reveal"><span class="arrow">▶</span><span>Professional Diploma in Architectural Design with AI Tools</span></a>
+    <a href="/diparc" class="course-item civil reveal"><span class="arrow">▶</span><span>Professional Diploma in Interior Design with AI Tools</span></a>
+    <a href="/bim" class="course-item civil reveal"><span class="arrow">▶</span><span>Professional Diploma in BIM with AI Tools</span></a>
+    <a href="/contact" class="course-item civil reveal"><span class="arrow">▶</span><span>Professional Diploma in MEP Design with AI Tools</span></a>
+    <a href="/struct" class="course-item civil reveal"><span class="arrow">▶</span><span>Professional Diploma in Structural Design with AI Tools</span></a>
+    <a href="/bim" class="course-item civil reveal"><span class="arrow">▶</span><span>Advanced Diploma in BIM with AI Tools (12 Months)</span></a>
+    <a href="/autocad" class="course-item civil reveal"><span class="arrow">▶</span><span>Certificate in AutoCAD</span></a>
+    <a href="/revit" class="course-item civil reveal"><span class="arrow">▶</span><span>Certificate in Revit Architecture</span></a>
+    <a href="/revit" class="course-item civil reveal"><span class="arrow">▶</span><span>Certificate in Revit Structure</span></a>
+    <a href="/revit" class="course-item civil reveal"><span class="arrow">▶</span><span>Certificate in Revit MEP</span></a>
+    <a href="/contact" class="course-item civil reveal"><span class="arrow">▶</span><span>Certificate in Civil 3D</span></a>
+    <a href="/bim" class="course-item civil reveal"><span class="arrow">▶</span><span>Certificate in Building Information Modeling (BIM)</span></a>
+    <a href="/contact" class="course-item civil reveal"><span class="arrow">▶</span><span>Certificate in ETABS</span></a>
+    <a href="/contact" class="course-item civil reveal"><span class="arrow">▶</span><span>Certificate in STAAD</span></a>
+    <a href="/contact" class="course-item civil reveal"><span class="arrow">▶</span><span>Certificate in SketchUp</span></a>
+    <a href="/contact" class="course-item civil reveal"><span class="arrow">▶</span><span>Certificate in VRAY</span></a>
+    <a href="/contact" class="course-item civil reveal"><span class="arrow">▶</span><span>Certificate in 3DS MAX</span></a>
+    <a href="/contact" class="course-item civil reveal"><span class="arrow">▶</span><span>Certificate in Photoshop</span></a>
+  </div>
+</section>
 
-  <!-- MECHANICAL -->
-  <section class="course-category-section" id="mechanical-section">
-    <div class="category-header-box mechanical"><img src="https://img.icons8.com/ios-filled/50/000000/settings.png" alt="Mechanical"><h3>Mechanical Engineering Courses</h3></div>
-    <div class="courses-list">
-      <a href="/product_des" class="course-item mechanical"><span>Professional Diploma in Product Design with AI Tools</span></a>
-      <a href="/contact" class="course-item mechanical"><span>Certificate in 3D Modeling using CATIA</span></a>
-      <a href="/contact" class="course-item mechanical"><span>Certificate in SolidWorks</span></a>
-      <a href="/contact" class="course-item mechanical"><span>Certificate in CATIA</span></a>
-      <a href="/contact" class="course-item mechanical"><span>Certificate in ANSYS</span></a>
-      <a href="/contact" class="course-item mechanical"><span>Certificate in Navisworks</span></a>
-    </div>
-  </section>
+<!-- MECHANICAL -->
+<section class="course-category-section" id="mechanical-section">
+  <div class="category-header-box mechanical reveal">
+    <img src="https://img.icons8.com/ios-filled/50/000000/settings.png" alt="Mechanical">
+    <h3>Mechanical Engineering Courses</h3>
+    <span class="course-count">6 Programs</span>
+  </div>
+  <div class="courses-list">
+    <a href="/product_des" class="course-item mechanical reveal"><span class="arrow">▶</span><span>Professional Diploma in Product Design with AI Tools</span></a>
+    <a href="/contact" class="course-item mechanical reveal"><span class="arrow">▶</span><span>Certificate in 3D Modeling using CATIA</span></a>
+    <a href="/contact" class="course-item mechanical reveal"><span class="arrow">▶</span><span>Certificate in SolidWorks</span></a>
+    <a href="/contact" class="course-item mechanical reveal"><span class="arrow">▶</span><span>Certificate in CATIA</span></a>
+    <a href="/contact" class="course-item mechanical reveal"><span class="arrow">▶</span><span>Certificate in ANSYS</span></a>
+    <a href="/contact" class="course-item mechanical reveal"><span class="arrow">▶</span><span>Certificate in Navisworks</span></a>
+  </div>
+</section>
 
-  <!-- ELECTRICAL -->
-  <section class="course-category-section" id="electrical-section">
-    <div class="category-header-box electrical"><img src="https://img.icons8.com/ios-filled/50/000000/electrical.png" alt="Electrical"><h3>Electrical Engineering Courses</h3></div>
-    <div class="courses-list">
-      <a href="/contact" class="course-item electrical"><span>Certificate in Electrical CAD</span></a>
-    </div>
-  </section>
+<!-- ELECTRICAL -->
+<section class="course-category-section" id="electrical-section">
+  <div class="category-header-box electrical reveal">
+    <img src="https://img.icons8.com/ios-filled/50/000000/electrical.png" alt="Electrical">
+    <h3>Electrical Engineering Courses</h3>
+    <span class="course-count">1 Program</span>
+  </div>
+  <div class="courses-list">
+    <a href="/contact" class="course-item electrical reveal"><span class="arrow">▶</span><span>Certificate in Electrical CAD</span></a>
+  </div>
+</section>
 
-  <!-- OFFICE -->
-  <section class="course-category-section" id="office-section">
-    <div class="category-header-box office"><img src="https://img.icons8.com/ios-filled/50/000000/monitor.png" alt="Office"><h3>Office Automation Courses</h3></div>
-    <div class="courses-list">
-      <a href="/office" class="course-item office"><span>Certificate in Office Automation using Microsoft Tools</span></a>
-      <a href="/office" class="course-item office"><span>Advanced Excel</span></a>
-      <a href="/office" class="course-item office"><span>Microsoft Word</span></a>
-      <a href="/office" class="course-item office"><span>Microsoft PowerPoint</span></a>
-      <a href="/office" class="course-item office"><span>Certificate in Tally Financial Accounting Program</span></a>
-      <a href="/office" class="course-item office"><span>SAP Training</span></a>
-    </div>
-  </section>
+<!-- OFFICE -->
+<section class="course-category-section" id="office-section">
+  <div class="category-header-box office reveal">
+    <img src="https://img.icons8.com/ios-filled/50/000000/monitor.png" alt="Office">
+    <h3>Office Automation Courses</h3>
+    <span class="course-count">6 Programs</span>
+  </div>
+  <div class="courses-list">
+    <a href="/office" class="course-item office reveal"><span class="arrow">▶</span><span>Certificate in Office Automation using Microsoft Tools</span></a>
+    <a href="/office" class="course-item office reveal"><span class="arrow">▶</span><span>Advanced Excel</span></a>
+    <a href="/office" class="course-item office reveal"><span class="arrow">▶</span><span>Microsoft Word</span></a>
+    <a href="/office" class="course-item office reveal"><span class="arrow">▶</span><span>Microsoft PowerPoint</span></a>
+    <a href="/office" class="course-item office reveal"><span class="arrow">▶</span><span>Certificate in Tally Financial Accounting Program</span></a>
+    <a href="/office" class="course-item office reveal"><span class="arrow">▶</span><span>SAP Training</span></a>
+  </div>
+</section>
 
-  <!-- IT -->
-  <section class="course-category-section" id="it-section">
-    <div class="category-header-box it"><img src="https://img.icons8.com/ios-filled/50/000000/computer.png" alt="IT"><h3>Information Technology Courses</h3></div>
-    <div class="courses-list">
-      <a href="/datasci" class="course-item it"><span>Professional Diploma in Data Science with AI</span></a>
-      <a href="/analy" class="course-item it"><span>Professional Diploma in Data Analytics using Power BI</span></a>
-      <a href="/aiml" class="course-item it"><span>Professional Diploma in Artificial Intelligence &amp; Machine Learning</span></a>
-      <a href="/fullstack" class="course-item it"><span>Professional Diploma in Full Stack Development using Python</span></a>
-      <a href="/digi_market" class="course-item it"><span>Certificate in Digital Marketing</span></a>
-    </div>
-  </section>
+<!-- IT -->
+<section class="course-category-section" id="it-section">
+  <div class="category-header-box it reveal">
+    <img src="https://img.icons8.com/ios-filled/50/000000/computer.png" alt="IT">
+    <h3>Information Technology Courses</h3>
+    <span class="course-count">5 Programs</span>
+  </div>
+  <div class="courses-list">
+    <a href="/datasci" class="course-item it reveal"><span class="arrow">▶</span><span>Professional Diploma in Data Science with AI</span></a>
+    <a href="/analy" class="course-item it reveal"><span class="arrow">▶</span><span>Professional Diploma in Data Analytics using Power BI</span></a>
+    <a href="/aiml" class="course-item it reveal"><span class="arrow">▶</span><span>Professional Diploma in Artificial Intelligence & Machine Learning</span></a>
+    <a href="/fullstack" class="course-item it reveal"><span class="arrow">▶</span><span>Professional Diploma in Full Stack Development using Python</span></a>
+    <a href="/digi_market" class="course-item it reveal"><span class="arrow">▶</span><span>Certificate in Digital Marketing</span></a>
+  </div>
+</section>
 
-  <!-- PROJECT -->
-  <section class="course-category-section" id="project-section">
-    <div class="category-header-box project"><img src="https://img.icons8.com/ios-filled/50/000000/project-management.png" alt="Project"><h3>Project Management &amp; Business Courses</h3></div>
-    <div class="courses-list">
-      <a href="/buss" class="course-item project"><span>Professional Diploma in Business Accounting and Taxation</span></a>
-      <a href="/hr" class="course-item project"><span>Certificate in HR Management</span></a>
-    </div>
-  </section>
+<!-- PROJECT -->
+<section class="course-category-section" id="project-section">
+  <div class="category-header-box project reveal">
+    <img src="https://img.icons8.com/ios-filled/50/000000/project-management.png" alt="Project">
+    <h3>Project Management & Business Courses</h3>
+    <span class="course-count">2 Programs</span>
+  </div>
+  <div class="courses-list">
+    <a href="/buss" class="course-item project reveal"><span class="arrow">▶</span><span>Professional Diploma in Business Accounting and Taxation</span></a>
+    <a href="/hr" class="course-item project reveal"><span class="arrow">▶</span><span>Certificate in HR Management</span></a>
+  </div>
+</section>
 
+<!-- FOOTER -->
 <footer>
   <div class="footer-top">
-
-    <!-- Brand -->
     <div class="footer-col footer-brand">
       <img src="{% static '/img/isonpnglogo.png' %}" alt="Ison Academy" class="footer-logo">
       <p>Ison Academy is a premier professional training institute empowering students and working professionals with industry-ready skills in Engineering, IT, Business, and Digital Marketing.</p>
@@ -392,104 +452,84 @@ footer::after{ content:''; position:absolute; bottom:-100px;right:-100px; width:
         <a href="https://wa.me/917012707099" class="social-btn">wa</a>
       </div>
     </div>
-
-    <!-- Quick Links -->
-    <div class="footer-col">
-      <h4>Quick Links</h4>
-      <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/about">About Us</a></li>
-        <li><a href="/courses">Our Courses</a></li>
-        <li><a href="/gallery">Gallery</a></li>
-        <li><a href="/contact">Contact Us</a></li>
-        <li><a href="#enquiry">Enquire Now</a></li>
-      </ul>
-    </div>
-
-    <!-- Courses -->
-    <div class="footer-col">
-      <h4>Our Courses</h4>
-      <ul>
-        <li><a href="#">CAD Courses</a></li>
-        <li><a href="#">Software Development</a></li>
-        <li><a href="#">Office Automation & ERP</a></li>
-        <li><a href="#">Project Management</a></li>
-        <li><a href="#">Digital Marketing</a></li>
-        <li><a href="#">Accounting Software</a></li>
-      </ul>
-    </div>
-
-    <!-- Contact & Map -->
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="/">Home</a></li><li><a href="/about">About Us</a></li><li><a href="/courses">Our Courses</a></li><li><a href="/gallery">Gallery</a></li><li><a href="/contact">Contact Us</a></li><li><a href="#enquiry">Enquire Now</a></li></ul></div>
+    <div class="footer-col"><h4>Our Courses</h4><ul><li><a href="#">CAD Courses</a></li><li><a href="#">Software Development</a></li><li><a href="#">Office Automation & ERP</a></li><li><a href="#">Project Management</a></li><li><a href="#">Digital Marketing</a></li><li><a href="#">Accounting Software</a></li></ul></div>
     <div class="footer-col">
       <h4>Contact Us</h4>
-      <div class="footer-contact-item">
-        <div class="footer-contact-icon">📍</div>
-        <div class="footer-contact-text">
-          <strong>Our Location</strong>
-          Ison Academy, Kollam,<br>Kerala, India — 691008
-        </div>
-      </div>
-      <div class="footer-contact-item">
-        <div class="footer-contact-icon">📞</div>
-        <div class="footer-contact-text">
-          <strong>Phone / WhatsApp</strong>
-          <a href="tel:+917012707099">+91 70127 07099</a>
-        </div>
-      </div>
-      <div class="footer-contact-item">
-        <div class="footer-contact-icon">✉️</div>
-        <div class="footer-contact-text">
-          <strong>Email Us</strong>
-          <a href="mailto:info@isonacademy.com">info@isonacademy.com</a>
-        </div>
-      </div>
-      <div class="footer-contact-item">
-        <div class="footer-contact-icon">🕐</div>
-        <div class="footer-contact-text">
-          <strong>Working Hours</strong>
-          Mon – Sat: 9:00 AM – 5:30 PM
-        </div>
-      </div>
-      <div class="footer-map">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3941.8649533099174!2d76.60169297573198!3d8.892145591163837!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b05fdc5aadd3ab5%3A0x8b1a42a2e73ac6a4!2sISON%20ACADEMY!5e0!3m2!1sen!2sin!4v1773402626559!5m2!1sen!2sin"
-          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
-      </div>
+      <div class="footer-contact-item"><div class="footer-contact-icon">📍</div><div class="footer-contact-text"><strong>Our Location</strong>Ison Academy, Kollam,<br>Kerala, India — 691008</div></div>
+      <div class="footer-contact-item"><div class="footer-contact-icon">📞</div><div class="footer-contact-text"><strong>Phone / WhatsApp</strong><a href="tel:+917012707099">+91 70127 07099</a></div></div>
+      <div class="footer-contact-item"><div class="footer-contact-icon">✉️</div><div class="footer-contact-text"><strong>Email Us</strong><a href="mailto:info@isonacademy.com">info@isonacademy.com</a></div></div>
+      <div class="footer-contact-item"><div class="footer-contact-icon">🕐</div><div class="footer-contact-text"><strong>Working Hours</strong>Mon – Sat: 9:00 AM – 5:30 PM</div></div>
+      <div class="footer-map"><iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d246.36655898922163!2d76.60427183222266!3d8.892146472105857!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b05fcfaef7c9297%3A0x83458a8a63ba58e2!2sISON%20ACADEMY%20%7C%20CADD%20CENTRE%20%7C%20Kadapakkada%2C%20Kollam!5e0!3m2!1sen!2sin!4v1777022467742!5m2!1sen!2sin"  allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     </div>
-
   </div>
   <div class="footer-divider"></div>
   <div class="footer-bottom">
     <p>© 2025 <strong>Ison Academy</strong>. All Rights Reserved</p>
-    <div class="footer-bottom-links">
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms of Service</a>
-      <a href="#">Refund Policy</a>
-      <a href="#">Sitemap</a>
-    </div>
+    <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Refund Policy</a><a href="#">Sitemap</a></div>
   </div>
 </footer>
 
-  <script>
-    function toggleMenu(){
-      const menu=document.getElementById("navMenu"),icon=document.querySelector(".menu-toggle");
-      menu.classList.toggle("active");
-      icon.innerHTML=menu.classList.contains("active")?"✖":"☰";
-    }
-    document.addEventListener('click',function(e){
-      const m=document.getElementById('navMenu'),t=document.querySelector('.menu-toggle');
-      if(!m.contains(e.target)&&!t.contains(e.target)){ m.classList.remove('active'); t.innerHTML="☰"; }
-    });
-    document.querySelectorAll('.nav-links > a').forEach(l=>{
-      l.addEventListener('click',function(){ document.getElementById('navMenu').classList.remove('active'); document.querySelector('.menu-toggle').innerHTML="☰"; });
-    });
-    document.querySelectorAll('.category-icon-card').forEach(card=>{
-      card.addEventListener('click',function(){
-        const sec=document.getElementById(this.getAttribute('data-category')+'-section');
-        if(sec) sec.scrollIntoView({behavior:'smooth',block:'start'});
-      });
-    });
-  </script>
+<script>
+/* CURSOR */
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let cx=0,cy=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{cx=e.clientX;cy=e.clientY;});
+(function animCursor(){
+  cur.style.transform=`translate(${cx-6}px,${cy-6}px)`;
+  rx+=(cx-rx)*0.12;ry+=(cy-ry)*0.12;
+  ring.style.transform=`translate(${rx-18}px,${ry-18}px)`;
+  requestAnimationFrame(animCursor);
+})();
+document.querySelectorAll('a,button,.cat-icon-card,.course-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='60px';ring.style.height='60px';ring.style.marginLeft='-12px';ring.style.marginTop='-12px';});
+  el.addEventListener('mouseleave',()=>{ring.style.width='36px';ring.style.height='36px';ring.style.marginLeft='0';ring.style.marginTop='0';});
+});
+
+/* NAVBAR */
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);});
+
+/* MOBILE MENU */
+function toggleMenu(){
+  const m=document.getElementById('navMenu'),t=document.querySelector('.menu-toggle');
+  m.classList.toggle('active');
+  t.innerHTML=m.classList.contains('active')?'✖':'☰';
+}
+document.addEventListener('click',e=>{
+  const m=document.getElementById('navMenu'),t=document.querySelector('.menu-toggle');
+  if(!m.contains(e.target)&&!t.contains(e.target)){m.classList.remove('active');t.innerHTML='☰';}
+});
+
+/* PARTICLES */
+(function(){
+  const canvas=document.getElementById('particles-canvas'),ctx=canvas.getContext('2d');
+  let particles=[],W,H;
+  function resize(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight;}
+  resize();window.addEventListener('resize',resize);
+  const colors=['rgba(139,92,246,','rgba(236,72,153,','rgba(6,182,212,','rgba(245,158,11,'];
+  for(let i=0;i<80;i++) particles.push({x:Math.random()*1920,y:Math.random()*1080,r:Math.random()*2+0.5,vx:(Math.random()-0.5)*0.4,vy:(Math.random()-0.5)*0.4,color:colors[Math.floor(Math.random()*colors.length)],o:Math.random()*0.5+0.1});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.color+p.o+')';ctx.fill();});
+    for(let i=0;i<particles.length;i++){for(let j=i+1;j<particles.length;j++){const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y,dist=Math.sqrt(dx*dx+dy*dy);if(dist<120){ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.strokeStyle=`rgba(139,92,246,${0.08*(1-dist/120)})`;ctx.lineWidth=0.5;ctx.stroke();}}}
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* CATEGORY SCROLL */
+document.querySelectorAll('.cat-icon-card').forEach(card=>{
+  card.addEventListener('click',function(){
+    const sec=document.getElementById(this.getAttribute('data-category')+'-section');
+    if(sec) sec.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+/* SCROLL REVEAL */
+const revealObs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*50);revealObs.unobserve(e.target);}});
+},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+</script>
 </body>
 </html>

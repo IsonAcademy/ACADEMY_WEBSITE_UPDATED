@@ -4,546 +4,474 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact – Ison Academy</title>
+<title>Contact Ison Academy | Course Enquiry & Admission</title>
+<meta name="description" content="Contact Ison Academy for course details, admissions, and career guidance. Join our CADD, Data Science, IT, and management training programs in Kerala.">
+<meta name="author" content="Ison Academy">
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="/static/img/favicon.ico" type="image/x-icon">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KLSWHQLR46"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KLSWHQLR46');
+</script>
 
 <style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+:root {
+  --bg: #080818;
+  --surface: #0f0f2a;
+  --surface2: #14143a;
+  --violet: #8b5cf6;
+  --pink: #ec4899;
+  --cyan: #06b6d4;
+  --gold: #f59e0b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: rgba(139,92,246,0.2);
 }
 
-body{
-  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background:#f8f9fa;
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden; }
+
+/* ── CURSOR ── */
+.cursor { width:12px;height:12px;background:var(--violet);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;mix-blend-mode:difference; }
+.cursor-ring { width:36px;height:36px;border:1.5px solid rgba(139,92,246,0.5);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:width 0.3s,height 0.3s; }
+
+/* ── NAVBAR ── */
+.navbar { background:rgba(8,8,24,0.92);backdrop-filter:blur(20px);padding:18px 50px;display:flex;justify-content:space-between;align-items:center;position:fixed;top:0;left:0;width:100%;z-index:1000;border-bottom:1px solid var(--border);transition:padding 0.3s; }
+.navbar.scrolled { padding:12px 50px; }
+.navbar-brand img { width:120px;transition:transform 0.3s; }
+.navbar-brand img:hover { transform:scale(1.05); }
+.nav-links { display:flex;gap:32px;align-items:center; }
+.nav-links a { color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;letter-spacing:0.5px;position:relative;transition:color 0.3s; }
+.nav-links a:hover, .nav-links a.active { color:#fff; }
+.nav-links a::after { content:'';position:absolute;bottom:-6px;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--violet),var(--pink));transition:width 0.3s; }
+.nav-links a:hover::after, .nav-links a.active::after { width:100%; }
+.menu-toggle { display:none;cursor:pointer;font-size:26px;color:var(--violet); }
+
+/* ── HERO ── */
+.hero { position:relative;height:100vh;min-height:600px;display:flex;align-items:center;justify-content:center;overflow:hidden; }
+#hero-canvas { position:absolute;inset:0;width:100%;height:100%; }
+.hero-mesh {
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 65% 60% at 20% 40%,rgba(139,92,246,0.2),transparent),
+    radial-gradient(ellipse 55% 65% at 80% 55%,rgba(236,72,153,0.15),transparent),
+    radial-gradient(ellipse 45% 55% at 55% 85%,rgba(245,158,11,0.08),transparent);
+  animation:mP 9s ease-in-out infinite alternate;
 }
+@keyframes mP { 0%{opacity:0.6;transform:scale(1)} 100%{opacity:1;transform:scale(1.04)} }
+.hs { position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none; }
+.hs1 { width:500px;height:500px;background:rgba(139,92,246,0.14);top:-15%;left:-10%;animation:fSh 14s ease-in-out infinite; }
+.hs2 { width:360px;height:360px;background:rgba(236,72,153,0.1);bottom:-10%;right:-5%;animation:fSh 17s ease-in-out infinite reverse; }
+.hs3 { width:260px;height:260px;background:rgba(245,158,11,0.07);top:45%;left:68%;animation:fSh 12s ease-in-out infinite 3s; }
+@keyframes fSh { 0%,100%{transform:translate(0,0) scale(1)} 33%{transform:translate(28px,-18px) scale(1.06)} 66%{transform:translate(-18px,20px) scale(0.94)} }
 
-/* NAVBAR */
-.navbar{
-  background:white;
-  box-shadow:0 2px 10px rgba(0,0,0,0.08);
-  padding:20px 50px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  position:fixed;
-  top:0;
-  left:0;
-  width:100%;
-  z-index:1000;
+.hero-content { position:relative;z-index:2;text-align:center;padding:0 20px; }
+.hero-label { display:inline-flex;align-items:center;gap:8px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.4);color:var(--gold);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:8px 22px;border-radius:30px;margin-bottom:28px;animation:fU 0.8s ease both; }
+.hero-label::before { content:'✦';font-size:10px; }
+.hero-title { font-size:clamp(52px,10vw,110px);font-weight:900;line-height:1;letter-spacing:-3px;margin-bottom:22px;animation:fU 0.9s ease 0.1s both; }
+.hero-title .w1 { display:block;color:#fff; }
+.hero-title .w2 { display:block;background:linear-gradient(135deg,var(--violet),var(--pink),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:200%;animation:gS 5s ease infinite; }
+@keyframes gS { 0%,100%{background-position:0%} 50%{background-position:100%} }
+.hero-sub { font-size:18px;color:var(--muted);margin-bottom:50px;animation:fU 1s ease 0.2s both; }
+.hero-cta { display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:fU 1s ease 0.3s both; }
+.btn-primary { display:inline-flex;align-items:center;gap:10px;padding:14px 36px;background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;border:none;border-radius:50px;font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all 0.3s;text-decoration:none; }
+.btn-primary:hover { transform:translateY(-3px);box-shadow:0 15px 40px rgba(139,92,246,0.5); }
+.btn-wa { display:inline-flex;align-items:center;gap:10px;padding:14px 36px;background:rgba(37,211,102,0.12);border:1px solid rgba(37,211,102,0.4);color:#25d366;border-radius:50px;font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all 0.3s;text-decoration:none; }
+.btn-wa:hover { background:rgba(37,211,102,0.2);transform:translateY(-3px);box-shadow:0 15px 40px rgba(37,211,102,0.25); }
+.hero-scroll { position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:11px;letter-spacing:2px;text-transform:uppercase;animation:fI 1.5s ease 1s both; }
+.scroll-line { width:1px;height:50px;background:linear-gradient(to bottom,var(--violet),transparent);animation:sP 2s ease-in-out infinite; }
+@keyframes sP { 0%,100%{opacity:0.4} 50%{opacity:1} }
+@keyframes fU { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fI { from{opacity:0} to{opacity:1} }
+
+/* ── CONTACT INFO CARDS ── */
+.info-section { padding:100px 40px;max-width:1280px;margin:0 auto; }
+.info-header { text-align:center;margin-bottom:70px; }
+.sec-tag { display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:16px; }
+.sec-tag span { display:inline-block;width:28px;height:1px;background:linear-gradient(90deg,var(--violet),var(--pink)); }
+.sec-title { font-size:clamp(30px,5vw,52px);font-weight:900;letter-spacing:-1.5px;color:#fff;margin-bottom:14px; }
+.sec-title em { font-style:normal;background:linear-gradient(135deg,var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent; }
+
+.info-cards { display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-bottom:80px; }
+.info-card {
+  background:linear-gradient(135deg,var(--surface2),rgba(20,20,58,0.8));
+  border:1px solid var(--border);border-radius:22px;padding:36px 28px;
+  text-align:center;position:relative;overflow:hidden;
+  transition:all 0.4s ease;cursor:default;
+  opacity:0;transform:translateY(30px);
 }
+.info-card.visible { opacity:1;transform:translateY(0); }
+.info-card::before { content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--card-color,linear-gradient(90deg,var(--violet),var(--pink)));transform:scaleX(0);transform-origin:left;transition:transform 0.5s; }
+.info-card:hover::before { transform:scaleX(1); }
+.info-card:hover { transform:translateY(-10px);box-shadow:0 30px 70px rgba(0,0,0,0.5); }
+.info-card-glow { position:absolute;width:120px;height:120px;border-radius:50%;filter:blur(40px);bottom:-30px;right:-20px;opacity:0.15;transition:opacity 0.4s; }
+.info-card:hover .info-card-glow { opacity:0.3; }
+.info-icon-ring { width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 22px;border:1px solid rgba(255,255,255,0.1); }
+.info-card h4 { font-size:13px;font-weight:700;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px; }
+.info-card p, .info-card a { font-size:15px;font-weight:600;color:#fff;line-height:1.6;text-decoration:none;display:block; }
+.info-card a:hover { color:var(--violet); }
+.info-card .sub { font-size:12px;color:var(--muted);margin-top:6px;font-weight:400; }
 
-.navbar-brand img{
-  width:120px;
+/* ── MAIN FORM + MAP GRID ── */
+.form-map-grid { display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start; }
+
+/* FORM */
+.form-box {
+  background:linear-gradient(135deg,var(--surface2),rgba(15,15,42,0.9));
+  border:1px solid var(--border);border-radius:28px;padding:50px 44px;
+  position:relative;overflow:hidden;
+  opacity:0;transform:translateX(-30px);transition:all 0.7s ease;
 }
+.form-box.visible { opacity:1;transform:translateX(0); }
+.form-box::before { content:'';position:absolute;top:-80px;right:-80px;width:250px;height:250px;background:radial-gradient(circle,rgba(139,92,246,0.08),transparent);border-radius:50%; }
+.form-title { font-size:26px;font-weight:800;color:#fff;margin-bottom:8px; }
+.form-sub { font-size:14px;color:var(--muted);margin-bottom:36px; }
 
-.nav-links{
-  display:flex;
-  gap:30px;
-  align-items:center;
+.form-row { display:grid;grid-template-columns:1fr 1fr;gap:16px; }
+.form-group { margin-bottom:18px;position:relative; }
+.form-label { display:block;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px; }
+.form-input {
+  width:100%;padding:14px 18px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);border-radius:12px;
+  color:#fff;font-family:'Poppins',sans-serif;font-size:14px;
+  outline:none;transition:all 0.3s;
 }
+.form-input::placeholder { color:rgba(255,255,255,0.25); }
+.form-input:focus { border-color:var(--violet);background:rgba(139,92,246,0.05);box-shadow:0 0 0 4px rgba(139,92,246,0.1); }
+.form-input:valid:not(:placeholder-shown) { border-color:rgba(16,185,129,0.5); }
+textarea.form-input { min-height:130px;resize:vertical; }
 
-.nav-links a{
-  color:#2d3748;
-  text-decoration:none;
-  font-weight:600;
-  font-size:16px;
-  transition:all 0.3s ease;
-  position:relative;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+.form-select { -webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center; }
+.form-select option { background:#1e1e3f;color:#fff; }
+
+.submit-btn {
+  width:100%;padding:16px;
+  background:linear-gradient(135deg,var(--violet),var(--pink));
+  color:#fff;border:none;border-radius:14px;
+  font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;
+  cursor:pointer;transition:all 0.3s;
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  margin-top:8px;
 }
+.submit-btn::before { content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--pink),var(--violet));opacity:0;transition:opacity 0.3s; }
+.submit-btn:hover::before { opacity:1; }
+.submit-btn:hover { transform:translateY(-3px);box-shadow:0 15px 40px rgba(139,92,246,0.5); }
+.submit-btn span { position:relative;z-index:1; }
+.submit-btn .btn-icon { position:relative;z-index:1;font-size:18px;transition:transform 0.3s; }
+.submit-btn:hover .btn-icon { transform:translateX(4px); }
 
-.nav-links a:hover{
-  color:#1f2a58;
+.wa-btn {
+  width:100%;padding:14px;margin-top:12px;
+  background:rgba(37,211,102,0.1);border:1px solid rgba(37,211,102,0.3);
+  color:#25d366;border-radius:14px;
+  font-family:'Poppins',sans-serif;font-size:14px;font-weight:700;cursor:pointer;
+  transition:all 0.3s;display:flex;align-items:center;justify-content:center;gap:8px;
 }
+.wa-btn:hover { background:rgba(37,211,102,0.2);transform:translateY(-2px);box-shadow:0 10px 30px rgba(37,211,102,0.2); }
 
-.nav-links a::after{
-  content:'';
-  position:absolute;
-  bottom:-5px;
-  left:0;
-  width:0;
-  height:2px;
-  background:#1f2a58;
-  transition:width 0.3s ease;
+/* Success Toast */
+.toast {
+  position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:linear-gradient(135deg,#10b981,#059669);
+  color:#fff;padding:16px 32px;border-radius:50px;font-size:14px;font-weight:600;
+  box-shadow:0 20px 50px rgba(0,0,0,0.4);z-index:6000;
+  opacity:0;transition:all 0.4s ease;pointer-events:none;
+  display:flex;align-items:center;gap:10px;
 }
+.toast.show { opacity:1;transform:translateX(-50%) translateY(0); }
 
-.nav-links a:hover::after{
-  width:100%;
+/* MAP */
+.map-box {
+  border-radius:28px;overflow:hidden;
+  border:1px solid var(--border);
+  box-shadow:0 30px 70px rgba(0,0,0,0.4);
+  opacity:0;transform:translateX(30px);transition:all 0.7s ease 0.2s;
 }
+.map-box.visible { opacity:1;transform:translateX(0); }
+.map-box iframe { display:block;width:100%;height:520px;border:none; }
 
-.menu-toggle{
-  display:none;
-  cursor:pointer;
-  font-size:28px;
-  color:#2d3748;
-  transition:0.3s;
-  user-select:none;
+/* ── HOURS & REACH STRIP ── */
+.strip-section { padding:80px 40px;background:var(--surface); }
+.strip-inner { max-width:1280px;margin:0 auto; }
+.strip-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:28px; }
+.strip-card {
+  background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);
+  border-radius:20px;padding:32px 28px;
+  display:flex;gap:20px;align-items:flex-start;
+  transition:all 0.3s;
+  opacity:0;transform:translateY(20px);
 }
+.strip-card.visible { opacity:1;transform:translateY(0); }
+.strip-card:hover { background:rgba(139,92,246,0.06);border-color:rgba(139,92,246,0.3);transform:translateY(-4px); }
+.strip-card-icon { width:52px;height:52px;flex-shrink:0;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:linear-gradient(135deg,rgba(139,92,246,0.15),rgba(236,72,153,0.1));border:1px solid rgba(139,92,246,0.2); }
+.strip-card-body h4 { font-size:15px;font-weight:700;color:#fff;margin-bottom:6px; }
+.strip-card-body p { font-size:13px;color:var(--muted);line-height:1.7; }
+.strip-card-body a { color:var(--violet);text-decoration:none; }
+.strip-card-body a:hover { color:var(--pink); }
 
-.menu-toggle.active{
-  color:#1f2a58;
+/* ── FOOTER ── */
+footer { background:#0f172a;color:#cbd5e1;font-size:15px;position:relative;overflow:hidden; }
+footer::before { content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,#1e40af,#7c3aed,#ec4899,#f59e0b); }
+footer::after { content:'';position:absolute;bottom:-100px;right:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(124,58,237,0.07),transparent 70%);border-radius:50%;pointer-events:none; }
+.footer-top { padding:70px 60px 50px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1.5fr;gap:50px;max-width:1300px;margin:0 auto; }
+.footer-logo { width:140px;margin-bottom:22px;filter:brightness(0) invert(1);opacity:0.88;display:block; }
+.footer-brand p { font-size:14px;line-height:1.85;color:#94a3b8;margin-bottom:28px; }
+.footer-social { display:flex;gap:11px;flex-wrap:wrap; }
+.social-btn { width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;text-decoration:none;color:#94a3b8;transition:all 0.3s;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1); }
+.social-btn:hover { transform:translateY(-4px);background:linear-gradient(135deg,#1e40af,#7c3aed);border-color:transparent;color:#fff;box-shadow:0 6px 20px rgba(30,64,175,0.45); }
+.footer-col h4 { font-size:13px;font-weight:700;color:#f1f5f9;text-transform:uppercase;letter-spacing:2px;margin-bottom:28px;position:relative;padding-bottom:14px; }
+.footer-col h4::after { content:'';position:absolute;bottom:0;left:0;width:32px;height:3px;background:linear-gradient(90deg,#1e40af,#7c3aed);border-radius:2px; }
+.footer-col ul { list-style:none;padding:0;margin:0; }
+.footer-col ul li { margin-bottom:13px; }
+.footer-col ul li a { color:#94a3b8;text-decoration:none;font-size:14px;transition:all 0.3s;display:inline-flex;align-items:center;gap:8px; }
+.footer-col ul li a::before { content:'›';color:#7c3aed;font-size:19px;line-height:1;transition:transform 0.3s; }
+.footer-col ul li a:hover { color:#fbbf24;transform:translateX(5px); }
+.footer-contact-item { display:flex;gap:14px;margin-bottom:20px;align-items:flex-start; }
+.footer-contact-icon { width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,rgba(30,64,175,0.18),rgba(124,58,237,0.18));border:1px solid rgba(124,58,237,0.2);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;transition:all 0.3s; }
+.footer-contact-item:hover .footer-contact-icon { background:linear-gradient(135deg,#1e40af,#7c3aed);border-color:transparent; }
+.footer-contact-text { font-size:13.5px;color:#94a3b8;line-height:1.65; }
+.footer-contact-text strong { display:block;color:#cbd5e1;font-weight:600;margin-bottom:3px;font-size:11.5px;text-transform:uppercase;letter-spacing:1px; }
+.footer-contact-text a { color:#94a3b8;text-decoration:none;transition:color 0.3s; }
+.footer-contact-text a:hover { color:#fbbf24; }
+.footer-map { border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);margin-top:8px;box-shadow:0 4px 20px rgba(0,0,0,0.3); }
+.footer-map iframe { display:block;width:100%;height:145px;border:none;filter:grayscale(85%) invert(92%) contrast(80%);transition:filter 0.4s; }
+.footer-map:hover iframe { filter:none; }
+.footer-divider { max-width:1300px;margin:0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),rgba(124,58,237,0.2),rgba(255,255,255,0.08),transparent); }
+.footer-bottom { padding:24px 60px;max-width:1300px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px; }
+.footer-bottom p { font-size:13px;color:#475569;margin:0; }
+.footer-bottom p strong { color:#94a3b8; }
+.footer-bottom-links { display:flex;gap:24px;flex-wrap:wrap; }
+.footer-bottom-links a { color:#475569;text-decoration:none;font-size:13px;transition:color 0.3s; }
+.footer-bottom-links a:hover { color:#fbbf24; }
+
+/* ── MOBILE ── */
+@media(max-width:900px) {
+  .info-cards { grid-template-columns:repeat(2,1fr); }
+  .form-map-grid { grid-template-columns:1fr; }
+  .map-box iframe { height:350px; }
+  .strip-grid { grid-template-columns:1fr; }
 }
-
-/* HERO SECTION */
-.hero-section{
-  background:linear-gradient(135deg, #1f2a58 0%, #2d3e6f 100%);
-  padding:140px 0 80px;
-  position:relative;
-  overflow:hidden;
-  margin-top:70px;
+@media(max-width:768px) {
+  .navbar { padding:15px 20px; }
+  .nav-links { position:absolute;top:64px;left:0;width:100%;background:rgba(8,8,24,0.98);flex-direction:column;gap:0;max-height:0;overflow:hidden;opacity:0;transition:max-height 0.5s,opacity 0.4s;border-bottom:1px solid var(--border); }
+  .nav-links.active { max-height:400px;opacity:1; }
+  .nav-links a { padding:18px 24px;border-bottom:1px solid rgba(255,255,255,0.04); }
+  .menu-toggle { display:block; }
+  .info-cards { grid-template-columns:1fr 1fr; }
+  .form-row { grid-template-columns:1fr; }
+  .info-section, .strip-section { padding:70px 20px; }
+  .form-box { padding:36px 24px; }
+  .footer-top { grid-template-columns:1fr;padding:50px 25px 35px;gap:35px; }
+  .footer-bottom { padding:20px 25px;flex-direction:column;text-align:center; }
+  .footer-bottom-links { gap:16px;justify-content:center; }
 }
-
-.hero-section::before{
-  content:'';
-  position:absolute;
-  top:-50%;
-  right:-20%;
-  width:600px;
-  height:600px;
-  background:rgba(255,255,255,0.1);
-  border-radius:50%;
-}
-
-.hero-section::after{
-  content:'';
-  position:absolute;
-  bottom:-30%;
-  left:-10%;
-  width:400px;
-  height:400px;
-  background:rgba(255,255,255,0.08);
-  border-radius:50%;
-}
-
-.hero-content{
-  position:relative;
-  z-index:2;
-  text-align:center;
-  color:white;
-}
-
-.hero-content h1{
-  font-size:56px;
-  font-weight:900;
-  text-shadow:2px 2px 4px rgba(0,0,0,0.1);
-  margin-bottom:15px;
-}
-
-.hero-content p{
-  font-size:20px;
-  color:rgba(255,255,255,0.95);
-}
-
-/* CONTACT SECTION */
-.contact-section{
-  padding:80px 40px;
-  background:white;
-}
-
-.contact-container{
-  max-width:1200px;
-  margin:0 auto;
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(350px, 1fr));
-  gap:40px;
-}
-
-.contact-box{
-  background:#f8f9fa;
-  padding:40px;
-  border-radius:15px;
-  box-shadow:0 4px 15px rgba(0,0,0,0.1);
-  transition:all 0.3s ease;
-}
-
-.contact-box:hover{
-  transform:translateY(-5px);
-  box-shadow:0 10px 30px rgba(0,0,0,0.15);
-}
-
-.contact-box h3{
-  font-size:28px;
-  font-weight:800;
-  color:#1f2a58;
-  margin-bottom:25px;
-}
-
-.contact-info{
-  display:flex;
-  flex-direction:column;
-  gap:20px;
-}
-
-.info-item{
-  display:flex;
-  align-items:flex-start;
-  gap:15px;
-}
-
-.info-icon{
-  font-size:24px;
-  margin-top:2px;
-}
-
-.info-text strong{
-  display:block;
-  font-size:16px;
-  color:#1f2a58;
-  margin-bottom:5px;
-}
-
-.info-text p{
-  font-size:15px;
-  color:#4a5568;
-  margin:0;
-  line-height:1.6;
-}
-
-/* CONTACT FORM */
-.contact-form{
-  background:#f8f9fa;
-  padding:40px;
-  border-radius:15px;
-  box-shadow:0 4px 15px rgba(0,0,0,0.1);
-}
-
-.contact-form h3{
-  font-size:28px;
-  font-weight:800;
-  color:#1f2a58;
-  margin-bottom:25px;
-}
-
-.form-group{
-  margin-bottom:20px;
-}
-
-.form-control{
-  width:100%;
-  padding:15px;
-  font-size:16px;
-  border:2px solid #e2e8f0;
-  border-radius:10px;
-  transition:all 0.3s ease;
-}
-
-.form-control:focus{
-  border-color:#1f2a58;
-  box-shadow:0 0 0 3px rgba(31,42,88,0.1);
-  outline:none;
-}
-
-textarea.form-control{
-  min-height:150px;
-  resize:vertical;
-}
-
-.submit-btn{
-  width:100%;
-  padding:16px;
-  background:linear-gradient(135deg, #1f2a58 0%, #2d3e6f 100%);
-  color:white;
-  border:none;
-  font-size:18px;
-  font-weight:700;
-  border-radius:10px;
-  cursor:pointer;
-  transition:all 0.3s ease;
-}
-
-.submit-btn:hover{
-  transform:translateY(-2px);
-  box-shadow:0 10px 30px rgba(31,42,88,0.4);
-}
-
-/* MAP SECTION */
-.map-section{
-  padding:80px 40px;
-  background:#f8f9fa;
-  text-align:center;
-}
-
-.map-section h2{
-  font-size:42px;
-  font-weight:800;
-  color:#2d3748;
-  margin-bottom:40px;
-}
-
-.map-container{
-  max-width:1200px;
-  margin:0 auto;
-  border-radius:15px;
-  overflow:hidden;
-  box-shadow:0 10px 40px rgba(0,0,0,0.15);
-}
-
-.map-container iframe{
-  width:100%;
-  height:450px;
-  border:0;
-}
-
-
-
-/* MOBILE RESPONSIVE */
-@media(max-width:768px){
-  .navbar{
-    padding:15px 20px;
-  }
-
-  .nav-links{
-    position:absolute;
-    top:70px;
-    left:0;
-    width:100%;
-    background:white;
-    display:grid;
-    grid-template-columns:repeat(6, 1fr);
-    grid-template-rows:repeat(2, auto);
-    gap:0;
-    max-height:0;
-    overflow:hidden;
-    opacity:0;
-    transform:translateY(-10px);
-    transition:max-height 0.5s ease, opacity 0.4s ease, transform 0.4s ease;
-    box-shadow:0 5px 20px rgba(0,0,0,0.1);
-    z-index:999;
-  }
-
-  .nav-links.active{
-    max-height:400px;
-    opacity:1;
-    transform:translateY(0);
-  }
-
-  .nav-links a{
-    display:block;
-    padding:20px 15px;
-    text-align:center;
-    position:relative;
-  }
-
-  .nav-links a::after{
-    content:'';
-    position:absolute;
-    bottom:8px;
-    left:50%;
-    transform:translateX(-50%);
-    width:40px;
-    height:2px;
-    background:rgba(31,42,88,0.2);
-  }
-
-  .nav-links a:nth-child(1){
-    grid-column:1 / 3;
-    grid-row:1;
-  }
-
-  .nav-links a:nth-child(2){
-    grid-column:3 / 5;
-    grid-row:1;
-  }
-
-  .nav-links a:nth-child(3){
-    grid-column:5 / 7;
-    grid-row:1;
-  }
-
-  .nav-links a:nth-child(4){
-    grid-column:2 / 4;
-    grid-row:2;
-  }
-
-  .nav-links a:nth-child(5){
-    grid-column:4 / 6;
-    grid-row:2;
-  }
-
-  .menu-toggle{
-    display:block;
-    transition:0.4s;
-  }
-
-  .menu-toggle.active{
-    transform:rotate(90deg);
-  }
-
-  .hero-content h1{
-    font-size:36px;
-  }
-
-  .hero-content p{
-    font-size:18px;
-  }
-
-  .contact-container{
-    grid-template-columns:1fr;
-  }
-
-  .contact-box,
-  .contact-form{
-    padding:30px 20px;
-  }
-
-  .map-container iframe{
-    height:350px;
-  }
-}
-
-
-
-
-/* ===== FOOTER ===== */
-footer{ background:#0f172a; color:#cbd5e1; font-size:15px; position:relative; overflow:hidden; }
-footer::before{ content:''; position:absolute; top:0;left:0;width:100%;height:4px; background:linear-gradient(90deg,#1e40af,#7c3aed,#ec4899,#f59e0b); }
-footer::after{ content:''; position:absolute; bottom:-100px;right:-100px; width:400px;height:400px; background:radial-gradient(circle,rgba(124,58,237,0.07),transparent 70%); border-radius:50%; pointer-events:none; }
-.footer-top{ padding:70px 60px 50px; display:grid; grid-template-columns:1.6fr 1fr 1fr 1.5fr; gap:50px; max-width:1300px; margin:0 auto; }
-.footer-logo{ width:140px; margin-bottom:22px; filter:brightness(0) invert(1); opacity:0.88; display:block; }
-.footer-brand p{ font-size:14px; line-height:1.85; color:#94a3b8; margin-bottom:28px; }
-.footer-social{ display:flex; gap:11px; flex-wrap:wrap; }
-.social-btn{ width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;text-decoration:none;color:#94a3b8;transition:all 0.3s ease;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1); }
-.social-btn:hover{ transform:translateY(-4px);background:linear-gradient(135deg,#1e40af,#7c3aed);border-color:transparent;color:#fff;box-shadow:0 6px 20px rgba(30,64,175,0.45); }
-.footer-col h4{ font-size:13px;font-weight:700;color:#f1f5f9;text-transform:uppercase;letter-spacing:2px;margin-bottom:28px;position:relative;padding-bottom:14px; }
-.footer-col h4::after{ content:'';position:absolute;bottom:0;left:0;width:32px;height:3px;background:linear-gradient(90deg,#1e40af,#7c3aed);border-radius:2px; }
-.footer-col ul{ list-style:none;padding:0;margin:0; }
-.footer-col ul li{ margin-bottom:13px; }
-.footer-col ul li a{ color:#94a3b8;text-decoration:none;font-size:14px;transition:all 0.3s ease;display:inline-flex;align-items:center;gap:8px; }
-.footer-col ul li a::before{ content:'›';color:#7c3aed;font-size:19px;line-height:1;transition:transform 0.3s ease; }
-.footer-col ul li a:hover{ color:#fbbf24;transform:translateX(5px); }
-.footer-col ul li a:hover::before{ transform:translateX(3px); }
-.footer-contact-item{ display:flex;gap:14px;margin-bottom:20px;align-items:flex-start; }
-.footer-contact-icon{ width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,rgba(30,64,175,0.18),rgba(124,58,237,0.18));border:1px solid rgba(124,58,237,0.2);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;transition:all 0.3s ease; }
-.footer-contact-item:hover .footer-contact-icon{ background:linear-gradient(135deg,#1e40af,#7c3aed);border-color:transparent; }
-.footer-contact-text{ font-size:13.5px;color:#94a3b8;line-height:1.65; }
-.footer-contact-text strong{ display:block;color:#cbd5e1;font-weight:600;margin-bottom:3px;font-size:11.5px;text-transform:uppercase;letter-spacing:1px; }
-.footer-contact-text a{ color:#94a3b8;text-decoration:none;transition:color 0.3s; }
-.footer-contact-text a:hover{ color:#fbbf24; }
-.footer-map{ border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);margin-top:8px;box-shadow:0 4px 20px rgba(0,0,0,0.3); }
-.footer-map iframe{ display:block;width:100%;height:145px;border:none;filter:grayscale(85%) invert(92%) contrast(80%);transition:filter 0.4s ease; }
-.footer-map:hover iframe{ filter:grayscale(0%) invert(0%) contrast(100%); }
-.footer-divider{ max-width:1300px;margin:0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),rgba(124,58,237,0.2),rgba(255,255,255,0.08),transparent); }
-.footer-bottom{ padding:24px 60px;max-width:1300px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px; }
-.footer-bottom p{ font-size:13px;color:#475569;margin:0; }
-.footer-bottom p strong{ color:#94a3b8; }
-.footer-bottom-links{ display:flex;gap:24px;flex-wrap:wrap; }
-.footer-bottom-links a{ color:#475569;text-decoration:none;font-size:13px;transition:color 0.3s; }
-.footer-bottom-links a:hover{ color:#fbbf24; }
-
-/* Footer mobile */
-@media(max-width:768px){
-  .footer-top{ grid-template-columns:1fr;padding:50px 25px 35px;gap:35px; }
-  .footer-bottom{ padding:20px 25px;flex-direction:column;text-align:center;gap:12px; }
-  .footer-bottom-links{ gap:16px;justify-content:center; }
+@media(max-width:480px) {
+  .info-cards { grid-template-columns:1fr; }
+  .hero-cta { flex-direction:column;align-items:center; }
 }
 </style>
 </head>
-
 <body>
 
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="toast" id="toast">✅ Message sent via WhatsApp!</div>
+
 <!-- NAVBAR -->
-<nav class="navbar">
+<nav class="navbar" id="navbar">
   <a class="navbar-brand" href="../">
     <img src="{% static '/img/isonpnglogo.png' %}" alt="Ison Academy">
   </a>
-  
   <div class="menu-toggle" onclick="toggleMenu()">☰</div>
-  
   <div class="nav-links" id="navMenu">
     <a href="../">Home</a>
     <a href="../courses">Courses</a>
     <a href="../gallery">Gallery</a>
     <a href="../about">About Us</a>
-    <a href="../contact">Contact</a>
+    <a href="../contact" class="active">Contact</a>
   </div>
 </nav>
 
-<!-- HERO SECTION -->
-<section class="hero-section">
+<!-- HERO -->
+<section class="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-mesh"></div>
+  <div class="hs hs1"></div>
+  <div class="hs hs2"></div>
+  <div class="hs hs3"></div>
   <div class="hero-content">
-    <h1>Contact Us</h1>
-    <p>We're here to help you with any enquiry</p>
+    <div class="hero-label">Let's Connect</div>
+    <h1 class="hero-title">
+      <span class="w1">Get in</span>
+      <span class="w2">Touch</span>
+    </h1>
+    <p class="hero-sub">Have a question? We'd love to hear from you — reach out anytime</p>
+    <div class="hero-cta">
+      <a href="tel:+917012707099" class="btn-primary"><span>📞</span><span>Call Now</span></a>
+      <a href="https://wa.me/917012707099" class="btn-wa" target="_blank"><span>💬</span><span>WhatsApp Us</span></a>
+    </div>
   </div>
+  <div class="hero-scroll"><span>Scroll</span><div class="scroll-line"></div></div>
 </section>
 
-<!-- CONTACT SECTION -->
-<section class="contact-section">
-  <div class="contact-container">
-    
-    <!-- CONTACT DETAILS -->
-    <div class="contact-box">
-      <h3>Get in Touch</h3>
-      <div class="contact-info">
-        <div class="info-item">
-          <div class="info-icon">📍</div>
-          <div class="info-text">
-            <strong>Address</strong>
-            <p>1st floor, In between Amarjyothi silks and MAX, Junction, Kottarakkara - Kollam Rd, above TATA Capital Limited, near CADD Centre, Kadapakkada, Kollam, Kerala 691019</p>
-          </div>
-        </div>
-        
-        <div class="info-item">
-          <div class="info-icon">📞</div>
-          <div class="info-text">
-            <strong>Phone</strong>
-            <p>+91 70127 07099</p>
-          </div>
-        </div>
-        
-        <div class="info-item">
-          <div class="info-icon">📧</div>
-          <div class="info-text">
-            <strong>Email</strong>
-            <p>info@isonacademy.com</p>
-          </div>
-        </div>
-      </div>
-    </div>
+<!-- INFO CARDS -->
+<div class="info-section">
+  <div class="info-header">
+    <div class="sec-tag"><span></span> Contact Details <span></span></div>
+    <h2 class="sec-title">Ways to <em>Reach Us</em></h2>
+  </div>
 
-    <!-- CONTACT FORM -->
-    <div class="contact-form">
-      <h3>Send a Message</h3>
+  <div class="info-cards">
+    <div class="info-card" style="--card-color:linear-gradient(90deg,#3b82f6,#06b6d4);transition-delay:0s;">
+      <div class="info-card-glow" style="background:#3b82f6;"></div>
+      <div class="info-icon-ring" style="background:rgba(59,130,246,0.12);border-color:rgba(59,130,246,0.3);">📍</div>
+      <h4>Location</h4>
+      <p>1st floor, Kadapakkada, Kollam</p>
+      <div class="sub">Kerala, India — 691019</div>
+    </div>
+    <div class="info-card" style="--card-color:linear-gradient(90deg,#10b981,#06b6d4);transition-delay:0.1s;">
+      <div class="info-card-glow" style="background:#10b981;"></div>
+      <div class="info-icon-ring" style="background:rgba(16,185,129,0.12);border-color:rgba(16,185,129,0.3);">📞</div>
+      <h4>Phone / WhatsApp</h4>
+      <a href="tel:+917012707099">+91 70127 07099</a>
+      <div class="sub">Mon–Sat, 9AM–5:30PM</div>
+    </div>
+    <div class="info-card" style="--card-color:linear-gradient(90deg,#f59e0b,#ec4899);transition-delay:0.2s;">
+      <div class="info-card-glow" style="background:#f59e0b;"></div>
+      <div class="info-icon-ring" style="background:rgba(245,158,11,0.12);border-color:rgba(245,158,11,0.3);">✉️</div>
+      <h4>Email</h4>
+      <a href="mailto:info@isonacademy.com">info@isonacademy.com</a>
+      <div class="sub">We reply within 24 hours</div>
+    </div>
+    <div class="info-card" style="--card-color:linear-gradient(90deg,#8b5cf6,#ec4899);transition-delay:0.3s;">
+      <div class="info-card-glow" style="background:#8b5cf6;"></div>
+      <div class="info-icon-ring" style="background:rgba(139,92,246,0.12);border-color:rgba(139,92,246,0.3);">🕐</div>
+      <h4>Working Hours</h4>
+      <p>Mon – Sat</p>
+      <div class="sub">9:00 AM – 5:30 PM IST</div>
+    </div>
+  </div>
+
+  <!-- FORM + MAP -->
+  <div class="form-map-grid">
+    <!-- FORM -->
+    <div class="form-box" id="formBox">
+      <div class="form-title">Send Us a Message</div>
+      <div class="form-sub">Fill in your details and we'll get back to you within 24 hours</div>
       <form id="contactForm">
-        <div class="form-group">
-          <input type="text" id="cname" class="form-control" placeholder="Your Name" required>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input type="text" id="cname" class="form-input" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" id="cphone" class="form-input" placeholder="+91 98765 43210" required>
+          </div>
         </div>
         <div class="form-group">
-          <input type="email" id="cemail" class="form-control" placeholder="Your Email" required>
+          <label class="form-label">Email Address</label>
+          <input type="email" id="cemail" class="form-input" placeholder="you@example.com" required>
         </div>
         <div class="form-group">
-          <input type="tel" id="cphone" class="form-control" placeholder="Phone Number" required>
+          <label class="form-label">Course Interested In</label>
+          <select id="ccourse" class="form-input form-select">
+            <option value="" disabled selected>Select a course...</option>
+            <optgroup label="Civil Engineering">
+              <option>Diploma in Architectural Design with AI</option>
+              <option>Diploma in BIM with AI</option>
+              <option>Diploma in Structural Design with AI</option>
+              <option>Certificate in AutoCAD</option>
+              <option>Certificate in Revit</option>
+            </optgroup>
+            <optgroup label="Mechanical Engineering">
+              <option>Diploma in Product Design with AI</option>
+              <option>Certificate in SolidWorks</option>
+              <option>Certificate in CATIA</option>
+            </optgroup>
+            <optgroup label="Information Technology">
+              <option>Diploma in Data Science with AI</option>
+              <option>Diploma in AI & Machine Learning</option>
+              <option>Diploma in Full Stack Development</option>
+              <option>Diploma in Data Analytics (Power BI)</option>
+            </optgroup>
+            <optgroup label="Office & Management">
+              <option>Office Automation</option>
+              <option>Tally Financial Accounting</option>
+              <option>SAP Training</option>
+              <option>HR Management</option>
+              <option>Business Accounting & Taxation</option>
+            </optgroup>
+            <option value="other">Other / Not sure yet</option>
+          </select>
         </div>
         <div class="form-group">
-          <textarea id="cmessage" class="form-control" placeholder="Your Message" required></textarea>
+          <label class="form-label">Your Message</label>
+          <textarea id="cmessage" class="form-input" placeholder="Tell us about yourself or ask a question..."></textarea>
         </div>
-        <button type="submit" class="submit-btn">Send Message</button>
+        <button type="submit" class="submit-btn">
+          <span>Send via WhatsApp</span>
+          <span class="btn-icon">💬</span>
+        </button>
+        <button type="button" class="wa-btn" onclick="openWA()">
+          🟢 Chat Directly on WhatsApp
+        </button>
       </form>
     </div>
 
+    <!-- MAP -->
+    <div class="map-box" id="mapBox">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3941.8649533099174!2d76.60169297573198!3d8.892145591163837!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b05fdc5aadd3ab5%3A0x8b1a42a2e73ac6a4!2sISON%20ACADEMY!5e0!3m2!1sen!2sin!4v1773402626559!5m2!1sen!2sin"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
   </div>
-</section>
+</div>
 
-<!-- MAP SECTION -->
-<section class="map-section">
-  <h2>Find Us on Map</h2>
-  <div class="map-container">
-    <iframe 
-      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3941.8649533099174!2d76.60169297573198!3d8.892145591163837!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b05fdc5aadd3ab5%3A0x8b1a42a2e73ac6a4!2sISON%20ACADEMY!5e0!3m2!1sen!2sin!4v1773402626559!5m2!1sen!2sin" 
-      allowfullscreen="" 
-      loading="lazy">
-    </iframe>
+<!-- STRIP CARDS -->
+<div class="strip-section">
+  <div class="strip-inner">
+    <div style="text-align:center;margin-bottom:50px;">
+      <div class="sec-tag" style="justify-content:center;"><span></span> More Ways <span></span></div>
+      <h2 class="sec-title" style="font-size:clamp(26px,4vw,40px);">Everything You <em>Need to Know</em></h2>
+    </div>
+    <div class="strip-grid">
+      <div class="strip-card" style="transition-delay:0s;">
+        <div class="strip-card-icon">📍</div>
+        <div class="strip-card-body">
+          <h4>Find Our Campus</h4>
+          <p>1st floor, between Amarjyothi Silks & MAX, above TATA Capital, near CADD Centre, Kadapakkada, Kollam, Kerala 691019</p>
+        </div>
+      </div>
+      <div class="strip-card" style="transition-delay:0.1s;">
+        <div class="strip-card-icon">📱</div>
+        <div class="strip-card-body">
+          <h4>Follow Us Online</h4>
+          <p>Stay updated with new batches, events & student success stories. Follow us on <a href="https://www.instagram.com/ison_academy_official" target="_blank">Instagram</a> and social media.</p>
+        </div>
+      </div>
+      <div class="strip-card" style="transition-delay:0.2s;">
+        <div class="strip-card-icon">🎓</div>
+        <div class="strip-card-body">
+          <h4>Visit for a Free Demo</h4>
+          <p>Walk in anytime between 9AM–5:30PM (Mon–Sat) for a free demo class and campus tour. No appointment needed.</p>
+        </div>
+      </div>
+    </div>
   </div>
-</section>
+</div>
 
 <!-- FOOTER -->
 <footer>
   <div class="footer-top">
-
-    <!-- Brand -->
     <div class="footer-col footer-brand">
       <img src="{% static '/img/isonpnglogo.png' %}" alt="Ison Academy" class="footer-logo">
       <p>Ison Academy is a premier professional training institute empowering students and working professionals with industry-ready skills in Engineering, IT, Business, and Digital Marketing.</p>
@@ -555,8 +483,6 @@ footer::after{ content:''; position:absolute; bottom:-100px;right:-100px; width:
         <a href="https://wa.me/917012707099" class="social-btn">wa</a>
       </div>
     </div>
-
-    <!-- Quick Links -->
     <div class="footer-col">
       <h4>Quick Links</h4>
       <ul>
@@ -568,8 +494,6 @@ footer::after{ content:''; position:absolute; bottom:-100px;right:-100px; width:
         <li><a href="#enquiry">Enquire Now</a></li>
       </ul>
     </div>
-
-    <!-- Courses -->
     <div class="footer-col">
       <h4>Our Courses</h4>
       <ul>
@@ -581,115 +505,90 @@ footer::after{ content:''; position:absolute; bottom:-100px;right:-100px; width:
         <li><a href="#">Accounting Software</a></li>
       </ul>
     </div>
-
-    <!-- Contact & Map -->
     <div class="footer-col">
       <h4>Contact Us</h4>
       <div class="footer-contact-item">
         <div class="footer-contact-icon">📍</div>
-        <div class="footer-contact-text">
-          <strong>Our Location</strong>
-          Ison Academy, Kollam,<br>Kerala, India — 691008
-        </div>
+        <div class="footer-contact-text"><strong>Our Location</strong>Ison Academy, Kollam,<br>Kerala, India — 691008</div>
       </div>
       <div class="footer-contact-item">
         <div class="footer-contact-icon">📞</div>
-        <div class="footer-contact-text">
-          <strong>Phone / WhatsApp</strong>
-          <a href="tel:+917012707099">+91 70127 07099</a>
-        </div>
+        <div class="footer-contact-text"><strong>Phone / WhatsApp</strong><a href="tel:+917012707099">+91 70127 07099</a></div>
       </div>
       <div class="footer-contact-item">
         <div class="footer-contact-icon">✉️</div>
-        <div class="footer-contact-text">
-          <strong>Email Us</strong>
-          <a href="mailto:info@isonacademy.com">info@isonacademy.com</a>
-        </div>
+        <div class="footer-contact-text"><strong>Email Us</strong><a href="mailto:info@isonacademy.com">info@isonacademy.com</a></div>
       </div>
       <div class="footer-contact-item">
         <div class="footer-contact-icon">🕐</div>
-        <div class="footer-contact-text">
-          <strong>Working Hours</strong>
-          Mon – Sat: 9:00 AM – 5:30 PM
-        </div>
+        <div class="footer-contact-text"><strong>Working Hours</strong>Mon – Sat: 9:00 AM – 5:30 PM</div>
       </div>
       <div class="footer-map">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3941.8649533099174!2d76.60169297573198!3d8.892145591163837!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b05fdc5aadd3ab5%3A0x8b1a42a2e73ac6a4!2sISON%20ACADEMY!5e0!3m2!1sen!2sin!4v1773402626559!5m2!1sen!2sin"
-          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d246.36655898922163!2d76.60427183222266!3d8.892146472105857!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b05fcfaef7c9297%3A0x83458a8a63ba58e2!2sISON%20ACADEMY%20%7C%20CADD%20CENTRE%20%7C%20Kadapakkada%2C%20Kollam!5e0!3m2!1sen!2sin!4v1777022467742!5m2!1sen!2sin"  allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </div>
-
   </div>
   <div class="footer-divider"></div>
   <div class="footer-bottom">
     <p>© 2025 <strong>Ison Academy</strong>. All Rights Reserved</p>
     <div class="footer-bottom-links">
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms of Service</a>
-      <a href="#">Refund Policy</a>
-      <a href="#">Sitemap</a>
+      <a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Refund Policy</a><a href="#">Sitemap</a>
     </div>
   </div>
 </footer>
 
 <script>
-function toggleMenu() {
-  const menu = document.getElementById("navMenu");
-  const icon = document.querySelector(".menu-toggle");
+/* ── CURSOR ── */
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let cx=0,cy=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{cx=e.clientX;cy=e.clientY;});
+(function animC(){cur.style.transform=`translate(${cx-6}px,${cy-6}px)`;rx+=(cx-rx)*0.12;ry+=(cy-ry)*0.12;ring.style.transform=`translate(${rx-18}px,${ry-18}px)`;requestAnimationFrame(animC);})();
+document.querySelectorAll('a,button,.info-card,.strip-card').forEach(el=>{el.addEventListener('mouseenter',()=>{ring.style.width='56px';ring.style.height='56px';});el.addEventListener('mouseleave',()=>{ring.style.width='36px';ring.style.height='36px';});});
 
-  menu.classList.toggle("active");
-  icon.classList.toggle("active");
+/* ── NAVBAR ── */
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50));
 
-  icon.innerHTML = menu.classList.contains("active") ? "✖" : "☰";
-}
+/* ── MENU ── */
+function toggleMenu(){const m=document.getElementById('navMenu'),t=document.querySelector('.menu-toggle');m.classList.toggle('active');t.innerHTML=m.classList.contains('active')?'✖':'☰';}
+document.addEventListener('click',e=>{const m=document.getElementById('navMenu'),t=document.querySelector('.menu-toggle');if(!m.contains(e.target)&&!t.contains(e.target)){m.classList.remove('active');t.innerHTML='☰';}});
 
-// Close menu when clicking outside
-document.addEventListener('click', function(event) {
-  const navMenu = document.getElementById('navMenu');
-  const menuToggle = document.querySelector('.menu-toggle');
-  
-  if (!navMenu.contains(event.target) && !menuToggle.contains(event.target)) {
-    navMenu.classList.remove('active');
-    menuToggle.classList.remove('active');
-    menuToggle.innerHTML = "☰";
+/* ── PARTICLES ── */
+(function(){
+  const canvas=document.getElementById('hero-canvas'),ctx=canvas.getContext('2d');
+  let W,H,ps=[];
+  function resize(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight;}
+  resize();window.addEventListener('resize',resize);
+  const cols=['rgba(139,92,246,','rgba(236,72,153,','rgba(245,158,11,','rgba(6,182,212,'];
+  for(let i=0;i<75;i++)ps.push({x:Math.random()*1920,y:Math.random()*1080,r:Math.random()*2+0.5,vx:(Math.random()-0.5)*0.38,vy:(Math.random()-0.5)*0.38,c:cols[Math.floor(Math.random()*cols.length)],o:Math.random()*0.5+0.1});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.c+p.o+')';ctx.fill();});
+    for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){const dx=ps[i].x-ps[j].x,dy=ps[i].y-ps[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<130){ctx.beginPath();ctx.moveTo(ps[i].x,ps[i].y);ctx.lineTo(ps[j].x,ps[j].y);ctx.strokeStyle=`rgba(139,92,246,${0.07*(1-d/130)})`;ctx.lineWidth=0.5;ctx.stroke();}}
+    requestAnimationFrame(draw);
   }
-});
+  draw();
+})();
 
-// Close menu when clicking on a link
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', function() {
-    const navMenu = document.getElementById('navMenu');
-    const menuToggle = document.querySelector('.menu-toggle');
-    
-    navMenu.classList.remove('active');
-    menuToggle.classList.remove('active');
-    menuToggle.innerHTML = "☰";
-  });
-});
+/* ── SCROLL REVEAL ── */
+const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target);}});},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.info-card,.form-box,.map-box,.strip-card').forEach(el=>ro.observe(el));
 
-// Form submission
-document.getElementById("contactForm").addEventListener("submit", function(e){
+/* ── FORM SUBMIT ── */
+document.getElementById('contactForm').addEventListener('submit',function(e){
   e.preventDefault();
-
-  let name = document.getElementById("cname").value;
-  let email = document.getElementById("cemail").value;
-  let phone = document.getElementById("cphone").value;
-  let message = document.getElementById("cmessage").value;
-
-  let whatsappMessage = `New Contact Message:
-Name: ${name}
-Email: ${email}
-Phone: ${phone}
-Message: ${message}`;
-
-  let whatsappNumber = "917012707099";
-  let url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
-
-  window.open(url, "_blank");
+  const name=document.getElementById('cname').value;
+  const email=document.getElementById('cemail').value;
+  const phone=document.getElementById('cphone').value;
+  const course=document.getElementById('ccourse').value||'Not specified';
+  const message=document.getElementById('cmessage').value;
+  const msg=`🎓 *New Enquiry — Ison Academy*\n\n👤 *Name:* ${name}\n📞 *Phone:* ${phone}\n✉️ *Email:* ${email}\n📚 *Course:* ${course}\n💬 *Message:* ${message||'No message'}`;
+  window.open(`https://wa.me/917012707099?text=${encodeURIComponent(msg)}`,'_blank');
+  const toast=document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'),3500);
 });
-</script>
 
+function openWA(){ window.open('https://wa.me/917012707099','_blank'); }
+</script>
 </body>
 </html>

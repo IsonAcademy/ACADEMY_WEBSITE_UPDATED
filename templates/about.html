@@ -4,576 +4,517 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About – Ison Academy</title>
+<title>About Us | Ison Academy Kerala</title>
+<meta name="description" content="Ison Academy is a leading training institute in Kerala offering CADD, IT, and management courses. We focus on practical learning, expert training, and career-oriented programs to help students succeed in the industry.">
+<meta name="author" content="Ison Academy">
+<meta property="og:title" content="Ison Academy | CADD, Data Science & IT Training in Kerala">
+<meta property="og:description" content="Join Ison Academy for CADD, BIM, Data Science, Python, Full Stack Development, SAP, and Project Management courses with practical training.">
+<meta property="og:url" content="https://isonacademy.com">
+<meta property="og:type" content="website">
+<link rel="icon" href="/static/img/favicon.ico" type="image/x-icon">
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KLSWHQLR46"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KLSWHQLR46');
+</script>
 
 <style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+:root {
+  --bg: #080818;
+  --surface: #0f0f2a;
+  --surface2: #14143a;
+  --violet: #8b5cf6;
+  --pink: #ec4899;
+  --cyan: #06b6d4;
+  --gold: #f59e0b;
+  --green: #10b981;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: rgba(139,92,246,0.2);
 }
 
-body{
-  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background:#f8f9fa;
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
 }
 
-/* NAVBAR */
-.navbar{
-  background:white;
-  box-shadow:0 2px 10px rgba(0,0,0,0.08);
-  padding:20px 50px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  position:fixed;
-  top:0;
-  left:0;
-  width:100%;
-  z-index:1000;
-}
+/* ── CURSOR ── */
+.cursor { width:12px;height:12px;background:var(--violet);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;mix-blend-mode:difference; }
+.cursor-ring { width:36px;height:36px;border:1.5px solid rgba(139,92,246,0.5);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:width 0.3s,height 0.3s; }
 
-.navbar-brand img{
-  width:120px;
-}
+/* ── NAVBAR ── */
+.navbar { background:rgba(8,8,24,0.92);backdrop-filter:blur(20px);padding:18px 50px;display:flex;justify-content:space-between;align-items:center;position:fixed;top:0;left:0;width:100%;z-index:1000;border-bottom:1px solid var(--border);transition:padding 0.3s; }
+.navbar.scrolled { padding:12px 50px; }
+.navbar-brand img { width:120px;transition:transform 0.3s; }
+.navbar-brand img:hover { transform:scale(1.05); }
+.nav-links { display:flex;gap:32px;align-items:center; }
+.nav-links a { color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;letter-spacing:0.5px;position:relative;transition:color 0.3s; }
+.nav-links a:hover, .nav-links a.active { color:#fff; }
+.nav-links a::after { content:'';position:absolute;bottom:-6px;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--violet),var(--pink));transition:width 0.3s; }
+.nav-links a:hover::after, .nav-links a.active::after { width:100%; }
+.menu-toggle { display:none;cursor:pointer;font-size:26px;color:var(--violet); }
 
-.nav-links{
-  display:flex;
-  gap:30px;
-  align-items:center;
-}
-
-.nav-links a{
-  color:#2d3748;
-  text-decoration:none;
-  font-weight:600;
-  font-size:16px;
-  transition:all 0.3s ease;
-  position:relative;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.nav-links a:hover{
-  color:#1f2a58;
-}
-
-.nav-links a::after{
-  content:'';
-  position:absolute;
-  bottom:-5px;
-  left:0;
-  width:0;
-  height:2px;
-  background:#1f2a58;
-  transition:width 0.3s ease;
-}
-
-.nav-links a:hover::after{
-  width:100%;
-}
-
-.menu-toggle{
-  display:none;
-  cursor:pointer;
-  font-size:28px;
-  color:#2d3748;
-  transition:0.3s;
-  user-select:none;
-}
-
-.menu-toggle.active{
-  color:#1f2a58;
-}
-
-/* HERO SECTION */
-.hero-section{
-  background:linear-gradient(135deg, #1f2a58 0%, #2d3e6f 100%);
-  padding:140px 0 80px;
-  position:relative;
+/* ── HERO ── */
+.hero {
+  position:relative;height:100vh;min-height:600px;
+  display:flex;align-items:center;justify-content:center;
   overflow:hidden;
-  margin-top:70px;
 }
-
-.hero-section::before{
-  content:'';
-  position:absolute;
-  top:-50%;
-  right:-20%;
-  width:600px;
-  height:600px;
-  background:rgba(255,255,255,0.1);
-  border-radius:50%;
+#hero-canvas { position:absolute;inset:0;width:100%;height:100%; }
+.hero-mesh {
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 15% 40%, rgba(139,92,246,0.22), transparent),
+    radial-gradient(ellipse 50% 70% at 85% 60%, rgba(16,185,129,0.15), transparent),
+    radial-gradient(ellipse 60% 50% at 50% 90%, rgba(6,182,212,0.1), transparent);
+  animation:meshPulse 9s ease-in-out infinite alternate;
 }
+@keyframes meshPulse { 0%{opacity:0.6;transform:scale(1)} 100%{opacity:1;transform:scale(1.04)} }
 
-.hero-section::after{
-  content:'';
-  position:absolute;
-  bottom:-30%;
-  left:-10%;
-  width:400px;
-  height:400px;
-  background:rgba(255,255,255,0.08);
-  border-radius:50%;
+.hero-shape { position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none; }
+.hs1 { width:550px;height:550px;background:rgba(139,92,246,0.12);top:-15%;left:-10%;animation:fS 13s ease-in-out infinite; }
+.hs2 { width:380px;height:380px;background:rgba(16,185,129,0.1);bottom:-10%;right:-5%;animation:fS 16s ease-in-out infinite reverse; }
+.hs3 { width:280px;height:280px;background:rgba(6,182,212,0.08);top:40%;left:65%;animation:fS 11s ease-in-out infinite 4s; }
+@keyframes fS { 0%,100%{transform:translate(0,0) scale(1)} 33%{transform:translate(25px,-20px) scale(1.05)} 66%{transform:translate(-15px,18px) scale(0.95)} }
+
+.hero-content { position:relative;z-index:2;text-align:center;padding:0 20px; }
+.hero-label {
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.4);
+  color:var(--green);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  padding:8px 22px;border-radius:30px;margin-bottom:28px;
+  animation:fadeUp 0.8s ease both;
 }
-
-.hero-content{
-  position:relative;
-  z-index:2;
-  text-align:center;
-  color:white;
+.hero-label::before { content:'✦';font-size:10px; }
+.hero-title {
+  font-size:clamp(52px,10vw,110px);font-weight:900;line-height:1;letter-spacing:-3px;margin-bottom:22px;
+  animation:fadeUp 0.9s ease 0.1s both;
 }
-
-.hero-content h1{
-  font-size:56px;
-  font-weight:900;
-  text-shadow:2px 2px 4px rgba(0,0,0,0.1);
+.hero-title .w1 { display:block;color:#fff; }
+.hero-title .w2 {
+  display:block;
+  background:linear-gradient(135deg,var(--green),var(--cyan),var(--violet));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  background-size:200%;animation:gradShift 5s ease infinite;
 }
+@keyframes gradShift { 0%,100%{background-position:0%} 50%{background-position:100%} }
+.hero-sub { font-size:18px;color:var(--muted);margin-bottom:50px;animation:fadeUp 1s ease 0.2s both; }
 
-/* ABOUT SECTION */
-.about-section{
-  padding:80px 40px;
-  background:white;
+.hero-stats { display:flex;gap:50px;justify-content:center;flex-wrap:wrap;animation:fadeUp 1s ease 0.35s both; }
+.stat { text-align:center; }
+.stat-num { font-size:38px;font-weight:900;letter-spacing:-1px;background:linear-gradient(135deg,var(--green),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent; }
+.stat-label { font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase; }
+
+.hero-scroll { position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:11px;letter-spacing:2px;text-transform:uppercase;animation:fadeIn 1.5s ease 1s both; }
+.scroll-line { width:1px;height:50px;background:linear-gradient(to bottom,var(--green),transparent);animation:sPulse 2s ease-in-out infinite; }
+@keyframes sPulse { 0%,100%{opacity:0.4;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(1.1)} }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+/* ── SECTION COMMONS ── */
+.section { padding:110px 40px;max-width:1280px;margin:0 auto; }
+.section-full { padding:110px 40px;background:var(--surface); }
+.section-full-inner { max-width:1280px;margin:0 auto; }
+
+.sec-tag { display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:16px; }
+.sec-tag span { display:inline-block;width:28px;height:1px;background:linear-gradient(90deg,var(--violet),var(--pink)); }
+.sec-title { font-size:clamp(30px,5vw,52px);font-weight:900;letter-spacing:-1.5px;color:#fff;line-height:1.1;margin-bottom:16px; }
+.sec-title em { font-style:normal;background:linear-gradient(135deg,var(--green),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent; }
+.sec-desc { font-size:16px;color:var(--muted);line-height:1.8; }
+
+/* ── WHO WE ARE ── */
+.who-grid { display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:0; }
+.who-image-wrap { position:relative; }
+.who-image-wrap img { width:100%;border-radius:24px;display:block;box-shadow:0 30px 80px rgba(0,0,0,0.6); }
+.who-image-wrap::before {
+  content:'';position:absolute;inset:-3px;border-radius:26px;
+  background:linear-gradient(135deg,var(--green),var(--cyan),var(--violet));
+  z-index:-1;opacity:0.5;filter:blur(2px);
 }
-
-.about-container{
-  max-width:1200px;
-  margin:0 auto;
-  display:flex;
-  align-items:center;
-  gap:60px;
+.who-image-wrap::after {
+  content:'';position:absolute;top:20px;left:20px;right:-20px;bottom:-20px;
+  border-radius:24px;border:1px solid rgba(139,92,246,0.2);z-index:-2;
 }
-
-.about-text{
-  flex:1;
+.who-badge {
+  position:absolute;bottom:-24px;right:-24px;
+  background:linear-gradient(135deg,var(--green),var(--cyan));
+  border-radius:20px;padding:20px 28px;text-align:center;
+  box-shadow:0 20px 50px rgba(16,185,129,0.4);
 }
+.who-badge-num { font-size:36px;font-weight:900;color:#fff;display:block;letter-spacing:-1px; }
+.who-badge-txt { font-size:11px;font-weight:700;color:rgba(255,255,255,0.8);letter-spacing:1px;text-transform:uppercase; }
 
-.about-text h2{
-  font-size:42px;
-  font-weight:800;
-  color:#1f2a58;
-  margin-bottom:25px;
-}
-
-.about-text p{
-  font-size:18px;
-  line-height:1.8;
-  color:#4a5568;
-  margin-bottom:20px;
-  text-align:justify;
-}
-
-.about-image{
-  flex:0 0 450px;
-}
-
-.about-image img{
-  width:100%;
-  border-radius:15px;
-  box-shadow:0 10px 40px rgba(0,0,0,0.15);
-}
-
-/* MISSION VISION SECTION */
-.mv-section{
-  padding:80px 40px;
-  background:#f8f9fa;
-}
-
-.mv-container{
-  max-width:1200px;
-  margin:0 auto;
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(450px, 1fr));
-  gap:40px;
-}
-
-.mv-card{
-  background:white;
-  padding:50px 40px;
-  border-radius:15px;
-  box-shadow:0 4px 15px rgba(0,0,0,0.1);
-  text-align:center;
+.who-text p { font-size:16px;color:var(--muted);line-height:1.9;margin-bottom:24px; }
+.who-pillars { display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px; }
+.pillar {
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);
+  border-radius:16px;padding:20px;
   transition:all 0.3s ease;
+  opacity:0;transform:translateY(20px);
 }
+.pillar.visible { opacity:1;transform:translateY(0); }
+.pillar:hover { background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.3);transform:translateY(-4px); }
+.pillar-icon { font-size:24px;margin-bottom:10px; }
+.pillar-label { font-size:13px;font-weight:700;color:#fff; }
+.pillar-sub { font-size:12px;color:var(--muted);margin-top:4px; }
 
-.mv-card:hover{
-  transform:translateY(-10px);
-  box-shadow:0 15px 40px rgba(0,0,0,0.15);
+/* ── MISSION VISION ── */
+.mv-grid { display:grid;grid-template-columns:1fr 1fr;gap:30px; }
+.mv-card {
+  background:linear-gradient(135deg,var(--surface2),rgba(20,20,58,0.8));
+  border:1px solid var(--border);border-radius:24px;padding:50px 40px;
+  position:relative;overflow:hidden;
+  transition:all 0.4s ease;
+  opacity:0;transform:translateY(30px);
 }
-
-.mv-icon{
-  font-size:50px;
-  margin-bottom:20px;
+.mv-card.visible { opacity:1;transform:translateY(0); }
+.mv-card::before {
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--green),var(--cyan));
+  transform:scaleX(0);transform-origin:left;transition:transform 0.5s ease;
 }
-
-.mv-card h3{
-  font-size:32px;
-  font-weight:800;
-  color:#1f2a58;
-  margin-bottom:20px;
+.mv-card:hover::before { transform:scaleX(1); }
+.mv-card:hover { transform:translateY(-8px);box-shadow:0 30px 70px rgba(0,0,0,0.5),0 0 0 1px rgba(16,185,129,0.2); }
+.mv-icon-ring {
+  width:72px;height:72px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:30px;margin-bottom:28px;
+  background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(6,182,212,0.15));
+  border:1px solid rgba(16,185,129,0.3);
 }
+.mv-card h3 { font-size:26px;font-weight:800;color:#fff;margin-bottom:18px; }
+.mv-card p { font-size:15px;color:var(--muted);line-height:1.8; }
+.mv-glow { position:absolute;width:200px;height:200px;border-radius:50%;filter:blur(60px);pointer-events:none; }
+.mv-card:nth-child(1) .mv-glow { background:rgba(16,185,129,0.08);bottom:-50px;right:-50px; }
+.mv-card:nth-child(2) .mv-glow { background:rgba(6,182,212,0.08);bottom:-50px;right:-50px; }
 
-.mv-card p{
-  font-size:18px;
-  line-height:1.7;
-  color:#4a5568;
+/* ── WHY CHOOSE ── */
+.why-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:24px; }
+.why-card {
+  background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);
+  border-radius:20px;padding:32px 28px;
+  position:relative;overflow:hidden;cursor:default;
+  transition:all 0.4s cubic-bezier(0.4,0,0.2,1);
+  opacity:0;transform:translateY(30px);
 }
+.why-card.visible { opacity:1;transform:translateY(0); }
+.why-card::before { content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(139,92,246,0.08),rgba(236,72,153,0.05));opacity:0;transition:opacity 0.4s; }
+.why-card:hover::before { opacity:1; }
+.why-card:hover { transform:translateY(-10px);border-color:rgba(139,92,246,0.4);box-shadow:0 20px 60px rgba(0,0,0,0.5); }
+.why-card-num { font-size:48px;font-weight:900;letter-spacing:-2px;background:linear-gradient(135deg,rgba(139,92,246,0.3),rgba(236,72,153,0.3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;position:absolute;top:20px;right:22px;line-height:1; }
+.why-card-icon { font-size:32px;margin-bottom:18px;display:block; }
+.why-card h4 { font-size:17px;font-weight:700;color:#fff;margin-bottom:10px;position:relative; }
+.why-card p { font-size:13px;color:var(--muted);line-height:1.7;position:relative; }
 
-/* WHY CHOOSE US SECTION */
-.why-section{
+/* ── NUMBERS STRIP ── */
+.numbers-strip {
   padding:80px 40px;
-  background:white;
+  background:linear-gradient(135deg,rgba(139,92,246,0.12),rgba(16,185,129,0.08),rgba(6,182,212,0.08));
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
 }
+.numbers-strip::before { content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%238b5cf6' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+.numbers-inner { max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:30px;position:relative;z-index:1; }
+.num-item { text-align:center; }
+.num-val { font-size:56px;font-weight:900;letter-spacing:-2px;line-height:1;background:linear-gradient(135deg,#fff,var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent; }
+.num-label { font-size:13px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:8px; }
+.num-divider { width:40px;height:2px;background:linear-gradient(90deg,var(--violet),var(--pink));margin:10px auto 0;border-radius:2px; }
 
-.why-container{
-  max-width:1200px;
-  margin:0 auto;
+/* ── TEAM TEASE ── */
+.team-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:28px; }
+.team-card {
+  background:var(--surface2);border:1px solid var(--border);border-radius:20px;overflow:hidden;
+  transition:all 0.4s ease;
+  opacity:0;transform:translateY(30px);
 }
+.team-card.visible { opacity:1;transform:translateY(0); }
+.team-card:hover { transform:translateY(-10px);box-shadow:0 30px 70px rgba(0,0,0,0.5),0 0 0 1px rgba(139,92,246,0.3); }
+.team-img { height:220px;background:linear-gradient(135deg,#1e1e3f,#2a2a4a);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center; }
+.team-img-placeholder { font-size:70px;opacity:0.3; }
+.team-glow { position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);width:150px;height:80px;background:var(--violet);filter:blur(40px);opacity:0.3; }
+.team-info { padding:24px; }
+.team-name { font-size:18px;font-weight:700;color:#fff;margin-bottom:6px; }
+.team-role { font-size:12px;font-weight:600;color:var(--violet);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px; }
+.team-desc { font-size:13px;color:var(--muted);line-height:1.6; }
 
-.section-title{
-  text-align:center;
-  font-size:42px;
-  font-weight:800;
-  color:#2d3748;
-  margin-bottom:60px;
+/* ── VALUES STRIP ── */
+.values-strip { padding:100px 40px; }
+.values-inner { max-width:1280px;margin:0 auto; }
+.values-ticker {
+  display:flex;gap:20px;overflow-x:auto;padding-bottom:10px;
+  scrollbar-width:none;
 }
-
-.why-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
-  gap:30px;
+.values-ticker::-webkit-scrollbar { display:none; }
+.val-chip {
+  flex:0 0 auto;display:flex;align-items:center;gap:12px;
+  padding:16px 28px;border-radius:50px;
+  border:1px solid rgba(255,255,255,0.07);background:rgba(255,255,255,0.03);
+  white-space:nowrap;font-size:14px;font-weight:600;color:var(--muted);
+  transition:all 0.3s;cursor:default;
 }
+.val-chip:hover { background:rgba(139,92,246,0.1);border-color:rgba(139,92,246,0.4);color:#fff; }
+.val-chip-icon { font-size:20px; }
 
-.why-box{
-  background:#f8f9fa;
-  padding:35px 30px;
-  border-radius:15px;
-  border-left:6px solid #1f2a58;
-  box-shadow:0 4px 15px rgba(0,0,0,0.08);
-  transition:all 0.3s ease;
+/* ── FOOTER ── */
+footer { background:#0f172a;color:#cbd5e1;font-size:15px;position:relative;overflow:hidden; }
+footer::before { content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,#1e40af,#7c3aed,#ec4899,#f59e0b); }
+footer::after { content:'';position:absolute;bottom:-100px;right:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(124,58,237,0.07),transparent 70%);border-radius:50%;pointer-events:none; }
+.footer-top { padding:70px 60px 50px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1.5fr;gap:50px;max-width:1300px;margin:0 auto; }
+.footer-logo { width:140px;margin-bottom:22px;filter:brightness(0) invert(1);opacity:0.88;display:block; }
+.footer-brand p { font-size:14px;line-height:1.85;color:#94a3b8;margin-bottom:28px; }
+.footer-social { display:flex;gap:11px;flex-wrap:wrap; }
+.social-btn { width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;text-decoration:none;color:#94a3b8;transition:all 0.3s;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1); }
+.social-btn:hover { transform:translateY(-4px);background:linear-gradient(135deg,#1e40af,#7c3aed);border-color:transparent;color:#fff;box-shadow:0 6px 20px rgba(30,64,175,0.45); }
+.footer-col h4 { font-size:13px;font-weight:700;color:#f1f5f9;text-transform:uppercase;letter-spacing:2px;margin-bottom:28px;position:relative;padding-bottom:14px; }
+.footer-col h4::after { content:'';position:absolute;bottom:0;left:0;width:32px;height:3px;background:linear-gradient(90deg,#1e40af,#7c3aed);border-radius:2px; }
+.footer-col ul { list-style:none;padding:0;margin:0; }
+.footer-col ul li { margin-bottom:13px; }
+.footer-col ul li a { color:#94a3b8;text-decoration:none;font-size:14px;transition:all 0.3s;display:inline-flex;align-items:center;gap:8px; }
+.footer-col ul li a::before { content:'›';color:#7c3aed;font-size:19px;line-height:1;transition:transform 0.3s; }
+.footer-col ul li a:hover { color:#fbbf24;transform:translateX(5px); }
+.footer-contact-item { display:flex;gap:14px;margin-bottom:20px;align-items:flex-start; }
+.footer-contact-icon { width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,rgba(30,64,175,0.18),rgba(124,58,237,0.18));border:1px solid rgba(124,58,237,0.2);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;transition:all 0.3s; }
+.footer-contact-item:hover .footer-contact-icon { background:linear-gradient(135deg,#1e40af,#7c3aed);border-color:transparent; }
+.footer-contact-text { font-size:13.5px;color:#94a3b8;line-height:1.65; }
+.footer-contact-text strong { display:block;color:#cbd5e1;font-weight:600;margin-bottom:3px;font-size:11.5px;text-transform:uppercase;letter-spacing:1px; }
+.footer-contact-text a { color:#94a3b8;text-decoration:none;transition:color 0.3s; }
+.footer-contact-text a:hover { color:#fbbf24; }
+.footer-map { border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);margin-top:8px;box-shadow:0 4px 20px rgba(0,0,0,0.3); }
+.footer-map iframe { display:block;width:100%;height:145px;border:none;filter:grayscale(85%) invert(92%) contrast(80%);transition:filter 0.4s; }
+.footer-map:hover iframe { filter:none; }
+.footer-divider { max-width:1300px;margin:0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),rgba(124,58,237,0.2),rgba(255,255,255,0.08),transparent); }
+.footer-bottom { padding:24px 60px;max-width:1300px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px; }
+.footer-bottom p { font-size:13px;color:#475569;margin:0; }
+.footer-bottom p strong { color:#94a3b8; }
+.footer-bottom-links { display:flex;gap:24px;flex-wrap:wrap; }
+.footer-bottom-links a { color:#475569;text-decoration:none;font-size:13px;transition:color 0.3s; }
+.footer-bottom-links a:hover { color:#fbbf24; }
+
+/* ── MOBILE ── */
+@media(max-width:900px) {
+  .who-grid { grid-template-columns:1fr; }
+  .mv-grid { grid-template-columns:1fr; }
+  .why-grid { grid-template-columns:1fr 1fr; }
+  .numbers-inner { grid-template-columns:repeat(2,1fr); }
+  .team-grid { grid-template-columns:1fr; }
 }
-
-.why-box:hover{
-  transform:translateX(10px);
-  box-shadow:0 8px 25px rgba(0,0,0,0.15);
-  background:linear-gradient(135deg, #1f2a58 0%, #2d3e6f 100%);
-  border-left-color:white;
-}
-
-.why-box h4{
-  font-size:22px;
-  font-weight:700;
-  color:#1f2a58;
-  margin-bottom:12px;
-  transition:color 0.3s ease;
-}
-
-.why-box p{
-  font-size:16px;
-  color:#4a5568;
-  line-height:1.6;
-  margin:0;
-  transition:color 0.3s ease;
-}
-
-.why-box:hover h4,
-.why-box:hover p{
-  color:white;
-}
-
-
-
-/* MOBILE RESPONSIVE */
-@media(max-width:768px){
-  .navbar{
-    padding:15px 20px;
-  }
-
-  .nav-links{
-    position:absolute;
-    top:70px;
-    left:0;
-    width:100%;
-    background:white;
-    display:grid;
-    grid-template-columns:repeat(6, 1fr);
-    grid-template-rows:repeat(2, auto);
-    gap:0;
-    max-height:0;
-    overflow:hidden;
-    opacity:0;
-    transform:translateY(-10px);
-    transition:max-height 0.5s ease, opacity 0.4s ease, transform 0.4s ease;
-    box-shadow:0 5px 20px rgba(0,0,0,0.1);
-    z-index:999;
-  }
-
-  .nav-links.active{
-    max-height:400px;
-    opacity:1;
-    transform:translateY(0);
-  }
-
-  .nav-links a{
-    display:block;
-    padding:20px 15px;
-    text-align:center;
-    position:relative;
-  }
-
-  .nav-links a::after{
-    content:'';
-    position:absolute;
-    bottom:8px;
-    left:50%;
-    transform:translateX(-50%);
-    width:40px;
-    height:2px;
-    background:rgba(31,42,88,0.2);
-  }
-
-  .nav-links a:nth-child(1){
-    grid-column:1 / 3;
-    grid-row:1;
-  }
-
-  .nav-links a:nth-child(2){
-    grid-column:3 / 5;
-    grid-row:1;
-  }
-
-  .nav-links a:nth-child(3){
-    grid-column:5 / 7;
-    grid-row:1;
-  }
-
-  .nav-links a:nth-child(4){
-    grid-column:2 / 4;
-    grid-row:2;
-  }
-
-  .nav-links a:nth-child(5){
-    grid-column:4 / 6;
-    grid-row:2;
-  }
-
-  .menu-toggle{
-    display:block;
-    transition:0.4s;
-  }
-
-  .menu-toggle.active{
-    transform:rotate(90deg);
-  }
-
-  .hero-content h1{
-    font-size:36px;
-  }
-
-  .about-container{
-    flex-direction:column;
-  }
-
-  .about-image{
-    flex:0 0 auto;
-    width:100%;
-  }
-
-  .about-text h2{
-    font-size:32px;
-  }
-
-  .about-text p{
-    font-size:16px;
-  }
-
-  .mv-container{
-    grid-template-columns:1fr;
-  }
-
-  .why-grid{
-    grid-template-columns:1fr;
-  }
-
-  .why-box:hover{
-    transform:translateY(-5px);
-  }
-}
-
-
-
-
-
-
-
-
-
-
-/* ===== FOOTER ===== */
-footer{ background:#0f172a; color:#cbd5e1; font-size:15px; position:relative; overflow:hidden; }
-footer::before{ content:''; position:absolute; top:0;left:0;width:100%;height:4px; background:linear-gradient(90deg,#1e40af,#7c3aed,#ec4899,#f59e0b); }
-footer::after{ content:''; position:absolute; bottom:-100px;right:-100px; width:400px;height:400px; background:radial-gradient(circle,rgba(124,58,237,0.07),transparent 70%); border-radius:50%; pointer-events:none; }
-.footer-top{ padding:70px 60px 50px; display:grid; grid-template-columns:1.6fr 1fr 1fr 1.5fr; gap:50px; max-width:1300px; margin:0 auto; }
-.footer-logo{ width:140px; margin-bottom:22px; filter:brightness(0) invert(1); opacity:0.88; display:block; }
-.footer-brand p{ font-size:14px; line-height:1.85; color:#94a3b8; margin-bottom:28px; }
-.footer-social{ display:flex; gap:11px; flex-wrap:wrap; }
-.social-btn{ width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;text-decoration:none;color:#94a3b8;transition:all 0.3s ease;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1); }
-.social-btn:hover{ transform:translateY(-4px);background:linear-gradient(135deg,#1e40af,#7c3aed);border-color:transparent;color:#fff;box-shadow:0 6px 20px rgba(30,64,175,0.45); }
-.footer-col h4{ font-size:13px;font-weight:700;color:#f1f5f9;text-transform:uppercase;letter-spacing:2px;margin-bottom:28px;position:relative;padding-bottom:14px; }
-.footer-col h4::after{ content:'';position:absolute;bottom:0;left:0;width:32px;height:3px;background:linear-gradient(90deg,#1e40af,#7c3aed);border-radius:2px; }
-.footer-col ul{ list-style:none;padding:0;margin:0; }
-.footer-col ul li{ margin-bottom:13px; }
-.footer-col ul li a{ color:#94a3b8;text-decoration:none;font-size:14px;transition:all 0.3s ease;display:inline-flex;align-items:center;gap:8px; }
-.footer-col ul li a::before{ content:'›';color:#7c3aed;font-size:19px;line-height:1;transition:transform 0.3s ease; }
-.footer-col ul li a:hover{ color:#fbbf24;transform:translateX(5px); }
-.footer-col ul li a:hover::before{ transform:translateX(3px); }
-.footer-contact-item{ display:flex;gap:14px;margin-bottom:20px;align-items:flex-start; }
-.footer-contact-icon{ width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,rgba(30,64,175,0.18),rgba(124,58,237,0.18));border:1px solid rgba(124,58,237,0.2);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;transition:all 0.3s ease; }
-.footer-contact-item:hover .footer-contact-icon{ background:linear-gradient(135deg,#1e40af,#7c3aed);border-color:transparent; }
-.footer-contact-text{ font-size:13.5px;color:#94a3b8;line-height:1.65; }
-.footer-contact-text strong{ display:block;color:#cbd5e1;font-weight:600;margin-bottom:3px;font-size:11.5px;text-transform:uppercase;letter-spacing:1px; }
-.footer-contact-text a{ color:#94a3b8;text-decoration:none;transition:color 0.3s; }
-.footer-contact-text a:hover{ color:#fbbf24; }
-.footer-map{ border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);margin-top:8px;box-shadow:0 4px 20px rgba(0,0,0,0.3); }
-.footer-map iframe{ display:block;width:100%;height:145px;border:none;filter:grayscale(85%) invert(92%) contrast(80%);transition:filter 0.4s ease; }
-.footer-map:hover iframe{ filter:grayscale(0%) invert(0%) contrast(100%); }
-.footer-divider{ max-width:1300px;margin:0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),rgba(124,58,237,0.2),rgba(255,255,255,0.08),transparent); }
-.footer-bottom{ padding:24px 60px;max-width:1300px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px; }
-.footer-bottom p{ font-size:13px;color:#475569;margin:0; }
-.footer-bottom p strong{ color:#94a3b8; }
-.footer-bottom-links{ display:flex;gap:24px;flex-wrap:wrap; }
-.footer-bottom-links a{ color:#475569;text-decoration:none;font-size:13px;transition:color 0.3s; }
-.footer-bottom-links a:hover{ color:#fbbf24; }
-
-/* Footer mobile */
-@media(max-width:768px){
-  .footer-top{ grid-template-columns:1fr;padding:50px 25px 35px;gap:35px; }
-  .footer-bottom{ padding:20px 25px;flex-direction:column;text-align:center;gap:12px; }
-  .footer-bottom-links{ gap:16px;justify-content:center; }
+@media(max-width:768px) {
+  .navbar { padding:15px 20px; }
+  .nav-links { position:absolute;top:64px;left:0;width:100%;background:rgba(8,8,24,0.98);flex-direction:column;gap:0;max-height:0;overflow:hidden;opacity:0;transition:max-height 0.5s,opacity 0.4s;border-bottom:1px solid var(--border); }
+  .nav-links.active { max-height:400px;opacity:1; }
+  .nav-links a { padding:18px 24px;border-bottom:1px solid rgba(255,255,255,0.04); }
+  .menu-toggle { display:block; }
+  .hero-stats { gap:28px; }
+  .who-pillars { grid-template-columns:1fr; }
+  .why-grid { grid-template-columns:1fr; }
+  .section, .values-strip { padding:70px 20px; }
+  .section-full { padding:70px 20px; }
+  .footer-top { grid-template-columns:1fr;padding:50px 25px 35px;gap:35px; }
+  .footer-bottom { padding:20px 25px;flex-direction:column;text-align:center; }
+  .footer-bottom-links { gap:16px;justify-content:center; }
+  .who-badge { bottom:-16px;right:0; }
 }
 </style>
 </head>
-
 <body>
 
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
 <!-- NAVBAR -->
-<nav class="navbar">
+<nav class="navbar" id="navbar">
   <a class="navbar-brand" href="../">
     <img src="{% static '/img/isonpnglogo.png' %}" alt="Ison Academy">
   </a>
-  
   <div class="menu-toggle" onclick="toggleMenu()">☰</div>
-  
   <div class="nav-links" id="navMenu">
     <a href="../">Home</a>
     <a href="../courses">Courses</a>
     <a href="../gallery">Gallery</a>
-    <a href="../about">About Us</a>
+    <a href="../about" class="active">About Us</a>
     <a href="../contact">Contact</a>
   </div>
 </nav>
 
-<!-- HERO SECTION -->
-<section class="hero-section">
+<!-- HERO -->
+<section class="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-mesh"></div>
+  <div class="hero-shape hs1"></div>
+  <div class="hero-shape hs2"></div>
+  <div class="hero-shape hs3"></div>
   <div class="hero-content">
-    <h1>About Us</h1>
-  </div>
-</section>
-
-<!-- ABOUT SECTION -->
-<section class="about-section">
-  <div class="about-container">
-    <div class="about-text">
-      <h2>Who We Are</h2>
-      <p>
-        Ison Academy is a leading technical training institute offering high-quality programs 
-        in Civil, Mechanical, Electrical, Software Development, and Office Automation.
-      </p>
-      <p>
-        Over the years, we have helped students build strong careers with our industry-focused 
-        courses, expert trainers, and practical training approach.
-      </p>
-      <p>
-        We believe in empowering our students with the knowledge and skills needed to excel 
-        in today's competitive job market. Our commitment to excellence has made us a trusted 
-        name in professional education.
-      </p>
-    </div>
-    <div class="about-image">
-      <img src="{% static '/img/bim.webp' %}" alt="About Ison Academy">
+    <div class="hero-label">Ison Academy</div>
+    <h1 class="hero-title">
+      <span class="w1">Who</span>
+      <span class="w2">We Are</span>
+    </h1>
+    <p class="hero-sub">A story of passion, purpose, and professional excellence</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num" data-count="1200">0+</div><div class="stat-label">Students Trained</div></div>
+      <div class="stat"><div class="stat-num" data-count="40">0+</div><div class="stat-label">Courses Offered</div></div>
+      <div class="stat"><div class="stat-num" data-count="5">0+</div><div class="stat-label">Years of Excellence</div></div>
+      <div class="stat"><div class="stat-num" data-count="95">0%</div><div class="stat-label">Placement Rate</div></div>
     </div>
   </div>
+  <div class="hero-scroll"><span>Scroll</span><div class="scroll-line"></div></div>
 </section>
 
-<!-- MISSION VISION SECTION -->
-<section class="mv-section">
-  <div class="mv-container">
-    <div class="mv-card">
-      <div class="mv-icon">🎯</div>
-      <h3>Our Mission</h3>
-      <p>
-        To provide world-class technical training that empowers students 
-        to build successful careers and contribute to the global workforce.
-      </p>
-    </div>
-
-    <div class="mv-card">
-      <div class="mv-icon">👁️</div>
-      <h3>Our Vision</h3>
-      <p>
-        To become India's most trusted training academy delivering advanced, 
-        innovative, and industry-ready education.
-      </p>
+<!-- VALUES TICKER -->
+<div class="values-strip" style="padding:50px 40px;background:var(--surface);">
+  <div style="max-width:1280px;margin:0 auto;">
+    <div class="values-ticker">
+      <div class="val-chip"><span class="val-chip-icon">🏆</span> Excellence in Education</div>
+      <div class="val-chip"><span class="val-chip-icon">🤝</span> Industry Partnerships</div>
+      <div class="val-chip"><span class="val-chip-icon">💡</span> Innovation Mindset</div>
+      <div class="val-chip"><span class="val-chip-icon">🌐</span> Global Standards</div>
+      <div class="val-chip"><span class="val-chip-icon">🎓</span> Expert Faculty</div>
+      <div class="val-chip"><span class="val-chip-icon">🔬</span> Practical Learning</div>
+      <div class="val-chip"><span class="val-chip-icon">📜</span> Recognized Certificates</div>
+      <div class="val-chip"><span class="val-chip-icon">🚀</span> Career Acceleration</div>
+      <div class="val-chip"><span class="val-chip-icon">💻</span> Modern Lab Facilities</div>
+      <div class="val-chip"><span class="val-chip-icon">🌟</span> Placement Support</div>
     </div>
   </div>
-</section>
+</div>
 
-<!-- WHY CHOOSE US SECTION -->
-<section class="why-section">
-  <div class="why-container">
-    <h2 class="section-title">Why Choose Ison Academy?</h2>
-
-    <div class="why-grid">
-      <div class="why-box">
-        <h4>✔ Experienced Instructors</h4>
-        <p>Learn from industry experts with real-world experience.</p>
+<!-- WHO WE ARE -->
+<div class="section">
+  <div class="who-grid">
+    <div class="who-image-wrap reveal-item">
+      <img src="{% static '/img/bim.webp' %}" alt="Ison Academy Campus">
+      <div class="who-badge">
+        <span class="who-badge-num">5+</span>
+        <span class="who-badge-txt">Years Strong</span>
       </div>
-
-      <div class="why-box">
-        <h4>✔ Job-Oriented Courses</h4>
-        <p>Courses designed as per industry requirements.</p>
-      </div>
-
-      <div class="why-box">
-        <h4>✔ Modern Lab Facilities</h4>
-        <p>Hands-on training with updated tools and software.</p>
-      </div>
-
-      <div class="why-box">
-        <h4>✔ 100% Placement Assistance</h4>
-        <p>We guide students until they get placed.</p>
-      </div>
-
-      <div class="why-box">
-        <h4>✔ Flexible Learning Options</h4>
-        <p>Both online and classroom training available.</p>
-      </div>
-
-      <div class="why-box">
-        <h4>✔ Industry Certifications</h4>
-        <p>Recognized certificates that boost your career.</p>
+    </div>
+    <div class="who-text reveal-item">
+      <div class="sec-tag"><span></span> About Us <span></span></div>
+      <h2 class="sec-title">Shaping <em>Tomorrow's</em> Professionals</h2>
+      <p>Ison Academy is a premier technical training institute based in Kollam, Kerala — built on a singular belief: that practical, industry-aligned education is the fastest path from learning to earning.</p>
+      <p>We offer an expansive portfolio of programs across Civil, Mechanical, Electrical, IT, Data Science, and Business Management — each designed to mirror what the industry actually demands, not just what textbooks prescribe.</p>
+      <p>From fresh graduates to working professionals looking to upskill, our doors are open to anyone ready to invest in themselves.</p>
+      <div class="who-pillars">
+        <div class="pillar" style="transition-delay:0s"><div class="pillar-icon">🎯</div><div class="pillar-label">Goal-Oriented</div><div class="pillar-sub">Every program tied to career outcomes</div></div>
+        <div class="pillar" style="transition-delay:0.1s"><div class="pillar-icon">🧠</div><div class="pillar-label">Expert-Led</div><div class="pillar-sub">Trainers with real industry experience</div></div>
+        <div class="pillar" style="transition-delay:0.2s"><div class="pillar-icon">🔧</div><div class="pillar-label">Hands-On</div><div class="pillar-sub">70% practical, 30% theory approach</div></div>
+        <div class="pillar" style="transition-delay:0.3s"><div class="pillar-icon">📈</div><div class="pillar-label">Results-Driven</div><div class="pillar-sub">Measured by student success rate</div></div>
       </div>
     </div>
   </div>
-</section>
+</div>
+
+<!-- NUMBERS STRIP -->
+<div class="numbers-strip">
+  <div class="numbers-inner">
+    <div class="num-item">
+      <div class="num-val" data-count="1200">0</div>
+      <div class="num-divider"></div>
+      <div class="num-label">Students Trained</div>
+    </div>
+    <div class="num-item">
+      <div class="num-val" data-count="40">0</div>
+      <div class="num-divider"></div>
+      <div class="num-label">Courses Available</div>
+    </div>
+    <div class="num-item">
+      <div class="num-val" data-count="15">0</div>
+      <div class="num-divider"></div>
+      <div class="num-label">Expert Trainers</div>
+    </div>
+    <div class="num-item">
+      <div class="num-val" data-count="95">0</div>
+      <div class="num-divider"></div>
+      <div class="num-label">% Placement Rate</div>
+    </div>
+  </div>
+</div>
+
+<!-- MISSION & VISION -->
+<div class="section-full">
+  <div class="section-full-inner">
+    <div style="text-align:center;margin-bottom:60px;">
+      <div class="sec-tag" style="justify-content:center;"><span></span> Purpose <span></span></div>
+      <h2 class="sec-title">Mission & <em>Vision</em></h2>
+    </div>
+    <div class="mv-grid">
+      <div class="mv-card">
+        <div class="mv-glow"></div>
+        <div class="mv-icon-ring">🎯</div>
+        <h3>Our Mission</h3>
+        <p>To provide world-class technical and professional training that empowers students to build successful, fulfilling careers — and contribute meaningfully to the global workforce. We deliver this through rigorous curricula, mentorship, and unwavering commitment to practical excellence.</p>
+      </div>
+      <div class="mv-card">
+        <div class="mv-glow"></div>
+        <div class="mv-icon-ring">🔭</div>
+        <h3>Our Vision</h3>
+        <p>To become India's most trusted professional training academy — recognised for producing graduates who don't just find jobs, but lead industries. We envision a future where every student who walks through our doors leaves with the confidence, skills, and network to thrive.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY CHOOSE US -->
+<div class="section">
+  <div style="text-align:center;margin-bottom:70px;">
+    <div class="sec-tag" style="justify-content:center;"><span></span> Advantages <span></span></div>
+    <h2 class="sec-title">Why Choose <em>Ison Academy?</em></h2>
+    <p class="sec-desc" style="margin:0 auto;max-width:500px;">Six reasons thousands of students choose us over anyone else</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card" style="transition-delay:0s">
+      <div class="why-card-num">01</div>
+      <span class="why-card-icon">👨‍🏫</span>
+      <h4>Experienced Instructors</h4>
+      <p>Our trainers bring real-world industry experience — not just academic theory. Every class is taught by a practitioner who has lived the subject.</p>
+    </div>
+    <div class="why-card" style="transition-delay:0.08s">
+      <div class="why-card-num">02</div>
+      <span class="why-card-icon">💼</span>
+      <h4>Job-Oriented Curriculum</h4>
+      <p>Courses designed in collaboration with industry partners to align with current market demands and hiring trends.</p>
+    </div>
+    <div class="why-card" style="transition-delay:0.16s">
+      <div class="why-card-num">03</div>
+      <span class="why-card-icon">🖥️</span>
+      <h4>Modern Lab Facilities</h4>
+      <p>State-of-the-art computer labs with licensed industry software — AutoCAD, Revit, SolidWorks, Python, Power BI, and more.</p>
+    </div>
+    <div class="why-card" style="transition-delay:0.24s">
+      <div class="why-card-num">04</div>
+      <span class="why-card-icon">🤝</span>
+      <h4>100% Placement Assistance</h4>
+      <p>We stay with you until you land your role — resume prep, mock interviews, industry referrals, and job portal access.</p>
+    </div>
+    <div class="why-card" style="transition-delay:0.32s">
+      <div class="why-card-num">05</div>
+      <span class="why-card-icon">📅</span>
+      <h4>Flexible Learning Options</h4>
+      <p>Weekend, weekday, and online batches — designed to fit around your schedule, whether you're a student or working professional.</p>
+    </div>
+    <div class="why-card" style="transition-delay:0.40s">
+      <div class="why-card-num">06</div>
+      <span class="why-card-icon">🏅</span>
+      <h4>Industry Certifications</h4>
+      <p>Earn nationally and internationally recognized certificates that genuinely boost your CV and open doors.</p>
+    </div>
+  </div>
+</div>
 
 <!-- FOOTER -->
 <footer>
   <div class="footer-top">
-
-    <!-- Brand -->
     <div class="footer-col footer-brand">
       <img src="{% static '/img/isonpnglogo.png' %}" alt="Ison Academy" class="footer-logo">
       <p>Ison Academy is a premier professional training institute empowering students and working professionals with industry-ready skills in Engineering, IT, Business, and Digital Marketing.</p>
@@ -585,8 +526,6 @@ footer::after{ content:''; position:absolute; bottom:-100px;right:-100px; width:
         <a href="https://wa.me/917012707099" class="social-btn">wa</a>
       </div>
     </div>
-
-    <!-- Quick Links -->
     <div class="footer-col">
       <h4>Quick Links</h4>
       <ul>
@@ -598,8 +537,6 @@ footer::after{ content:''; position:absolute; bottom:-100px;right:-100px; width:
         <li><a href="#enquiry">Enquire Now</a></li>
       </ul>
     </div>
-
-    <!-- Courses -->
     <div class="footer-col">
       <h4>Our Courses</h4>
       <ul>
@@ -611,93 +548,100 @@ footer::after{ content:''; position:absolute; bottom:-100px;right:-100px; width:
         <li><a href="#">Accounting Software</a></li>
       </ul>
     </div>
-
-    <!-- Contact & Map -->
     <div class="footer-col">
       <h4>Contact Us</h4>
       <div class="footer-contact-item">
         <div class="footer-contact-icon">📍</div>
-        <div class="footer-contact-text">
-          <strong>Our Location</strong>
-          Ison Academy, Kollam,<br>Kerala, India — 691008
-        </div>
+        <div class="footer-contact-text"><strong>Our Location</strong>Ison Academy, Kollam,<br>Kerala, India — 691008</div>
       </div>
       <div class="footer-contact-item">
         <div class="footer-contact-icon">📞</div>
-        <div class="footer-contact-text">
-          <strong>Phone / WhatsApp</strong>
-          <a href="tel:+917012707099">+91 70127 07099</a>
-        </div>
+        <div class="footer-contact-text"><strong>Phone / WhatsApp</strong><a href="tel:+917012707099">+91 70127 07099</a></div>
       </div>
       <div class="footer-contact-item">
         <div class="footer-contact-icon">✉️</div>
-        <div class="footer-contact-text">
-          <strong>Email Us</strong>
-          <a href="mailto:info@isonacademy.com">info@isonacademy.com</a>
-        </div>
+        <div class="footer-contact-text"><strong>Email Us</strong><a href="mailto:info@isonacademy.com">info@isonacademy.com</a></div>
       </div>
       <div class="footer-contact-item">
         <div class="footer-contact-icon">🕐</div>
-        <div class="footer-contact-text">
-          <strong>Working Hours</strong>
-          Mon – Sat: 9:00 AM – 5:30 PM
-        </div>
+        <div class="footer-contact-text"><strong>Working Hours</strong>Mon – Sat: 9:00 AM – 5:30 PM</div>
       </div>
       <div class="footer-map">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3941.8649533099174!2d76.60169297573198!3d8.892145591163837!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b05fdc5aadd3ab5%3A0x8b1a42a2e73ac6a4!2sISON%20ACADEMY!5e0!3m2!1sen!2sin!4v1773402626559!5m2!1sen!2sin"
-          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
+       <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d246.36655898922163!2d76.60427183222266!3d8.892146472105857!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b05fcfaef7c9297%3A0x83458a8a63ba58e2!2sISON%20ACADEMY%20%7C%20CADD%20CENTRE%20%7C%20Kadapakkada%2C%20Kollam!5e0!3m2!1sen!2sin!4v1777022467742!5m2!1sen!2sin"  allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </div>
-
   </div>
   <div class="footer-divider"></div>
   <div class="footer-bottom">
     <p>© 2025 <strong>Ison Academy</strong>. All Rights Reserved</p>
     <div class="footer-bottom-links">
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms of Service</a>
-      <a href="#">Refund Policy</a>
-      <a href="#">Sitemap</a>
+      <a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Refund Policy</a><a href="#">Sitemap</a>
     </div>
   </div>
 </footer>
+
 <script>
-function toggleMenu() {
-  const menu = document.getElementById("navMenu");
-  const icon = document.querySelector(".menu-toggle");
+/* ── CURSOR ── */
+const cur = document.getElementById('cursor'), ring = document.getElementById('cursorRing');
+let cx=0,cy=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{cx=e.clientX;cy=e.clientY;});
+(function animC(){cur.style.transform=`translate(${cx-6}px,${cy-6}px)`;rx+=(cx-rx)*0.12;ry+=(cy-ry)*0.12;ring.style.transform=`translate(${rx-18}px,${ry-18}px)`;requestAnimationFrame(animC);})();
+document.querySelectorAll('a,button,.pillar,.why-card,.mv-card,.val-chip').forEach(el=>{el.addEventListener('mouseenter',()=>{ring.style.width='56px';ring.style.height='56px';});el.addEventListener('mouseleave',()=>{ring.style.width='36px';ring.style.height='36px';});});
 
-  menu.classList.toggle("active");
-  icon.classList.toggle("active");
+/* ── NAVBAR ── */
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50));
 
-  icon.innerHTML = menu.classList.contains("active") ? "✖" : "☰";
-}
+/* ── MENU ── */
+function toggleMenu(){const m=document.getElementById('navMenu'),t=document.querySelector('.menu-toggle');m.classList.toggle('active');t.innerHTML=m.classList.contains('active')?'✖':'☰';}
+document.addEventListener('click',e=>{const m=document.getElementById('navMenu'),t=document.querySelector('.menu-toggle');if(!m.contains(e.target)&&!t.contains(e.target)){m.classList.remove('active');t.innerHTML='☰';}});
 
-// Close menu when clicking outside
-document.addEventListener('click', function(event) {
-  const navMenu = document.getElementById('navMenu');
-  const menuToggle = document.querySelector('.menu-toggle');
-  
-  if (!navMenu.contains(event.target) && !menuToggle.contains(event.target)) {
-    navMenu.classList.remove('active');
-    menuToggle.classList.remove('active');
-    menuToggle.innerHTML = "☰";
+/* ── PARTICLES ── */
+(function(){
+  const canvas=document.getElementById('hero-canvas'),ctx=canvas.getContext('2d');
+  let W,H,particles=[];
+  function resize(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight;}
+  resize();window.addEventListener('resize',resize);
+  const cols=['rgba(16,185,129,','rgba(6,182,212,','rgba(139,92,246,','rgba(245,158,11,'];
+  for(let i=0;i<70;i++)particles.push({x:Math.random()*1920,y:Math.random()*1080,r:Math.random()*2+0.5,vx:(Math.random()-0.5)*0.35,vy:(Math.random()-0.5)*0.35,c:cols[Math.floor(Math.random()*cols.length)],o:Math.random()*0.5+0.1});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.c+p.o+')';ctx.fill();});
+    for(let i=0;i<particles.length;i++)for(let j=i+1;j<particles.length;j++){const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<130){ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.strokeStyle=`rgba(16,185,129,${0.06*(1-d/130)})`;ctx.lineWidth=0.5;ctx.stroke();}}
+    requestAnimationFrame(draw);
   }
-});
+  draw();
+})();
 
-// Close menu when clicking on a link
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', function() {
-    const navMenu = document.getElementById('navMenu');
-    const menuToggle = document.querySelector('.menu-toggle');
-    
-    navMenu.classList.remove('active');
-    menuToggle.classList.remove('active');
-    menuToggle.innerHTML = "☰";
-  });
+/* ── COUNTERS ── */
+function animCount(el,target,suffix){
+  let s=0;const step=target/60;
+  const t=setInterval(()=>{s+=step;if(s>=target){s=target;clearInterval(t);}el.textContent=Math.floor(s)+(suffix||'');},22);
+}
+const heroObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){
+    document.querySelectorAll('.stat-num').forEach(el=>animCount(el,parseInt(el.dataset.count),el.textContent.replace(/[0-9]/g,'')));
+    heroObs.disconnect();
+  }});
+},{threshold:0.5});
+heroObs.observe(document.querySelector('.hero-stats'));
+
+const numObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){
+    document.querySelectorAll('.num-val').forEach(el=>animCount(el,parseInt(el.dataset.count)));
+    numObs.disconnect();
+  }});
+},{threshold:0.5});
+const numStrip=document.querySelector('.numbers-strip');
+if(numStrip)numObs.observe(numStrip);
+
+/* ── SCROLL REVEAL ── */
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revObs.unobserve(e.target);}});
+},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.pillar,.mv-card,.why-card,.team-card,.reveal-item').forEach((el,i)=>{
+  el.style.transitionDuration='0.6s';
+  revObs.observe(el);
 });
 </script>
-
 </body>
 </html>
