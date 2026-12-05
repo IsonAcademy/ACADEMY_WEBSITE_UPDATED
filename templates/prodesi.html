@@ -1,983 +1,1910 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Product Design with AI Tools – Ison Academy</title>
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-<style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-body{
-  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background:#f8f9fa;
-}
-
-/* NAVBAR */
-.navbar{
-  background:white;
-  box-shadow:0 2px 10px rgba(0,0,0,0.08);
-  padding:20px 50px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  position:fixed;
-  top:0;
-  left:0;
-  width:100%;
-  z-index:1000;
-}
-
-.navbar-brand img{
-  width:120px;
-}
-
-.nav-links{
-  display:flex;
-  gap:30px;
-  align-items:center;
-}
-
-.nav-links a{
-  color:#2d3748;
-  text-decoration:none;
-  font-weight:600;
-  font-size:16px;
-  transition:all 0.3s ease;
-  position:relative;
-}
-
-.nav-links a:hover{
-  color:#154ba8;
-}
-
-.nav-links a::after{
-  content:'';
-  position:absolute;
-  bottom:-5px;
-  left:0;
-  width:0;
-  height:2px;
-  background:#154ba8;
-  transition:width 0.3s ease;
-}
-
-.nav-links a:hover::after{
-  width:100%;
-}
-
-.menu-toggle{
-  display:none;
-  cursor:pointer;
-  font-size:28px;
-  color:#2d3748;
-  transition:0.3s;
-  user-select:none;
-}
-
-.menu-toggle.active{
-  color:#154ba8;
-}
-
-/* HERO SECTION WITH BACKGROUND IMAGE */
-.course-hero{
-  position:relative;
-  overflow:hidden;
-  padding:120px 0 80px;
-  margin-top:70px;
-  background:linear-gradient(135deg, rgba(21,75,168,0.9), rgba(13,58,122,0.85)), url("{% static 'img/arc2.jpeg' %}") center/cover no-repeat;
-  min-height:550px;
-  display:flex;
-  align-items:center;
-}
-
-.hero-content{
-  position:relative;
-  z-index:2;
-  max-width:1200px;
-  margin:0 auto;
-  padding:0 40px;
-  color:white;
-}
-
-.hero-content h1{
-  font-size:58px;
-  font-weight:900;
-  margin-bottom:25px;
-  text-shadow:2px 2px 4px rgba(0,0,0,0.3);
-  background:linear-gradient(to right, #fff, #ffd700);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-  background-clip:text;
-}
-
-.hero-content p{
-  font-size:20px;
-  line-height:1.7;
-  margin-bottom:35px;
-  max-width:850px;
-}
-
-.course-meta-box{
-  display:inline-block;
-  background:linear-gradient(135deg, rgba(251,55,47,0.25), rgba(255,215,0,0.2));
-  backdrop-filter:blur(15px);
-  padding:30px 40px;
-  border-radius:20px;
-  border:2px solid rgba(255,255,255,0.4);
-  box-shadow:0 10px 40px rgba(0,0,0,0.2);
-}
-
-.meta-item{
-  display:flex;
-  align-items:center;
-  gap:15px;
-  margin-bottom:15px;
-}
-
-.meta-item:last-child{
-  margin-bottom:0;
-}
-
-.meta-icon{
-  font-size:26px;
-  background:rgba(255,255,255,0.2);
-  padding:8px 12px;
-  border-radius:10px;
-}
-
-.meta-text{
-  font-size:18px;
-  font-weight:600;
-}
-
-/* COURSE DETAILS SECTION */
-.course-details-section{
-  padding:80px 40px;
-  background:linear-gradient(135deg, #fff 0%, #f0f4ff 100%);
-}
-
-.details-container{
-  max-width:1200px;
-  margin:0 auto;
-  display:flex;
-  gap:60px;
-  align-items:flex-start;
-}
-
-.course-description{
-  flex:1;
-}
-
-.course-description h2{
-  font-size:44px;
-  font-weight:900;
-  background:linear-gradient(135deg, #154ba8 0%, #fb372f 100%);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-  background-clip:text;
-  margin-bottom:30px;
-}
-
-.course-description p{
-  font-size:18px;
-  line-height:1.9;
-  color:#4a5568;
-  margin-bottom:25px;
-  text-align:justify;
-}
-
-/* ENQUIRY FORM */
-.enquiry-form-box{
-  flex:0 0 420px;
-  background:linear-gradient(135deg, #fb372f 0%, #ff6b47 100%);
-  padding:40px;
-  border-radius:20px;
-  box-shadow:0 10px 40px rgba(251,55,47,0.3);
-  position:sticky;
-  top:100px;
-}
-
-.enquiry-form-box h3{
-  font-size:30px;
-  font-weight:800;
-  color:white;
-  margin-bottom:25px;
-  text-align:center;
-}
-
-.form-group{
-  margin-bottom:20px;
-}
-
-.form-control{
-  width:100%;
-  padding:15px;
-  font-size:16px;
-  border:2px solid rgba(255,255,255,0.5);
-  border-radius:10px;
-  transition:all 0.3s ease;
-  background:rgba(255,255,255,0.95);
-}
-
-.form-control:focus{
-  border-color:#ffd700;
-  box-shadow:0 0 0 3px rgba(255,215,0,0.3);
-  outline:none;
-}
-
-.submit-btn{
-  width:100%;
-  padding:16px;
-  background:#154ba8;
-  color:white;
-  border:none;
-  font-size:18px;
-  font-weight:700;
-  border-radius:10px;
-  cursor:pointer;
-  transition:all 0.3s ease;
-}
-
-.submit-btn:hover{
-  background:#0d3a7a;
-  transform:translateY(-2px);
-  box-shadow:0 10px 30px rgba(21,75,168,0.5);
-}
-
-/* TRAINING MODE SECTION */
-.training-mode-section{
-  padding:60px 40px;
-  background:#fff;
-}
-
-.training-container{
-  max-width:1200px;
-  margin:0 auto;
-}
-
-.section-title{
-  text-align:center;
-  font-size:44px;
-  font-weight:900;
-  background:linear-gradient(135deg, #154ba8 0%, #fb372f 100%);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-  background-clip:text;
-  margin-bottom:50px;
-}
-
-.training-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
-  gap:25px;
-}
-
-.training-card{
-  background:linear-gradient(135deg, #154ba8 0%, #0d3a7a 100%);
-  padding:30px 25px;
-  border-radius:15px;
-  text-align:center;
-  color:white;
-  transition:all 0.3s ease;
-  box-shadow:0 5px 20px rgba(21,75,168,0.2);
-}
-
-.training-card:hover{
-  transform:translateY(-8px) scale(1.03);
-  box-shadow:0 15px 40px rgba(21,75,168,0.4);
-}
-
-.training-icon{
-  font-size:40px;
-  margin-bottom:15px;
-}
-
-.training-card h4{
-  font-size:18px;
-  font-weight:700;
-  margin:0;
-}
-
-/* KEY AREAS SECTION */
-.key-areas-section{
-  padding:80px 40px;
-  background:linear-gradient(135deg, #f0f4ff 0%, #fff 100%);
-}
-
-.key-areas-container{
-  max-width:1200px;
-  margin:0 auto;
-}
-
-.areas-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(380px, 1fr));
-  gap:35px;
-}
-
-.area-card{
-  background:white;
-  padding:35px 30px;
-  border-radius:20px;
-  box-shadow:0 8px 25px rgba(0,0,0,0.1);
-  transition:all 0.4s ease;
-  border-top:6px solid #fb372f;
-  position:relative;
-  overflow:hidden;
-}
-
-.area-card::before{
-  content:'';
-  position:absolute;
-  top:0;
-  left:-100%;
-  width:100%;
-  height:6px;
-  background:linear-gradient(90deg, #154ba8, #ffd700);
-  transition:left 0.4s ease;
-}
-
-.area-card:hover::before{
-  left:0;
-}
-
-.area-card:hover{
-  transform:translateY(-12px) rotate(1deg);
-  box-shadow:0 20px 50px rgba(0,0,0,0.15);
-}
-
-.area-card h3{
-  font-size:24px;
-  font-weight:800;
-  color:#154ba8;
-  margin-bottom:20px;
-  position:relative;
-  padding-bottom:10px;
-}
-
-.area-card h3::after{
-  content:'';
-  position:absolute;
-  bottom:0;
-  left:0;
-  width:50px;
-  height:3px;
-  background:#fb372f;
-}
-
-.area-card p{
-  font-size:16px;
-  color:#4a5568;
-  line-height:1.8;
-  margin:0;
-}
-
-/* HIGHLIGHTS SECTION */
-.highlights-section{
-  padding:80px 40px;
-  background:linear-gradient(135deg, #fb372f 0%, #ff6b47 100%);
-  color:white;
-}
-
-.highlights-container{
-  max-width:1200px;
-  margin:0 auto;
-}
-
-.highlights-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
-  gap:30px;
-}
-
-.highlight-item{
-  background:rgba(255,255,255,0.15);
-  backdrop-filter:blur(10px);
-  padding:30px 25px;
-  border-radius:15px;
-  border:2px solid rgba(255,255,255,0.3);
-  transition:all 0.3s ease;
-  text-align:center;
-}
-
-.highlight-item:hover{
-  background:rgba(255,255,255,0.25);
-  transform:scale(1.05);
-}
-
-.highlight-icon{
-  font-size:45px;
-  margin-bottom:15px;
-}
-
-.highlight-item h4{
-  font-size:18px;
-  font-weight:700;
-  margin:0;
-}
-
-/* CAREER SECTION */
-.career-section{
-  padding:80px 40px;
-  background:#fff;
-}
-
-.career-container{
-  max-width:1200px;
-  margin:0 auto;
-}
-
-.career-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
-  gap:30px;
-  margin-top:50px;
-}
-
-.career-card{
-  background:linear-gradient(135deg, #f0f4ff 0%, #fff 100%);
-  padding:30px;
-  border-radius:15px;
-  border-left:5px solid #154ba8;
-  box-shadow:0 5px 20px rgba(0,0,0,0.08);
-  transition:all 0.3s ease;
-}
-
-.career-card:hover{
-  border-left-color:#ffd700;
-  transform:translateX(10px);
-  box-shadow:0 10px 35px rgba(0,0,0,0.12);
-}
-
-.career-card h4{
-  font-size:20px;
-  font-weight:700;
-  color:#154ba8;
-  margin-bottom:10px;
-}
-
-.career-card p{
-  font-size:15px;
-  color:#4a5568;
-  margin:0;
-}
-
-/* FOOTER */
-footer{
-  background:#154ba8;
-  color:white;
-  padding:30px 20px;
-  text-align:center;
-  font-size:16px;
-}
-
-/* MOBILE RESPONSIVE */
-@media(max-width:768px){
-  .navbar{
-    padding:15px 20px;
-  }
-
-  .nav-links{
-    position:absolute;
-    top:70px;
-    left:0;
-    width:100%;
-    background:white;
-    display:grid;
-    grid-template-columns:repeat(6, 1fr);
-    grid-template-rows:repeat(2, auto);
-    gap:0;
-    max-height:0;
-    overflow:hidden;
-    opacity:0;
-    transform:translateY(-10px);
-    transition:max-height 0.5s ease, opacity 0.4s ease, transform 0.4s ease;
-    box-shadow:0 5px 20px rgba(0,0,0,0.1);
-    z-index:999;
-  }
-
-  .nav-links.active{
-    max-height:400px;
-    opacity:1;
-    transform:translateY(0);
-  }
-
-  .nav-links a{
-    display:block;
-    padding:20px 15px;
-    text-align:center;
-    position:relative;
-  }
-
-  .nav-links a::after{
-    content:'';
-    position:absolute;
-    bottom:8px;
-    left:50%;
-    transform:translateX(-50%);
-    width:40px;
-    height:2px;
-    background:rgba(21,75,168,0.2);
-  }
-
-  .nav-links a:nth-child(1){
-    grid-column:1 / 3;
-    grid-row:1;
-  }
-
-  .nav-links a:nth-child(2){
-    grid-column:3 / 5;
-    grid-row:1;
-  }
-
-  .nav-links a:nth-child(3){
-    grid-column:5 / 7;
-    grid-row:1;
-  }
-
-  .nav-links a:nth-child(4){
-    grid-column:2 / 4;
-    grid-row:2;
-  }
-
-  .nav-links a:nth-child(5){
-    grid-column:4 / 6;
-    grid-row:2;
-  }
-
-  .nav-links a:hover{
-    color:#ffd700;
-  }
-
-  .menu-toggle{
-    display:block;
-    transition:0.4s;
-  }
-
-  .menu-toggle.active{
-    transform:rotate(90deg);
-  }
-
-  .hero-content h1{
-    font-size:36px;
-  }
-
-  .hero-content p{
-    font-size:18px;
-  }
-
-  .details-container{
-    flex-direction:column;
-  }
-
-  .enquiry-form-box{
-    flex:0 0 auto;
-    width:100%;
-    position:relative;
-    top:0;
-  }
-
-  .areas-grid{
-    grid-template-columns:1fr;
-  }
-
-  .course-description h2{
-    font-size:32px;
-  }
-
-  .training-grid{
-    grid-template-columns:1fr;
-  }
-
-  .career-grid{
-    grid-template-columns:1fr;
-  }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn Product Design with AI Tools at ISON Academy. Develop practical skills in product design, AI-assisted ideation, 3D modelling, visualization and prototyping.">
+    <meta name="theme-color" content="#071a35">
+
+    <title>Product Design with AI Tools | ISON Academy</title>
+
+    <link rel="stylesheet" href="{% static 'css/ison_inspired.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #071a35;
+            --navy-light: #102b50;
+            --blue: #1677e8;
+            --blue-dark: #0759bd;
+            --blue-light: #eaf3ff;
+            --white: #ffffff;
+            --text: #26364a;
+            --muted: #6b7a90;
+            --border: #e1e9f2;
+            --section-bg: #f5f8fc;
+            --shadow: 0 12px 35px rgba(7, 26, 53, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        textarea {
+            font: inherit;
+        }
+
+        .pd-section-container {
+            width: min(1160px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 45px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            color: var(--blue);
+            background: var(--blue-light);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(26px, 4vw, 38px);
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* NAVIGATION */
+
+        .pd-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            background: rgba(255,255,255,0.97);
+            box-shadow: 0 3px 18px rgba(7,26,53,0.07);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .pd-navbar-inner {
+            max-width: 1240px;
+            min-height: 82px;
+            padding: 12px 24px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .pd-logo img {
+            width: 165px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .pd-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .pd-nav-links a {
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 700;
+            transition: color 0.2s ease;
+        }
+
+        .pd-nav-links a:hover {
+            color: var(--blue);
+        }
+
+        .pd-nav-cta {
+            background: var(--blue);
+            color: white !important;
+            padding: 12px 19px;
+            border-radius: 7px;
+        }
+
+        .pd-nav-cta:hover {
+            background: var(--blue-dark);
+        }
+
+        .pd-menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 8px;
+            color: var(--navy);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .pd-hero {
+            position: relative;
+            isolation: isolate;
+            min-height: 590px;
+            display: flex;
+            align-items: center;
+            padding: 85px 0;
+            background:
+                linear-gradient(90deg, rgba(5,20,43,0.97) 0%, rgba(7,26,53,0.91) 48%, rgba(7,26,53,0.55) 100%),
+                url("{% static 'img/arc2.jpeg' %}") center/cover no-repeat;
+            overflow: hidden;
+        }
+
+        .pd-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(circle at 80% 20%, rgba(22,119,232,0.25), transparent 38%);
+        }
+
+        .pd-hero-content {
+            width: min(1160px, calc(100% - 40px));
+            margin: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .pd-hero-text {
+            max-width: 760px;
+        }
+
+        .pd-hero-label {
+            display: inline-block;
+            color: #a9d2ff;
+            background: rgba(22,119,232,0.18);
+            border: 1px solid rgba(169,210,255,0.25);
+            padding: 9px 17px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .pd-hero h1 {
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(34px, 5.5vw, 58px);
+            font-weight: 800;
+            line-height: 1.16;
+            margin: 0 0 22px;
+        }
+
+        .pd-hero h1 span {
+            color: #55a9ff;
+        }
+
+        .pd-hero-description {
+            color: rgba(255,255,255,0.83);
+            max-width: 720px;
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 32px;
+        }
+
+        .pd-hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .pd-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 13px 23px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 800;
+            transition: all 0.2s ease;
+        }
+
+        .pd-btn-primary {
+            color: white;
+            background: var(--blue);
+        }
+
+        .pd-btn-primary:hover {
+            color: white;
+            background: var(--blue-dark);
+            transform: translateY(-2px);
+        }
+
+        .pd-btn-outline {
+            color: white;
+            border: 1px solid rgba(255,255,255,0.55);
+            background: transparent;
+        }
+
+        .pd-btn-outline:hover {
+            color: var(--navy);
+            background: white;
+        }
+
+        /* COURSE META */
+
+        .pd-meta-section {
+            position: relative;
+            z-index: 5;
+            margin-top: -38px;
+            padding: 0 20px;
+        }
+
+        .pd-meta-grid {
+            max-width: 1050px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            background: white;
+            border-radius: 13px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .pd-meta-item {
+            padding: 25px 20px;
+            text-align: center;
+            border-right: 1px solid var(--border);
+        }
+
+        .pd-meta-item:last-child {
+            border-right: 0;
+        }
+
+        .pd-meta-item span {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            margin-bottom: 8px;
+        }
+
+        .pd-meta-item strong {
+            display: block;
+            color: var(--navy);
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        /* COURSE OVERVIEW */
+
+        .pd-details-section {
+            padding: 95px 0 85px;
+            background: white;
+        }
+
+        .pd-details-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.75fr);
+            gap: 45px;
+            align-items: start;
+        }
+
+        .pd-course-description h2 {
+            color: var(--navy);
+            font-family: 'Poppins', sans-serif;
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 22px;
+        }
+
+        .pd-course-description p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.95;
+            margin-bottom: 18px;
+        }
+
+        .pd-overview-points {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 32px;
+        }
+
+        .pd-overview-point {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .pd-overview-check {
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: var(--blue-light);
+            color: var(--blue);
+            border-radius: 50%;
+            font-weight: 900;
+        }
+
+        .pd-overview-point strong {
+            display: block;
+            color: var(--navy);
+            font-size: 13px;
+        }
+
+        .pd-overview-point small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* ENQUIRY FORM */
+
+        .pd-enquiry-box {
+            background: white;
+            padding: 30px;
+            border-radius: 13px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 105px;
+        }
+
+        .pd-enquiry-box h3 {
+            color: var(--navy);
+            font-family: 'Poppins', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .pd-enquiry-box > p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .pd-form-group {
+            margin-bottom: 16px;
+        }
+
+        .pd-form-group label {
+            display: block;
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .pd-form-group input,
+        .pd-form-group textarea {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            outline: none;
+            background: #fbfdff;
+            color: var(--text);
+            font-size: 13px;
+        }
+
+        .pd-form-group input:focus,
+        .pd-form-group textarea:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(22,119,232,0.1);
+        }
+
+        .pd-form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .pd-submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: 0;
+            border-radius: 7px;
+            color: white;
+            background: var(--blue);
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .pd-submit-btn:hover {
+            background: var(--blue-dark);
+        }
+
+        /* TRAINING MODES */
+
+        .pd-training-section {
+            padding: 85px 0;
+            background: var(--section-bg);
+        }
+
+        .pd-training-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .pd-training-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 24px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .pd-training-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .pd-training-icon {
+            width: 43px;
+            height: 43px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            color: var(--blue);
+            background: var(--blue-light);
+            border-radius: 9px;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .pd-training-card h3 {
+            color: var(--navy);
+            font-size: 15px;
+            font-weight: 800;
+            margin: 2px 0 7px;
+        }
+
+        .pd-training-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* KEY AREAS */
+
+        .pd-key-areas-section {
+            padding: 90px 0;
+            background: white;
+        }
+
+        .pd-areas-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .pd-area-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 25px 22px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            transition: all 0.2s ease;
+        }
+
+        .pd-area-card:hover {
+            border-color: #a9cefa;
+            box-shadow: var(--shadow);
+            transform: translateY(-3px);
+        }
+
+        .pd-area-number {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            color: var(--blue);
+            background: var(--blue-light);
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .pd-area-card h3 {
+            color: var(--navy);
+            font-size: 15px;
+            font-weight: 800;
+            line-height: 1.5;
+            margin: 0 0 9px;
+        }
+
+        .pd-area-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* COURSE HIGHLIGHTS */
+
+        .pd-highlights-section {
+            padding: 90px 0;
+            background: var(--navy);
+        }
+
+        .pd-highlights-section .section-heading h2 {
+            color: white;
+        }
+
+        .pd-highlights-section .section-heading p {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .pd-highlights-section .section-tag {
+            color: #a9d2ff;
+            background: rgba(22,119,232,0.2);
+        }
+
+        .pd-highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .pd-highlight-item {
+            padding: 25px 20px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.06);
+        }
+
+        .pd-highlight-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            color: #8bc3ff;
+            background: rgba(22,119,232,0.2);
+            border-radius: 9px;
+            font-size: 18px;
+            margin-bottom: 17px;
+        }
+
+        .pd-highlight-item h3 {
+            color: white;
+            font-size: 14px;
+            line-height: 1.6;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        /* CAREER OPPORTUNITIES */
+
+        .pd-career-section {
+            padding: 90px 0;
+            background: var(--section-bg);
+        }
+
+        .pd-career-intro {
+            max-width: 850px;
+            margin: 0 auto 35px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .pd-career-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .pd-career-card {
+            padding: 25px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+        }
+
+        .pd-career-card h3 {
+            color: var(--navy);
+            font-size: 15px;
+            font-weight: 800;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .pd-career-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .pd-future-scope {
+            margin-top: 40px;
+            padding: 30px;
+            border-radius: 12px;
+            background: white;
+            border-left: 4px solid var(--blue);
+        }
+
+        .pd-future-scope h3 {
+            color: var(--navy);
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 13px;
+        }
+
+        .pd-future-scope p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+            margin-bottom: 12px;
+        }
+
+        .pd-future-scope p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* WHO CAN JOIN */
+
+        .pd-eligibility-section {
+            padding: 90px 0;
+            background: white;
+        }
+
+        .pd-eligibility-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .pd-eligibility-card {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: white;
+        }
+
+        .pd-eligibility-check {
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            color: var(--blue);
+            background: var(--blue-light);
+            border-radius: 50%;
+            font-weight: 900;
+        }
+
+        .pd-eligibility-card strong {
+            color: var(--navy);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+
+        .pd-footer {
+            padding: 35px 20px;
+            background: #041226;
+            text-align: center;
+        }
+
+        .pd-footer p {
+            color: rgba(255,255,255,0.7);
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .pd-footer strong {
+            color: white;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 1024px) {
+            .pd-nav-links {
+                gap: 18px;
+            }
+
+            .pd-details-grid {
+                grid-template-columns: minmax(0, 1fr) minmax(280px, 0.8fr);
+                gap: 25px;
+            }
+
+            .pd-training-grid,
+            .pd-areas-grid,
+            .pd-career-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .pd-highlights-grid,
+            .pd-eligibility-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* MOBILE AND SMALL TABLET */
+
+        @media (max-width: 768px) {
+            .pd-navbar-inner {
+                min-height: 70px;
+                padding: 10px 18px;
+            }
+
+            .pd-logo img {
+                width: 145px;
+            }
+
+            .pd-menu-toggle {
+                display: block;
+            }
+
+            .pd-nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                padding: 18px 22px 22px;
+                background: white;
+                border-top: 1px solid var(--border);
+                box-shadow: 0 12px 20px rgba(7,26,53,0.1);
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+            }
+
+            .pd-nav-links.pd-nav-open {
+                display: flex;
+            }
+
+            .pd-nav-links a {
+                padding: 13px 4px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .pd-nav-links .pd-nav-cta {
+                text-align: center;
+                margin-top: 12px;
+                border-bottom: 0;
+            }
+
+            .pd-hero {
+                min-height: 520px;
+                padding: 75px 0;
+                background-position: 60% center;
+            }
+
+            .pd-hero-description {
+                font-size: 14px;
+            }
+
+            .pd-meta-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pd-meta-item {
+                border-right: 0;
+                border-bottom: 1px solid var(--border);
+                padding: 18px;
+            }
+
+            .pd-meta-item:last-child {
+                border-bottom: 0;
+            }
+
+            .pd-meta-section {
+                margin-top: -20px;
+            }
+
+            .pd-details-section,
+            .pd-training-section,
+            .pd-key-areas-section,
+            .pd-highlights-section,
+            .pd-career-section,
+            .pd-eligibility-section {
+                padding: 65px 0;
+            }
+
+            .pd-details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pd-enquiry-box {
+                position: static;
+            }
+
+            .pd-training-grid,
+            .pd-areas-grid,
+            .pd-career-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .pd-highlights-grid,
+            .pd-eligibility-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* MOBILE PHONES */
+
+        @media (max-width: 575px) {
+            .pd-section-container,
+            .pd-hero-content {
+                width: calc(100% - 32px);
+            }
+
+            .section-heading {
+                margin-bottom: 30px;
+            }
+
+            .section-heading h2 {
+                font-size: 27px;
+            }
+
+            .section-heading p {
+                font-size: 13px;
+            }
+
+            .pd-hero {
+                min-height: auto;
+                padding: 75px 0 90px;
+                background-position: 65% center;
+            }
+
+            .pd-hero h1 {
+                font-size: 35px;
+            }
+
+            .pd-hero-description {
+                font-size: 13px;
+                line-height: 1.8;
+            }
+
+            .pd-hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .pd-btn {
+                width: 100%;
+            }
+
+            .pd-meta-section {
+                padding: 0 16px;
+            }
+
+            .pd-meta-item strong {
+                font-size: 15px;
+            }
+
+            .pd-overview-points {
+                grid-template-columns: 1fr;
+            }
+
+            .pd-enquiry-box {
+                padding: 23px 18px;
+            }
+
+            .pd-training-grid,
+            .pd-areas-grid,
+            .pd-highlights-grid,
+            .pd-career-grid,
+            .pd-eligibility-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pd-training-card,
+            .pd-area-card {
+                padding: 20px 17px;
+            }
+
+            .pd-highlight-item {
+                padding: 22px;
+            }
+
+            .pd-future-scope {
+                padding: 23px 18px;
+            }
+        }
+
+        /* VERY SMALL PHONES */
+
+        @media (max-width: 360px) {
+            .pd-logo img {
+                width: 125px;
+            }
+
+            .pd-hero h1 {
+                font-size: 30px;
+            }
+
+            .pd-hero-label {
+                font-size: 10px;
+            }
+
+            .pd-meta-item {
+                padding: 15px;
+            }
+
+            .pd-enquiry-box {
+                padding: 20px 15px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- NAVBAR -->
-<nav class="navbar">
-  <a class="navbar-brand" href="../">
-    <img src="{% static '/img/isonpnglogo.png' %}" alt="Ison Academy">
-  </a>
-  
-  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
-  
-  <div class="nav-links" id="navMenu">
-    <a href="../">Home</a>
-    <a href="../courses">Courses</a>
-    <a href="../gallery">Gallery</a>
-    <a href="../about">About Us</a>
-    <a href="../contact">Contact</a>
-  </div>
+<!-- NAVIGATION -->
+<nav class="pd-navbar">
+    <div class="pd-navbar-inner">
+
+        <a href="../" class="pd-logo" aria-label="ISON Academy Home">
+            <img src="{% static 'img/isonpnglogo.png' %}" alt="ISON Academy Logo">
+        </a>
+
+        <button
+            class="pd-menu-toggle"
+            id="pdMenuToggle"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="pdNavMenu">
+            ☰
+        </button>
+
+        <div class="pd-nav-links" id="pdNavMenu">
+            <a href="../">Home</a>
+            <a href="../courses">Courses</a>
+            <a href="../gallery">Gallery</a>
+            <a href="../about">About Us</a>
+            <a href="../contact">Contact</a>
+            <a href="#pdEnquiryForm" class="pd-nav-cta">Enquire Now</a>
+        </div>
+
+    </div>
 </nav>
 
 <!-- HERO SECTION -->
-<section class="course-hero">
-  <div class="hero-content">
-    <h1>Product Design with AI Tools</h1>
-<p>
-  Product Design with AI Tools is a future-ready professional program that integrates core product design principles with advanced Artificial Intelligence technologies.
-  The course equips learners with practical skills to ideate, prototype, and visualize innovative products faster using AI-driven design tools.
-</p>
+<section class="pd-hero">
+    <div class="pd-hero-content">
 
-    
-    <div class="course-meta-box">
-      <div class="meta-item">
-        <span class="meta-icon">⏱️</span>
-        <span class="meta-text">Duration: 4 - 6 Months</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-icon">📚</span>
-        <span class="meta-text">150 - 200 Training Hours</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-icon">🎓</span>
-        <span class="meta-text">Professional Certificate</span>
-      </div>
-    </div>
-  </div>
-</section>
+        <div class="pd-hero-text">
 
-<!-- COURSE DETAILS SECTION -->
-<section class="course-details-section">
-  <div class="details-container">
-    
-    <div class="course-description">
-      <h2>About the Course</h2>
-     <p>
-  Product Design with AI Tools is a next-generation professional program that blends core product design principles with the power of Artificial Intelligence. The course provides a strong foundation in design thinking while introducing advanced AI-driven tools used in modern product design workflows.
-</p>
+            <span class="pd-hero-label">
+                Future-Ready Professional Program
+            </span>
 
-<p>
-  Learners will develop skills in ideation, concept development, prototyping, and product visualization using AI-assisted design technologies. The program demonstrates how AI enhances creativity, automates repetitive design tasks, and enables data-driven decision-making throughout the design process.
-</p>
+            <h1>
+                Product Design<br>
+                with <span>AI Tools</span>
+            </h1>
 
-<p>
-  By focusing on practical training and real-world product development scenarios, this course prepares students to design faster, innovate smarter, and deliver market-ready products. Graduates gain industry-relevant skills and portfolio-ready projects, positioning them for successful careers in product design and innovation.
-</p>
+            <p class="pd-hero-description">
+                Product Design with AI Tools is a future-ready professional
+                program that integrates core product design principles with
+                advanced Artificial Intelligence technologies. The course
+                equips learners with practical skills to ideate, prototype,
+                and visualize innovative products faster using AI-driven
+                design tools.
+            </p>
 
-    <!-- ENQUIRY FORM -->
-    <div class="enquiry-form-box">
-      <h3>Enquire Now</h3>
-      <form id="enquiryForm">
-        <div class="form-group">
-          <input type="text" id="name" class="form-control" placeholder="Your Name" required>
+            <div class="pd-hero-buttons">
+                <a href="#pdEnquiryForm" class="pd-btn pd-btn-primary">
+                    Enquire Now
+                </a>
+
+                <a href="#pdCourseDetails" class="pd-btn pd-btn-outline">
+                    Explore Course
+                </a>
+            </div>
+
         </div>
-        <div class="form-group">
-          <input type="email" id="email" class="form-control" placeholder="Your Email" required>
+
+    </div>
+</section>
+
+<!-- COURSE INFORMATION -->
+<section class="pd-meta-section">
+    <div class="pd-meta-grid">
+
+        <div class="pd-meta-item">
+            <span>Course Duration</span>
+            <strong>4–6 Months</strong>
         </div>
-        <div class="form-group">
-          <input type="tel" id="phone" class="form-control" placeholder="Phone Number" required>
+
+        <div class="pd-meta-item">
+            <span>Training Hours</span>
+            <strong>150–200 Hours</strong>
         </div>
-        <div class="form-group">
-          <textarea id="message" class="form-control" rows="4" placeholder="Your Message"></textarea>
+
+        <div class="pd-meta-item">
+            <span>Certification</span>
+            <strong>Professional Certificate</strong>
         </div>
-        <button type="submit" class="submit-btn">Submit Enquiry</button>
-      </form>
-    </div>
 
-  </div>
+    </div>
 </section>
 
-<!-- TRAINING MODE SECTION -->
-<section class="training-mode-section">
-  <div class="training-container">
-    <h2 class="section-title">Training Modes</h2>
-    <div class="training-grid">
+<!-- COURSE OVERVIEW SECTION -->
+<section class="pd-details-section" id="pdCourseDetails">
+    <div class="pd-section-container">
 
-      <div class="training-card">
-        <div class="training-icon">🏫</div>
-        <h4>Classroom Training</h4>
-      </div>
+        <div class="pd-details-grid">
 
-      <div class="training-card">
-        <div class="training-icon">💻</div>
-        <h4>Online Live Instructor-Led Sessions</h4>
-      </div>
+            <!-- COURSE DESCRIPTION -->
+            <div class="pd-course-description">
 
-      <div class="training-card">
-        <div class="training-icon">🔄</div>
-        <h4>Hybrid Mode (Classroom + Online)</h4>
-      </div>
+                <span class="section-tag">About the Program</span>
 
-      <div class="training-card">
-        <div class="training-icon">🧪</div>
-        <h4>Practical Product Design Lab Sessions</h4>
-      </div>
+                <h2>About the Course</h2>
 
-      <div class="training-card">
-        <div class="training-icon">🚀</div>
-        <h4>Real-Time Product Design Projects</h4>
-      </div>
+                <p>
+                    Product Design with AI Tools is a next-generation
+                    professional program that blends core product design
+                    principles with the power of Artificial Intelligence.
+                    The course provides a strong foundation in design
+                    thinking while introducing advanced AI-driven tools
+                    used in modern product design workflows.
+                </p>
+
+                <p>
+                    Learners will develop skills in ideation, concept
+                    development, prototyping, and product visualization
+                    using AI-assisted design technologies. The program
+                    demonstrates how AI enhances creativity, automates
+                    repetitive design tasks, and enables data-driven
+                    decision-making throughout the design process.
+                </p>
+
+                <p>
+                    By focusing on practical training and real-world
+                    product development scenarios, this course prepares
+                    students to design faster, innovate smarter, and
+                    deliver market-ready products. Graduates gain
+                    industry-relevant skills and portfolio-ready projects,
+                    positioning them for successful careers in product
+                    design and innovation.
+                </p>
+
+                <!-- LEARNING BENEFITS -->
+                <div class="pd-overview-points">
+
+                    <div class="pd-overview-point">
+                        <span class="pd-overview-check">✓</span>
+                        <div>
+                            <strong>AI-Assisted Design</strong>
+                            <small>Modern AI-powered design workflows</small>
+                        </div>
+                    </div>
+
+                    <div class="pd-overview-point">
+                        <span class="pd-overview-check">✓</span>
+                        <div>
+                            <strong>Practical Projects</strong>
+                            <small>Real-world product design experience</small>
+                        </div>
+                    </div>
+
+                    <div class="pd-overview-point">
+                        <span class="pd-overview-check">✓</span>
+                        <div>
+                            <strong>3D Visualization</strong>
+                            <small>Product modelling and rendering skills</small>
+                        </div>
+                    </div>
+
+                    <div class="pd-overview-point">
+                        <span class="pd-overview-check">✓</span>
+                        <div>
+                            <strong>Portfolio Development</strong>
+                            <small>Build professional design projects</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ENQUIRY FORM -->
+            <div class="pd-enquiry-box" id="pdEnquiryForm">
+
+                <h3>Start Your Journey</h3>
+
+                <p>
+                    Interested in Product Design with AI Tools?
+                    Submit your details and our academic team will
+                    contact you with course information.
+                </p>
+
+                <form id="enquiryForm">
+
+                    <div class="pd-form-group">
+                        <label for="name">Full Name *</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required>
+                    </div>
+
+                    <div class="pd-form-group">
+                        <label for="email">Email Address *</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required>
+                    </div>
+
+                    <div class="pd-form-group">
+                        <label for="phone">Mobile Number *</label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter your mobile number"
+                            autocomplete="tel"
+                            required>
+                    </div>
+
+                    <div class="pd-form-group">
+                        <label for="message">Your Message</label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            placeholder="Tell us what you would like to know about the course"></textarea>
+                    </div>
+
+                    <button type="submit" class="pd-submit-btn">
+                        Submit Enquiry
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
 
     </div>
-  </div>
 </section>
 
-<!-- KEY AREAS SECTION -->
-<section class="key-areas-section">
-  <div class="key-areas-container">
-    <h2 class="section-title">Key Areas of Training</h2>
-    
-    <div class="areas-grid">
-      
-      <div class="area-card">
-        <h3>Fundamentals of Product Design</h3>
-        <p>Design thinking, user-centered design, ergonomics, aesthetics, materials, and manufacturing basics.</p>
-      </div>
 
-      <div class="area-card">
-        <h3>Design Research & AI-Assisted Ideation</h3>
-        <p>User research, trend analysis, and AI-driven idea generation and concept validation.</p>
-      </div>
+<!-- TRAINING MODES SECTION -->
+<section class="pd-training-section">
 
-      <div class="area-card">
-        <h3>Concept Development & Sketching with AI</h3>
-        <p>AI-assisted sketching, form exploration, and rapid concept visualization.</p>
-      </div>
+    <div class="pd-section-container">
 
-      <div class="area-card">
-        <h3>3D Modeling & Parametric Design</h3>
-        <p>Creating intelligent 3D models using AI-enhanced and parametric design tools.</p>
-      </div>
+        <div class="section-heading">
 
-      <div class="area-card">
-        <h3>AI-Powered Visualization & Rendering</h3>
-        <p>High-quality product renders, animations, and presentation visuals.</p>
-      </div>
+            <span class="section-tag">Flexible Learning</span>
 
-      <div class="area-card">
-        <h3>Prototyping & Design Optimization</h3>
-        <p>Virtual prototyping, AI-driven design iterations, and performance optimization.</p>
-      </div>
+            <h2>Training Modes</h2>
 
-      <div class="area-card">
-        <h3>Sustainable & Smart Product Design</h3>
-        <p>AI tools for eco-friendly materials, lifecycle analysis, and smart product integration.</p>
-      </div>
+            <p>
+                Choose a learning format that suits your schedule and
+                learning preferences. Our training approach combines
+                structured instruction with practical design experience.
+            </p>
 
-      <div class="area-card">
-        <h3>Design Documentation & Automation</h3>
-        <p>Automated drawings, BOMs, and technical documentation.</p>
-      </div>
+        </div>
 
-      <div class="area-card">
-        <h3>Client Presentation & Portfolio Development</h3>
-        <p>Creating professional presentations and a strong product design portfolio.</p>
-      </div>
+        <div class="pd-training-grid">
+
+            <!-- MODE 1 -->
+            <div class="pd-training-card">
+
+                <div class="pd-training-icon">01</div>
+
+                <div>
+                    <h3>Classroom Training</h3>
+                    <p>
+                        Learn through instructor-led classroom sessions
+                        with direct guidance and interactive discussions.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- MODE 2 -->
+            <div class="pd-training-card">
+
+                <div class="pd-training-icon">02</div>
+
+                <div>
+                    <h3>Online Live Instructor-Led Sessions</h3>
+                    <p>
+                        Attend structured live online sessions with
+                        trainers and participate in interactive learning.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- MODE 3 -->
+            <div class="pd-training-card">
+
+                <div class="pd-training-icon">03</div>
+
+                <div>
+                    <h3>Hybrid Mode</h3>
+                    <p>
+                        Combine classroom learning and online sessions
+                        through a flexible learning approach.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- MODE 4 -->
+            <div class="pd-training-card">
+
+                <div class="pd-training-icon">04</div>
+
+                <div>
+                    <h3>Practical Product Design Lab Sessions</h3>
+                    <p>
+                        Develop practical skills through guided
+                        product design exercises and lab activities.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- MODE 5 -->
+            <div class="pd-training-card">
+
+                <div class="pd-training-icon">05</div>
+
+                <div>
+                    <h3>Real-Time Product Design Projects</h3>
+                    <p>
+                        Apply course concepts through practical
+                        product design projects and development tasks.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
 
     </div>
-  </div>
+
+</section>
+
+<!-- KEY AREAS OF TRAINING -->
+<section class="pd-key-areas-section">
+
+    <div class="pd-section-container">
+
+        <div class="section-heading">
+
+            <span class="section-tag">Course Curriculum</span>
+
+            <h2>Key Areas of Training</h2>
+
+            <p>
+                Develop a comprehensive understanding of modern product
+                design through essential design principles, AI-assisted
+                workflows, practical modelling and professional
+                visualization techniques.
+            </p>
+
+        </div>
+
+        <div class="pd-areas-grid">
+
+            <!-- AREA 1 -->
+            <div class="pd-area-card">
+
+                <div class="pd-area-number">01</div>
+
+                <div>
+                    <h3>Fundamentals of Product Design</h3>
+
+                    <p>
+                        Design thinking, user-centered design, ergonomics,
+                        aesthetics, materials, and manufacturing basics.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- AREA 2 -->
+            <div class="pd-area-card">
+
+                <div class="pd-area-number">02</div>
+
+                <div>
+                    <h3>Design Research &amp; AI-Assisted Ideation</h3>
+
+                    <p>
+                        User research, trend analysis, and AI-driven
+                        idea generation and concept validation.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- AREA 3 -->
+            <div class="pd-area-card">
+
+                <div class="pd-area-number">03</div>
+
+                <div>
+                    <h3>Concept Development &amp; Sketching with AI</h3>
+
+                    <p>
+                        AI-assisted sketching, form exploration,
+                        and rapid concept visualization.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- AREA 4 -->
+            <div class="pd-area-card">
+
+                <div class="pd-area-number">04</div>
+
+                <div>
+                    <h3>3D Modeling &amp; Parametric Design</h3>
+
+                    <p>
+                        Creating intelligent 3D models using
+                        AI-enhanced and parametric design tools.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- AREA 5 -->
+            <div class="pd-area-card">
+
+                <div class="pd-area-number">05</div>
+
+                <div>
+                    <h3>AI-Powered Visualization &amp; Rendering</h3>
+
+                    <p>
+                        High-quality product renders, animations,
+                        and presentation visuals.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- AREA 6 -->
+            <div class="pd-area-card">
+
+                <div class="pd-area-number">06</div>
+
+                <div>
+                    <h3>Prototyping &amp; Design Optimization</h3>
+
+                    <p>
+                        Virtual prototyping, AI-driven design
+                        iterations, and performance optimization.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- AREA 7 -->
+            <div class="pd-area-card">
+
+                <div class="pd-area-number">07</div>
+
+                <div>
+                    <h3>Sustainable &amp; Smart Product Design</h3>
+
+                    <p>
+                        AI tools for eco-friendly materials,
+                        lifecycle analysis, and smart product integration.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- AREA 8 -->
+            <div class="pd-area-card">
+
+                <div class="pd-area-number">08</div>
+
+                <div>
+                    <h3>Design Documentation &amp; Automation</h3>
+
+                    <p>
+                        Automated drawings, BOMs, and
+                        technical documentation.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- AREA 9 -->
+            <div class="pd-area-card">
+
+                <div class="pd-area-number">09</div>
+
+                <div>
+                    <h3>Client Presentation &amp; Portfolio Development</h3>
+
+                    <p>
+                        Creating professional presentations
+                        and a strong product design portfolio.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- COURSE HIGHLIGHTS -->
+<section class="pd-highlights-section">
+
+    <div class="pd-section-container">
+
+        <div class="section-heading">
+
+            <span class="section-tag">Why Choose This Program?</span>
+
+            <h2>Course Highlights</h2>
+
+            <p>
+                Build industry-relevant product design capabilities
+                through practical learning, modern AI tools and
+                professional development support.
+            </p>
+
+        </div>
+
+        <div class="pd-highlights-grid">
+
+            <div class="pd-highlight-item">
+                <div class="pd-highlight-icon">01</div>
+                <h3>Industry-Oriented, Future-Ready Curriculum</h3>
+            </div>
+
+            <div class="pd-highlight-item">
+                <div class="pd-highlight-icon">02</div>
+                <h3>Hands-on Training with Modern AI Product Design Tools</h3>
+            </div>
+
+            <div class="pd-highlight-item">
+                <div class="pd-highlight-icon">03</div>
+                <h3>Real-World Product Design Case Studies</h3>
+            </div>
+
+            <div class="pd-highlight-item">
+                <div class="pd-highlight-icon">04</div>
+                <h3>Faster Design Cycles with Improved Innovation</h3>
+            </div>
+
+            <div class="pd-highlight-item">
+                <div class="pd-highlight-icon">05</div>
+                <h3>Portfolio-Ready AI-Powered Product Designs</h3>
+            </div>
+
+            <div class="pd-highlight-item">
+                <div class="pd-highlight-icon">06</div>
+                <h3>Expert Trainers with Industry Experience</h3>
+            </div>
+
+            <div class="pd-highlight-item">
+                <div class="pd-highlight-icon">07</div>
+                <h3>Certification upon Successful Completion</h3>
+            </div>
+
+            <div class="pd-highlight-item">
+                <div class="pd-highlight-icon">08</div>
+                <h3>Career Guidance and Freelance Support</h3>
+            </div>
+
+        </div>
+
+    </div>
+
 </section>
 
 
-<!-- HIGHLIGHTS SECTION -->
-<section class="highlights-section">
-  <div class="highlights-container">
-    <h2 class="section-title" style="color:white;">Course Highlights</h2>
-    <div class="highlights-grid">
+<!-- CAREER OPPORTUNITIES -->
+<section class="pd-career-section">
 
-      <div class="highlight-item">
-        <div class="highlight-icon">🎯</div>
-        <h4>Industry-Oriented, Future-Ready Curriculum</h4>
-      </div>
+    <div class="pd-section-container">
 
-      <div class="highlight-item">
-        <div class="highlight-icon">🤖</div>
-        <h4>Hands-on Training with Modern AI Product Design Tools</h4>
-      </div>
+        <div class="section-heading">
 
-      <div class="highlight-item">
-        <div class="highlight-icon">📦</div>
-        <h4>Real-World Product Design Case Studies</h4>
-      </div>
+            <span class="section-tag">Build Your Career</span>
 
-      <div class="highlight-item">
-        <div class="highlight-icon">⚡</div>
-        <h4>Faster Design Cycles with Improved Innovation</h4>
-      </div>
+            <h2>Career Opportunities</h2>
 
-      <div class="highlight-item">
-        <div class="highlight-icon">📁</div>
-        <h4>Portfolio-Ready AI-Powered Product Designs</h4>
-      </div>
+            <p>
+                Apply your product design and AI skills across
+                different industries, professional roles and
+                independent design opportunities.
+            </p>
 
-      <div class="highlight-item">
-        <div class="highlight-icon">👨‍🏫</div>
-        <h4>Expert Trainers with Industry Experience</h4>
-      </div>
+        </div>
 
-      <div class="highlight-item">
-        <div class="highlight-icon">🎓</div>
-        <h4>Certification upon Successful Completion</h4>
-      </div>
+        <div class="pd-career-grid">
 
-      <div class="highlight-item">
-        <div class="highlight-icon">💼</div>
-        <h4>Career Guidance and Freelance Support</h4>
-      </div>
+            <!-- CAREER 1 -->
+            <div class="pd-career-card">
+
+                <h3>AI-Powered Product Designer</h3>
+
+                <p>
+                    Design innovative products using AI-driven
+                    ideation, modeling, and visualization tools.
+                </p>
+
+            </div>
+
+            <!-- CAREER 2 -->
+            <div class="pd-career-card">
+
+                <h3>Industrial Design Specialist</h3>
+
+                <p>
+                    Create functional and aesthetic product
+                    designs for manufacturing and production.
+                </p>
+
+            </div>
+
+            <!-- CAREER 3 -->
+            <div class="pd-career-card">
+
+                <h3>Product Visualization &amp; Rendering Expert</h3>
+
+                <p>
+                    Develop high-quality renders, animations,
+                    and product presentations.
+                </p>
+
+            </div>
+
+            <!-- CAREER 4 -->
+            <div class="pd-career-card">
+
+                <h3>UX/UI Product Designer</h3>
+
+                <p>
+                    Design user-centered digital and physical
+                    product experiences.
+                </p>
+
+            </div>
+
+            <!-- CAREER 5 -->
+            <div class="pd-career-card">
+
+                <h3>Design &amp; Innovation Consultant</h3>
+
+                <p>
+                    Provide creative and strategic design
+                    solutions for products and startups.
+                </p>
+
+            </div>
+
+            <!-- CAREER 6 -->
+            <div class="pd-career-card">
+
+                <h3>CAD &amp; Design Technologist</h3>
+
+                <p>
+                    Work with advanced CAD tools and AI
+                    workflows for product development.
+                </p>
+
+            </div>
+
+            <!-- CAREER 7 -->
+            <div class="pd-career-card">
+
+                <h3>Freelance Product Designer</h3>
+
+                <p>
+                    Work independently on diverse product
+                    design projects across global markets.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- FUTURE SCOPE -->
+        <div class="pd-future-scope">
+
+            <h3>Future Scope of Product Design with AI</h3>
+
+            <p>
+                Artificial Intelligence is reshaping product design
+                by enabling smarter, faster, and more user-focused
+                product development. With growing adoption of AI
+                across industries, skilled product designers enjoy
+                strong career opportunities globally.
+            </p>
+
+            <p>
+                With increasing demand across consumer products,
+                electronics, automotive, furniture, medical devices,
+                and startups, AI-skilled product designers have
+                excellent career prospects worldwide.
+            </p>
+
+        </div>
 
     </div>
-  </div>
+
 </section>
 
 
-<!-- CAREER OPPORTUNITIES SECTION -->
-<section class="career-section">
-  <div class="career-container">
+<!-- WHO CAN JOIN -->
+<section class="pd-eligibility-section">
 
-    <!-- Future Scope -->
-    <h2 class="section-title">Future Scope & Career Opportunities</h2>
+    <div class="pd-section-container">
 
-    <p style="text-align:center; font-size:18px; color:#4a5568; max-width:900px; margin:0 auto 40px;">
-      Artificial Intelligence is reshaping product design by enabling smarter, faster, and more user-focused
-      product development. With growing adoption of AI across industries, skilled product designers enjoy
-      strong career opportunities globally.
-    </p>
+        <div class="section-heading">
 
-    <div class="career-grid">
-      <div class="career-card">
-        <h4>AI-Powered Product Designer</h4>
-        <p>Design innovative products using AI-driven ideation, modeling, and visualization tools.</p>
-      </div>
+            <span class="section-tag">Who Should Enrol?</span>
 
-      <div class="career-card">
-        <h4>Industrial Design Specialist</h4>
-        <p>Create functional and aesthetic product designs for manufacturing and production.</p>
-      </div>
+            <h2>Who Can Join This Course?</h2>
 
-      <div class="career-card">
-        <h4>Product Visualization & Rendering Expert</h4>
-        <p>Develop high-quality renders, animations, and product presentations.</p>
-      </div>
+            <p>
+                This program is designed for individuals interested
+                in combining creativity, product development and
+                emerging AI technologies.
+            </p>
 
-      <div class="career-card">
-        <h4>UX/UI Product Designer</h4>
-        <p>Design user-centered digital and physical product experiences.</p>
-      </div>
+        </div>
 
-      <div class="career-card">
-        <h4>Design & Innovation Consultant</h4>
-        <p>Provide creative and strategic design solutions for products and startups.</p>
-      </div>
+        <div class="pd-eligibility-grid">
 
-      <div class="career-card">
-        <h4>CAD & Design Technologist</h4>
-        <p>Work with advanced CAD tools and AI workflows for product development.</p>
-      </div>
+            <div class="pd-eligibility-card">
+                <span class="pd-eligibility-check">✓</span>
+                <strong>Aspiring Product &amp; Industrial Designers</strong>
+            </div>
 
-      <div class="career-card">
-        <h4>Freelance Product Designer</h4>
-        <p>Work independently on diverse product design projects across global markets.</p>
-      </div>
+            <div class="pd-eligibility-card">
+                <span class="pd-eligibility-check">✓</span>
+                <strong>Engineering, Design &amp; Architecture Students</strong>
+            </div>
+
+            <div class="pd-eligibility-card">
+                <span class="pd-eligibility-check">✓</span>
+                <strong>Working Professionals Upgrading Design Skills</strong>
+            </div>
+
+            <div class="pd-eligibility-card">
+                <span class="pd-eligibility-check">✓</span>
+                <strong>Freelancers &amp; Entrepreneurs</strong>
+            </div>
+
+            <div class="pd-eligibility-card">
+                <span class="pd-eligibility-check">✓</span>
+                <strong>Startup Founders &amp; Innovators</strong>
+            </div>
+
+            <div class="pd-eligibility-card">
+                <span class="pd-eligibility-check">✓</span>
+                <strong>Anyone Passionate about Creativity &amp; Technology</strong>
+            </div>
+
+        </div>
+
     </div>
 
-    <p style="text-align:center; font-size:17px; color:#4a5568; max-width:950px; margin:40px auto 60px;">
-      With increasing demand across consumer products, electronics, automotive, furniture, medical devices,
-      and startups, AI-skilled product designers have excellent career prospects worldwide.
-    </p>
-
-    <!-- Who Can Join -->
-    <h2 class="section-title">Who Can Join</h2>
-
-    <div class="career-grid">
-      <div class="career-card">
-        <h4>Aspiring Product & Industrial Designers</h4>
-      </div>
-      <div class="career-card">
-        <h4>Engineering, Design & Architecture Students</h4>
-      </div>
-      <div class="career-card">
-        <h4>Working Professionals Upgrading Design Skills</h4>
-      </div>
-      <div class="career-card">
-        <h4>Freelancers & Entrepreneurs</h4>
-      </div>
-      <div class="career-card">
-        <h4>Startup Founders & Innovators</h4>
-      </div>
-      <div class="career-card">
-        <h4>Anyone Passionate about Creativity & Technology</h4>
-      </div>
-    </div>
-
-  </div>
 </section>
-
 
 <!-- FOOTER -->
-<footer>
-  © 2025 Ison Academy. All Rights Reserved.
+<footer class="pd-footer">
+
+    <p>
+        © 2026 <strong>ISON Academy</strong>.
+        All Rights Reserved.
+    </p>
+
 </footer>
 
+
+<!-- JAVASCRIPT -->
 <script>
-function toggleMenu() {
-  const menu = document.getElementById("navMenu");
-  const icon = document.querySelector(".menu-toggle");
+document.addEventListener("DOMContentLoaded", function () {
 
-  menu.classList.toggle("active");
-  icon.classList.toggle("active");
+    /* =====================================
+       MOBILE NAVIGATION
+    ===================================== */
 
-  icon.innerHTML = menu.classList.contains("active") ? "✖" : "☰";
-}
+    const menuToggle = document.getElementById("pdMenuToggle");
+    const navMenu = document.getElementById("pdNavMenu");
 
-// Close menu when clicking outside
-document.addEventListener('click', function(event) {
-  const navMenu = document.getElementById('navMenu');
-  const menuToggle = document.querySelector('.menu-toggle');
-  
-  if (!navMenu.contains(event.target) && !menuToggle.contains(event.target)) {
-    navMenu.classList.remove('active');
-    menuToggle.classList.remove('active');
-    menuToggle.innerHTML = "☰";
-  }
-});
+    if (menuToggle && navMenu) {
 
-// Close menu when clicking on a link
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', function() {
-    const navMenu = document.getElementById('navMenu');
-    const menuToggle = document.querySelector('.menu-toggle');
-    
-    navMenu.classList.remove('active');
-    menuToggle.classList.remove('active');
-    menuToggle.innerHTML = "☰";
-  });
-});
+        menuToggle.addEventListener("click", function () {
 
-// Form submission
-document.getElementById("enquiryForm").addEventListener("submit", function(e) {
-  e.preventDefault();
+            const isOpen = navMenu.classList.toggle("pd-nav-open");
 
-  let name = document.getElementById("name").value;
-  let email = document.getElementById("email").value;
-  let phone = document.getElementById("phone").value;
-  let message = document.getElementById("message").value;
+            menuToggle.textContent = isOpen ? "✕" : "☰";
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
 
-  let whatsappMessage = `New Enquiry - Architecture Design with AI:
-Name: ${name}
-Email: ${email}
-Phone: ${phone}
-Message: ${message}`;
+        });
 
-  let whatsappNumber = "917012707099";
-  let url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+        // Close menu after clicking a navigation link
+        navMenu.querySelectorAll("a").forEach(function (link) {
 
-  window.open(url, "_blank");
+            link.addEventListener("click", function () {
+
+                navMenu.classList.remove("pd-nav-open");
+                menuToggle.textContent = "☰";
+                menuToggle.setAttribute("aria-expanded", "false");
+
+            });
+
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener("click", function (event) {
+
+            if (
+                !navMenu.contains(event.target) &&
+                !menuToggle.contains(event.target)
+            ) {
+
+                navMenu.classList.remove("pd-nav-open");
+                menuToggle.textContent = "☰";
+                menuToggle.setAttribute("aria-expanded", "false");
+
+            }
+
+        });
+
+    }
+
+
+    /* =====================================
+       WHATSAPP ENQUIRY FORM
+    ===================================== */
+
+    const enquiryForm = document.getElementById("enquiryForm");
+
+    if (enquiryForm) {
+
+        enquiryForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const message = document.getElementById("message").value.trim();
+
+            // Basic validation
+            if (!name || !email || !phone) {
+
+                alert("Please fill in all required fields.");
+                return;
+
+            }
+
+            // WhatsApp business number
+            const whatsappNumber = "917012707099";
+
+            // Enquiry message
+            const whatsappMessage =
+                "New Enquiry - Product Design with AI Tools\n\n" +
+                "Name: " + name + "\n" +
+                "Email: " + email + "\n" +
+                "Phone: " + phone + "\n" +
+                "Course: Product Design with AI Tools\n" +
+                "Message: " + (message || "No additional message");
+
+            const whatsappURL =
+                "https://wa.me/" +
+                whatsappNumber +
+                "?text=" +
+                encodeURIComponent(whatsappMessage);
+
+            // Open WhatsApp
+            window.open(
+                whatsappURL,
+                "_blank",
+                "noopener,noreferrer"
+            );
+
+        });
+
+    }
+
 });
 </script>
 
 </body>
 </html>
+

@@ -2,998 +2,2213 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Structural Design with AI Tools – Ison Academy</title>
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-<style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-body{
-  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background:#f8f9fa;
-}
-
-/* NAVBAR */
-.navbar{
-  background:white;
-  box-shadow:0 2px 10px rgba(0,0,0,0.08);
-  padding:20px 50px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  position:fixed;
-  top:0;
-  left:0;
-  width:100%;
-  z-index:1000;
-}
-
-.navbar-brand img{
-  width:120px;
-}
-
-.nav-links{
-  display:flex;
-  gap:30px;
-  align-items:center;
-}
-
-.nav-links a{
-  color:#2d3748;
-  text-decoration:none;
-  font-weight:600;
-  font-size:16px;
-  transition:all 0.3s ease;
-  position:relative;
-}
-
-.nav-links a:hover{
-  color:#154ba8;
-}
-
-.nav-links a::after{
-  content:'';
-  position:absolute;
-  bottom:-5px;
-  left:0;
-  width:0;
-  height:2px;
-  background:#154ba8;
-  transition:width 0.3s ease;
-}
-
-.nav-links a:hover::after{
-  width:100%;
-}
-
-.menu-toggle{
-  display:none;
-  cursor:pointer;
-  font-size:28px;
-  color:#2d3748;
-  transition:0.3s;
-  user-select:none;
-}
-
-.menu-toggle.active{
-  color:#154ba8;
-}
-
-/* HERO SECTION WITH BACKGROUND IMAGE */
-.course-hero{
-  position:relative;
-  overflow:hidden;
-  padding:120px 0 80px;
-  margin-top:70px;
-  background:linear-gradient(135deg, rgba(21,75,168,0.9), rgba(13,58,122,0.85)), url("{% static 'img/arc2.jpeg' %}") center/cover no-repeat;
-  min-height:550px;
-  display:flex;
-  align-items:center;
-}
-
-.hero-content{
-  position:relative;
-  z-index:2;
-  max-width:1200px;
-  margin:0 auto;
-  padding:0 40px;
-  color:white;
-}
-
-.hero-content h1{
-  font-size:58px;
-  font-weight:900;
-  margin-bottom:25px;
-  text-shadow:2px 2px 4px rgba(0,0,0,0.3);
-  background:linear-gradient(to right, #fff, #ffd700);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-  background-clip:text;
-}
-
-.hero-content p{
-  font-size:20px;
-  line-height:1.7;
-  margin-bottom:35px;
-  max-width:850px;
-}
-
-.course-meta-box{
-  display:inline-block;
-  background:linear-gradient(135deg, rgba(251,55,47,0.25), rgba(255,215,0,0.2));
-  backdrop-filter:blur(15px);
-  padding:30px 40px;
-  border-radius:20px;
-  border:2px solid rgba(255,255,255,0.4);
-  box-shadow:0 10px 40px rgba(0,0,0,0.2);
-}
-
-.meta-item{
-  display:flex;
-  align-items:center;
-  gap:15px;
-  margin-bottom:15px;
-}
-
-.meta-item:last-child{
-  margin-bottom:0;
-}
-
-.meta-icon{
-  font-size:26px;
-  background:rgba(255,255,255,0.2);
-  padding:8px 12px;
-  border-radius:10px;
-}
-
-.meta-text{
-  font-size:18px;
-  font-weight:600;
-}
-
-/* COURSE DETAILS SECTION */
-.course-details-section{
-  padding:80px 40px;
-  background:linear-gradient(135deg, #fff 0%, #f0f4ff 100%);
-}
-
-.details-container{
-  max-width:1200px;
-  margin:0 auto;
-  display:flex;
-  gap:60px;
-  align-items:flex-start;
-}
-
-.course-description{
-  flex:1;
-}
-
-.course-description h2{
-  font-size:44px;
-  font-weight:900;
-  background:linear-gradient(135deg, #154ba8 0%, #fb372f 100%);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-  background-clip:text;
-  margin-bottom:30px;
-}
-
-.course-description p{
-  font-size:18px;
-  line-height:1.9;
-  color:#4a5568;
-  margin-bottom:25px;
-  text-align:justify;
-}
-
-/* ENQUIRY FORM */
-.enquiry-form-box{
-  flex:0 0 420px;
-  background:linear-gradient(135deg, #fb372f 0%, #ff6b47 100%);
-  padding:40px;
-  border-radius:20px;
-  box-shadow:0 10px 40px rgba(251,55,47,0.3);
-  position:sticky;
-  top:100px;
-}
-
-.enquiry-form-box h3{
-  font-size:30px;
-  font-weight:800;
-  color:white;
-  margin-bottom:25px;
-  text-align:center;
-}
-
-.form-group{
-  margin-bottom:20px;
-}
-
-.form-control{
-  width:100%;
-  padding:15px;
-  font-size:16px;
-  border:2px solid rgba(255,255,255,0.5);
-  border-radius:10px;
-  transition:all 0.3s ease;
-  background:rgba(255,255,255,0.95);
-}
-
-.form-control:focus{
-  border-color:#ffd700;
-  box-shadow:0 0 0 3px rgba(255,215,0,0.3);
-  outline:none;
-}
-
-.submit-btn{
-  width:100%;
-  padding:16px;
-  background:#154ba8;
-  color:white;
-  border:none;
-  font-size:18px;
-  font-weight:700;
-  border-radius:10px;
-  cursor:pointer;
-  transition:all 0.3s ease;
-}
-
-.submit-btn:hover{
-  background:#0d3a7a;
-  transform:translateY(-2px);
-  box-shadow:0 10px 30px rgba(21,75,168,0.5);
-}
-
-/* TRAINING MODE SECTION */
-.training-mode-section{
-  padding:60px 40px;
-  background:#fff;
-}
-
-.training-container{
-  max-width:1200px;
-  margin:0 auto;
-}
-
-.section-title{
-  text-align:center;
-  font-size:44px;
-  font-weight:900;
-  background:linear-gradient(135deg, #154ba8 0%, #fb372f 100%);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-  background-clip:text;
-  margin-bottom:50px;
-}
-
-.training-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
-  gap:25px;
-}
-
-.training-card{
-  background:linear-gradient(135deg, #154ba8 0%, #0d3a7a 100%);
-  padding:30px 25px;
-  border-radius:15px;
-  text-align:center;
-  color:white;
-  transition:all 0.3s ease;
-  box-shadow:0 5px 20px rgba(21,75,168,0.2);
-}
-
-.training-card:hover{
-  transform:translateY(-8px) scale(1.03);
-  box-shadow:0 15px 40px rgba(21,75,168,0.4);
-}
-
-.training-icon{
-  font-size:40px;
-  margin-bottom:15px;
-}
-
-.training-card h4{
-  font-size:18px;
-  font-weight:700;
-  margin:0;
-}
-
-/* KEY AREAS SECTION */
-.key-areas-section{
-  padding:80px 40px;
-  background:linear-gradient(135deg, #f0f4ff 0%, #fff 100%);
-}
-
-.key-areas-container{
-  max-width:1200px;
-  margin:0 auto;
-}
-
-.areas-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(380px, 1fr));
-  gap:35px;
-}
-
-.area-card{
-  background:white;
-  padding:35px 30px;
-  border-radius:20px;
-  box-shadow:0 8px 25px rgba(0,0,0,0.1);
-  transition:all 0.4s ease;
-  border-top:6px solid #fb372f;
-  position:relative;
-  overflow:hidden;
-}
-
-.area-card::before{
-  content:'';
-  position:absolute;
-  top:0;
-  left:-100%;
-  width:100%;
-  height:6px;
-  background:linear-gradient(90deg, #154ba8, #ffd700);
-  transition:left 0.4s ease;
-}
-
-.area-card:hover::before{
-  left:0;
-}
-
-.area-card:hover{
-  transform:translateY(-12px) rotate(1deg);
-  box-shadow:0 20px 50px rgba(0,0,0,0.15);
-}
-
-.area-card h3{
-  font-size:24px;
-  font-weight:800;
-  color:#154ba8;
-  margin-bottom:20px;
-  position:relative;
-  padding-bottom:10px;
-}
-
-.area-card h3::after{
-  content:'';
-  position:absolute;
-  bottom:0;
-  left:0;
-  width:50px;
-  height:3px;
-  background:#fb372f;
-}
-
-.area-card p{
-  font-size:16px;
-  color:#4a5568;
-  line-height:1.8;
-  margin:0;
-}
-
-/* HIGHLIGHTS SECTION */
-.highlights-section{
-  padding:80px 40px;
-  background:linear-gradient(135deg, #fb372f 0%, #ff6b47 100%);
-  color:white;
-}
-
-.highlights-container{
-  max-width:1200px;
-  margin:0 auto;
-}
-
-.highlights-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
-  gap:30px;
-}
-
-.highlight-item{
-  background:rgba(255,255,255,0.15);
-  backdrop-filter:blur(10px);
-  padding:30px 25px;
-  border-radius:15px;
-  border:2px solid rgba(255,255,255,0.3);
-  transition:all 0.3s ease;
-  text-align:center;
-}
-
-.highlight-item:hover{
-  background:rgba(255,255,255,0.25);
-  transform:scale(1.05);
-}
-
-.highlight-icon{
-  font-size:45px;
-  margin-bottom:15px;
-}
-
-.highlight-item h4{
-  font-size:18px;
-  font-weight:700;
-  margin:0;
-}
-
-/* CAREER SECTION */
-.career-section{
-  padding:80px 40px;
-  background:#fff;
-}
-
-.career-container{
-  max-width:1200px;
-  margin:0 auto;
-}
-
-.career-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
-  gap:30px;
-  margin-top:50px;
-}
-
-.career-card{
-  background:linear-gradient(135deg, #f0f4ff 0%, #fff 100%);
-  padding:30px;
-  border-radius:15px;
-  border-left:5px solid #154ba8;
-  box-shadow:0 5px 20px rgba(0,0,0,0.08);
-  transition:all 0.3s ease;
-}
-
-.career-card:hover{
-  border-left-color:#ffd700;
-  transform:translateX(10px);
-  box-shadow:0 10px 35px rgba(0,0,0,0.12);
-}
-
-.career-card h4{
-  font-size:20px;
-  font-weight:700;
-  color:#154ba8;
-  margin-bottom:10px;
-}
-
-.career-card p{
-  font-size:15px;
-  color:#4a5568;
-  margin:0;
-}
-
-/* FOOTER */
-footer{
-  background:#154ba8;
-  color:white;
-  padding:30px 20px;
-  text-align:center;
-  font-size:16px;
-}
-
-/* MOBILE RESPONSIVE */
-@media(max-width:768px){
-  .navbar{
-    padding:15px 20px;
-  }
-
-  .nav-links{
-    position:absolute;
-    top:70px;
-    left:0;
-    width:100%;
-    background:white;
-    display:grid;
-    grid-template-columns:repeat(6, 1fr);
-    grid-template-rows:repeat(2, auto);
-    gap:0;
-    max-height:0;
-    overflow:hidden;
-    opacity:0;
-    transform:translateY(-10px);
-    transition:max-height 0.5s ease, opacity 0.4s ease, transform 0.4s ease;
-    box-shadow:0 5px 20px rgba(0,0,0,0.1);
-    z-index:999;
-  }
-
-  .nav-links.active{
-    max-height:400px;
-    opacity:1;
-    transform:translateY(0);
-  }
-
-  .nav-links a{
-    display:block;
-    padding:20px 15px;
-    text-align:center;
-    position:relative;
-  }
-
-  .nav-links a::after{
-    content:'';
-    position:absolute;
-    bottom:8px;
-    left:50%;
-    transform:translateX(-50%);
-    width:40px;
-    height:2px;
-    background:rgba(21,75,168,0.2);
-  }
-
-  .nav-links a:nth-child(1){
-    grid-column:1 / 3;
-    grid-row:1;
-  }
-
-  .nav-links a:nth-child(2){
-    grid-column:3 / 5;
-    grid-row:1;
-  }
-
-  .nav-links a:nth-child(3){
-    grid-column:5 / 7;
-    grid-row:1;
-  }
-
-  .nav-links a:nth-child(4){
-    grid-column:2 / 4;
-    grid-row:2;
-  }
-
-  .nav-links a:nth-child(5){
-    grid-column:4 / 6;
-    grid-row:2;
-  }
-
-  .nav-links a:hover{
-    color:#ffd700;
-  }
-
-  .menu-toggle{
-    display:block;
-    transition:0.4s;
-  }
-
-  .menu-toggle.active{
-    transform:rotate(90deg);
-  }
-
-  .hero-content h1{
-    font-size:36px;
-  }
-
-  .hero-content p{
-    font-size:18px;
-  }
-
-  .details-container{
-    flex-direction:column;
-  }
-
-  .enquiry-form-box{
-    flex:0 0 auto;
-    width:100%;
-    position:relative;
-    top:0;
-  }
-
-  .areas-grid{
-    grid-template-columns:1fr;
-  }
-
-  .course-description h2{
-    font-size:32px;
-  }
-
-  .training-grid{
-    grid-template-columns:1fr;
-  }
-
-  .career-grid{
-    grid-template-columns:1fr;
-  }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Structural Design with AI Tools at ISON Academy. Learn structural engineering, AI-assisted analysis, RCC and steel design, BIM integration and design optimization.">
+    <meta name="theme-color" content="#071a35">
+
+    <title>Structural Design with AI Tools | ISON Academy</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           STRUCTURAL DESIGN WITH AI TOOLS
+           Fully standalone CSS
+           Unique prefix: sda-
+        ========================================= */
+
+        :root {
+            --sda-navy: #071a35;
+            --sda-navy-light: #102c50;
+            --sda-blue: #1677e8;
+            --sda-blue-light: #49a3ff;
+            --sda-red: #e84b46;
+            --sda-text: #26364a;
+            --sda-muted: #64748b;
+            --sda-bg: #f4f7fb;
+            --sda-white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body.sda-page {
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            color: var(--sda-text);
+            background: var(--sda-bg);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .sda-page img {
+            max-width: 100%;
+        }
+
+        .sda-page a {
+            text-decoration: none;
+        }
+
+        .sda-container {
+            width: min(1200px, calc(100% - 48px));
+            margin: 0 auto;
+        }
+
+        /* =========================================
+           NAVIGATION
+        ========================================= */
+
+        .sda-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px max(24px, calc((100% - 1200px) / 2));
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 3px 20px rgba(7, 26, 53, 0.08);
+            backdrop-filter: blur(12px);
+        }
+
+        .sda-navbar-brand {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .sda-navbar-brand img {
+            display: block;
+            width: 125px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .sda-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .sda-nav-links a {
+            position: relative;
+            color: #26364a;
+            font-size: 14px;
+            font-weight: 700;
+            transition: color 0.25s ease;
+        }
+
+        .sda-nav-links a:hover {
+            color: var(--sda-blue);
+        }
+
+        .sda-nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -7px;
+            width: 0;
+            height: 2px;
+            background: var(--sda-blue);
+            transition: width 0.25s ease;
+        }
+
+        .sda-nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .sda-menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border: 0;
+            border-radius: 8px;
+            background: #edf4ff;
+            color: var(--sda-navy);
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        /* =========================================
+           HERO SECTION
+        ========================================= */
+
+        .sda-hero {
+            position: relative;
+            min-height: 600px;
+            margin-top: 72px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    110deg,
+                    rgba(5, 22, 47, 0.96),
+                    rgba(13, 58, 122, 0.85),
+                    rgba(21, 75, 168, 0.48)
+                ),
+                url("{% static 'img/arc2.jpeg' %}") center/cover no-repeat;
+        }
+
+        .sda-hero-content {
+            position: relative;
+            z-index: 2;
+            width: min(1200px, calc(100% - 48px));
+            margin: 0 auto;
+            padding: 75px 0;
+            color: var(--sda-white);
+        }
+
+        .sda-hero-tag {
+            display: inline-block;
+            margin-bottom: 22px;
+            padding: 9px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #d7eaff;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .sda-hero h1 {
+            max-width: 900px;
+            margin: 0 0 22px;
+            background: linear-gradient(90deg, #ffffff, #b8dcff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: #ffffff;
+            font-size: clamp(36px, 5vw, 62px);
+            font-weight: 900;
+            line-height: 1.12;
+            letter-spacing: -1.5px;
+        }
+
+        .sda-hero-description {
+            max-width: 850px;
+            margin-bottom: 30px;
+            color: #e1edfb;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .sda-hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 36px;
+        }
+
+        .sda-btn-primary,
+        .sda-btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 49px;
+            padding: 13px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 800;
+            transition: all 0.25s ease;
+        }
+
+        .sda-btn-primary {
+            background: var(--sda-blue);
+            color: var(--sda-white);
+            border: 1px solid var(--sda-blue);
+        }
+
+        .sda-btn-primary:hover {
+            background: #075fc4;
+            color: var(--sda-white);
+            transform: translateY(-2px);
+        }
+
+        .sda-btn-outline {
+            color: var(--sda-white);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .sda-btn-outline:hover {
+            color: var(--sda-navy);
+            background: var(--sda-white);
+        }
+
+        /* =========================================
+           COURSE METADATA
+        ========================================= */
+
+        .sda-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            max-width: 850px;
+        }
+
+        .sda-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-height: 82px;
+            padding: 17px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.13);
+            backdrop-filter: blur(10px);
+        }
+
+        .sda-meta-icon {
+            display: flex;
+            flex: 0 0 42px;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.17);
+            font-size: 21px;
+        }
+
+        .sda-meta-text {
+            color: var(--sda-white);
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        /* =========================================
+           COMMON SECTION STYLES
+        ========================================= */
+
+        .sda-section-heading {
+            max-width: 780px;
+            margin: 0 auto 48px;
+            text-align: center;
+        }
+
+        .sda-section-tag {
+            display: inline-block;
+            margin-bottom: 12px;
+            color: var(--sda-blue);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .sda-section-heading h2 {
+            margin: 0 0 16px;
+            color: var(--sda-navy);
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 900;
+            line-height: 1.2;
+        }
+
+        .sda-section-heading p {
+            margin: 0;
+            color: var(--sda-muted);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        /* =========================================
+           COURSE OVERVIEW
+        ========================================= */
+
+        .sda-details-section {
+            padding: 90px 0;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f4ff 100%);
+        }
+
+        .sda-details-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 390px;
+            align-items: start;
+            gap: 50px;
+        }
+
+        .sda-course-description h2 {
+            margin: 0 0 28px;
+            color: var(--sda-navy);
+            font-size: 38px;
+            font-weight: 900;
+            line-height: 1.25;
+        }
+
+        .sda-course-description p {
+            margin-bottom: 21px;
+            color: #536277;
+            font-size: 16px;
+            line-height: 1.9;
+            text-align: justify;
+        }
+
+        /* =========================================
+           ENQUIRY FORM
+        ========================================= */
+
+        .sda-enquiry-box {
+            position: sticky;
+            top: 105px;
+            padding: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 17px;
+            background: linear-gradient(145deg, #102c50, #071a35);
+            box-shadow: 0 12px 35px rgba(7, 26, 53, 0.18);
+        }
+
+        .sda-enquiry-box h3 {
+            margin: 0 0 10px;
+            color: var(--sda-white);
+            font-size: 27px;
+            font-weight: 900;
+            text-align: center;
+        }
+
+        .sda-enquiry-subtitle {
+            margin-bottom: 25px;
+            color: #c4d7ed;
+            font-size: 13px;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        .sda-form-group {
+            margin-bottom: 17px;
+        }
+
+        .sda-form-group label {
+            display: block;
+            margin-bottom: 7px;
+            color: #e1edfb;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .sda-form-control {
+            display: block;
+            width: 100%;
+            min-height: 49px;
+            padding: 13px 14px;
+            border: 1px solid #dce5f0;
+            border-radius: 8px;
+            outline: none;
+            background: #ffffff;
+            color: var(--sda-text);
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .sda-form-control:focus {
+            border-color: var(--sda-blue-light);
+            box-shadow: 0 0 0 3px rgba(73, 163, 255, 0.18);
+        }
+
+        .sda-form-control::placeholder {
+            color: #9aa8b9;
+        }
+
+        textarea.sda-form-control {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .sda-submit-btn {
+            display: block;
+            width: 100%;
+            min-height: 51px;
+            padding: 13px 18px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--sda-blue);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .sda-submit-btn:hover {
+            background: #075fc4;
+            box-shadow: 0 8px 20px rgba(22, 119, 232, 0.25);
+            transform: translateY(-2px);
+        }
+
+        /* =========================================
+           TRAINING MODES
+        ========================================= */
+
+        .sda-training-section {
+            padding: 80px 0;
+            background: #ffffff;
+        }
+
+        .sda-training-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .sda-training-card {
+            min-height: 190px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 22px;
+            border: 1px solid #e1eaf5;
+            border-radius: 15px;
+            background: linear-gradient(145deg, #102c50, #071a35);
+            color: #ffffff;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(7, 26, 53, 0.12);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .sda-training-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(7, 26, 53, 0.2);
+        }
+
+        .sda-training-icon {
+            margin-bottom: 16px;
+            font-size: 38px;
+        }
+
+        .sda-training-card h3 {
+            margin: 0;
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 800;
+            line-height: 1.5;
+        }
+
+        /* =========================================
+           KEY AREAS / CURRICULUM
+        ========================================= */
+
+        .sda-key-areas-section {
+            padding: 90px 0;
+            background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 100%);
+        }
+
+        .sda-areas-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .sda-area-card {
+            position: relative;
+            overflow: hidden;
+            padding: 30px;
+            border: 1px solid #e7edf5;
+            border-top: 5px solid var(--sda-blue);
+            border-radius: 14px;
+            background: #ffffff;
+            box-shadow: 0 7px 24px rgba(7, 26, 53, 0.07);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .sda-area-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(7, 26, 53, 0.12);
+        }
+
+        .sda-area-card h3 {
+            position: relative;
+            margin: 0 0 16px;
+            padding-bottom: 13px;
+            color: var(--sda-navy);
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.4;
+        }
+
+        .sda-area-card h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 48px;
+            height: 3px;
+            border-radius: 3px;
+            background: var(--sda-blue);
+        }
+
+        .sda-area-card p {
+            margin: 0;
+            color: #536277;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* =========================================
+           COURSE HIGHLIGHTS
+        ========================================= */
+
+        .sda-highlights-section {
+            padding: 90px 0;
+            background: linear-gradient(125deg, #071a35, #123f75);
+            color: #ffffff;
+        }
+
+        .sda-highlights-section .sda-section-tag {
+            color: #8ec7ff;
+        }
+
+        .sda-highlights-section .sda-section-heading h2 {
+            color: #ffffff;
+        }
+
+        .sda-highlights-section .sda-section-heading p {
+            color: #c5d8ee;
+        }
+
+        .sda-highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .sda-highlight-item {
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 27px 22px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.09);
+            text-align: center;
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+
+        .sda-highlight-item:hover {
+            background: rgba(255, 255, 255, 0.16);
+            transform: translateY(-5px);
+        }
+
+        .sda-highlight-icon {
+            margin-bottom: 15px;
+            font-size: 37px;
+        }
+
+        .sda-highlight-item h3 {
+            margin: 0;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.6;
+        }
+
+        /* =========================================
+           CAREER AND ELIGIBILITY
+        ========================================= */
+
+        .sda-career-section {
+            padding: 90px 0;
+            background: #ffffff;
+        }
+
+        .sda-career-intro {
+            max-width: 920px;
+            margin: 0 auto 42px;
+            color: #536277;
+            font-size: 16px;
+            line-height: 1.9;
+            text-align: center;
+        }
+
+        .sda-career-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 23px;
+            margin-top: 35px;
+        }
+
+        .sda-career-card {
+            padding: 27px;
+            border: 1px solid #e5edf7;
+            border-left: 5px solid var(--sda-blue);
+            border-radius: 12px;
+            background: linear-gradient(145deg, #f0f4ff, #ffffff);
+            box-shadow: 0 5px 20px rgba(7, 26, 53, 0.06);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .sda-career-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(7, 26, 53, 0.11);
+        }
+
+        .sda-career-card h3 {
+            margin: 0 0 11px;
+            color: var(--sda-navy);
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1.5;
+        }
+
+        .sda-career-card p {
+            margin: 0;
+            color: #536277;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .sda-career-outlook {
+            max-width: 950px;
+            margin: 42px auto 65px;
+            padding: 25px 30px;
+            border: 1px solid #dce9fa;
+            border-radius: 12px;
+            background: #f0f6ff;
+            color: #536277;
+            font-size: 15px;
+            line-height: 1.9;
+            text-align: center;
+        }
+
+        .sda-career-outlook strong {
+            color: var(--sda-navy);
+        }
+
+        .sda-eligibility-heading {
+            margin-top: 70px;
+        }
+
+        .sda-eligibility-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 35px;
+        }
+
+        .sda-eligibility-card {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-height: 80px;
+            padding: 20px;
+            border: 1px solid #e5edf7;
+            border-radius: 11px;
+            background: #f8faff;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .sda-eligibility-card:hover {
+            border-color: var(--sda-blue);
+            transform: translateY(-3px);
+        }
+
+        .sda-eligibility-check {
+            display: flex;
+            flex: 0 0 30px;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #e5f1ff;
+            color: var(--sda-blue);
+            font-size: 16px;
+            font-weight: 900;
+        }
+
+        .sda-eligibility-card h3 {
+            margin: 0;
+            color: var(--sda-navy);
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.6;
+        }
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        .sda-footer {
+            padding: 30px 20px;
+            background: var(--sda-navy);
+            color: #dbe8f7;
+            text-align: center;
+        }
+
+        .sda-footer p {
+            margin: 0;
+            font-size: 13px;
+        }
+
+        /* =========================================
+           TABLET RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 1024px) {
+
+            .sda-navbar {
+                padding-left: 24px;
+                padding-right: 24px;
+            }
+
+            .sda-nav-links {
+                gap: 20px;
+            }
+
+            .sda-details-layout {
+                grid-template-columns: minmax(0, 1fr) 340px;
+                gap: 30px;
+            }
+
+            .sda-training-grid,
+            .sda-highlights-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .sda-career-grid,
+            .sda-eligibility-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .sda-hero {
+                min-height: 550px;
+            }
+        }
+
+        /* =========================================
+           MOBILE AND SMALL TABLET
+        ========================================= */
+
+        @media (max-width: 768px) {
+
+            .sda-container {
+                width: min(100% - 36px, 600px);
+            }
+
+            .sda-navbar {
+                padding: 12px 18px;
+            }
+
+            .sda-navbar-brand img {
+                width: 110px;
+            }
+
+            .sda-menu-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .sda-nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                width: 100%;
+                max-height: 0;
+                overflow: hidden;
+                background: #ffffff;
+                box-shadow: 0 12px 20px rgba(7, 26, 53, 0.1);
+                opacity: 0;
+                transition: max-height 0.35s ease, opacity 0.25s ease;
+            }
+
+            .sda-nav-links.sda-nav-open {
+                max-height: 360px;
+                padding: 8px 18px 16px;
+                opacity: 1;
+            }
+
+            .sda-nav-links a {
+                padding: 13px 8px;
+                border-bottom: 1px solid #edf1f6;
+            }
+
+            .sda-nav-links a::after {
+                display: none;
+            }
+
+            .sda-hero {
+                min-height: auto;
+                margin-top: 66px;
+            }
+
+            .sda-hero-content {
+                width: calc(100% - 36px);
+                padding: 65px 0;
+            }
+
+            .sda-hero h1 {
+                font-size: clamp(32px, 8vw, 44px);
+                letter-spacing: -0.8px;
+            }
+
+            .sda-hero-description {
+                font-size: 16px;
+                line-height: 1.7;
+            }
+
+            .sda-meta-grid {
+                grid-template-columns: 1fr;
+                max-width: 430px;
+            }
+
+            .sda-meta-item {
+                min-height: 65px;
+            }
+
+            .sda-details-section,
+            .sda-training-section,
+            .sda-key-areas-section,
+            .sda-highlights-section,
+            .sda-career-section {
+                padding: 65px 0;
+            }
+
+            .sda-details-layout {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .sda-course-description h2 {
+                font-size: 30px;
+            }
+
+            .sda-course-description p {
+                font-size: 15px;
+                text-align: left;
+            }
+
+            .sda-enquiry-box {
+                position: static;
+            }
+
+            .sda-training-grid,
+            .sda-areas-grid,
+            .sda-highlights-grid,
+            .sda-career-grid,
+            .sda-eligibility-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .sda-section-heading {
+                margin-bottom: 35px;
+            }
+
+            .sda-career-outlook {
+                margin-bottom: 45px;
+                padding: 22px;
+            }
+
+            .sda-eligibility-heading {
+                margin-top: 50px;
+            }
+        }
+
+        /* =========================================
+           SMALL MOBILE
+        ========================================= */
+
+        @media (max-width: 480px) {
+
+            .sda-container {
+                width: calc(100% - 30px);
+            }
+
+            .sda-hero-content {
+                width: calc(100% - 30px);
+                padding: 50px 0;
+            }
+
+            .sda-hero h1 {
+                font-size: 32px;
+            }
+
+            .sda-hero-description {
+                font-size: 15px;
+            }
+
+            .sda-hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .sda-btn-primary,
+            .sda-btn-outline {
+                width: 100%;
+            }
+
+            .sda-section-heading h2 {
+                font-size: 29px;
+            }
+
+            .sda-course-description h2 {
+                font-size: 27px;
+            }
+
+            .sda-enquiry-box {
+                padding: 23px 18px;
+            }
+
+            .sda-training-card {
+                min-height: 155px;
+                padding: 25px 18px;
+            }
+
+            .sda-area-card,
+            .sda-career-card {
+                padding: 23px 20px;
+            }
+
+            .sda-area-card h3 {
+                font-size: 18px;
+            }
+
+            .sda-career-card h3 {
+                font-size: 17px;
+            }
+
+            .sda-eligibility-card {
+                padding: 17px;
+            }
+        }
+
+        @media (max-width: 360px) {
+
+            .sda-hero h1 {
+                font-size: 28px;
+            }
+
+            .sda-meta-text {
+                font-size: 12px;
+            }
+
+            .sda-enquiry-box {
+                padding: 20px 15px;
+            }
+
+            .sda-area-card {
+                padding: 20px 16px;
+            }
+        }
+
+    </style>
 </head>
 
-<body>
+<body class="sda-page">
 
-<!-- NAVBAR -->
-<nav class="navbar">
-  <a class="navbar-brand" href="../">
-    <img src="{% static '/img/isonpnglogo.png' %}" alt="Ison Academy">
-  </a>
-  
-  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
-  
-  <div class="nav-links" id="navMenu">
-    <a href="../">Home</a>
-    <a href="../courses">Courses</a>
-    <a href="../gallery">Gallery</a>
-    <a href="../about">About Us</a>
-    <a href="../contact">Contact</a>
-  </div>
-</nav>
+    <!-- =========================================
+         NAVIGATION
+    ========================================= -->
 
-<!-- HERO SECTION -->
-<section class="course-hero">
-  <div class="hero-content">
-    <h1>Structural Design with AI Tools</h1>
-<p>
-Structural Design with AI Tools is an advanced, industry-oriented
- course that combines structural engineering expertise with Artificial
-  Intelligence to deliver accurate, efficient, and optimized designs for modern construction and global standards.
-</p>
+    <nav class="sda-navbar">
 
+        <a class="sda-navbar-brand" href="../" aria-label="ISON Academy Home">
+            <img
+                src="{% static 'img/isonpnglogo.png' %}"
+                alt="ISON Academy Logo"
+            >
+        </a>
 
-    
-    <div class="course-meta-box">
-      <div class="meta-item">
-        <span class="meta-icon">⏱️</span>
-        <span class="meta-text">Duration: 4 - 6 Months</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-icon">📚</span>
-        <span class="meta-text">150 - 200 Training Hours</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-icon">🎓</span>
-        <span class="meta-text">Professional Certificate</span>
-      </div>
-    </div>
-  </div>
-</section>
+        <button
+            type="button"
+            class="sda-menu-toggle"
+            id="sdaMenuToggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="sdaNavMenu"
+        >
+            ☰
+        </button>
 
-<!-- COURSE DETAILS SECTION -->
-<section class="course-details-section">
-  <div class="details-container">
-    
-    <div class="course-description">
-      <h2>About the Course</h2>
-<p>Structural Design with AI Tools is an advanced and industry-oriented training program that combines core structural engineering principles with the power of Artificial Intelligence. The course is designed to help learners understand modern structural design methodologies while leveraging AI-driven tools to enhance accuracy, efficiency, and design intelligence.</p>
- <p>The curriculum covers structural analysis, modeling, load calculations, design optimization, and technical documentation using AI-assisted software. Learners gain practical experience in designing safe and efficient structures, minimizing manual effort, reducing errors, and improving overall project quality through data-driven design approaches.</p> 
- <p>The program emphasizes modern construction practices, smart infrastructure development, and compliance with global engineering standards. By integrating AI into structural design workflows, students are well prepared for roles such as structural designer, design engineer, or AI-enabled structural professional in the evolving construction and infrastructure industry.</p>
-
-
-    <!-- ENQUIRY FORM -->
-    <div class="enquiry-form-box">
-      <h3>Enquire Now</h3>
-      <form id="enquiryForm">
-        <div class="form-group">
-          <input type="text" id="name" class="form-control" placeholder="Your Name" required>
+        <div class="sda-nav-links" id="sdaNavMenu">
+            <a href="../">Home</a>
+            <a href="../courses">Courses</a>
+            <a href="../gallery">Gallery</a>
+            <a href="../about">About Us</a>
+            <a href="../contact">Contact</a>
         </div>
-        <div class="form-group">
-          <input type="email" id="email" class="form-control" placeholder="Your Email" required>
+
+    </nav>
+
+
+    <!-- =========================================
+         HERO SECTION
+    ========================================= -->
+
+    <section class="sda-hero">
+
+        <div class="sda-hero-content">
+
+            <span class="sda-hero-tag">
+                Advanced Professional Training
+            </span>
+
+            <h1>Structural Design with AI Tools</h1>
+
+            <p class="sda-hero-description">
+                Structural Design with AI Tools is an advanced, industry-oriented
+                course that combines structural engineering expertise with
+                Artificial Intelligence to deliver accurate, efficient, and
+                optimized designs for modern construction and global standards.
+            </p>
+
+            <div class="sda-hero-actions">
+
+                <a href="#sdaEnquiryForm" class="sda-btn-primary">
+                    Enquire Now
+                </a>
+
+                <a href="#sdaCourseDetails" class="sda-btn-outline">
+                    Explore Course
+                </a>
+
+            </div>
+
+
+            <!-- COURSE METADATA -->
+
+            <div class="sda-meta-grid">
+
+                <div class="sda-meta-item">
+                    <span class="sda-meta-icon">⏱️</span>
+                    <span class="sda-meta-text">
+                        Duration: 4 - 6 Months
+                    </span>
+                </div>
+
+                <div class="sda-meta-item">
+                    <span class="sda-meta-icon">📚</span>
+                    <span class="sda-meta-text">
+                        150 - 200 Training Hours
+                    </span>
+                </div>
+
+                <div class="sda-meta-item">
+                    <span class="sda-meta-icon">🎓</span>
+                    <span class="sda-meta-text">
+                        Professional Certificate
+                    </span>
+                </div>
+
+            </div>
+
         </div>
-        <div class="form-group">
-          <input type="tel" id="phone" class="form-control" placeholder="Phone Number" required>
+
+    </section>
+    <!-- =========================
+     ABOUT THE COURSE & ENQUIRY
+========================= -->
+
+<section class="sda-details-section" id="sdaCourseDetails">
+    <div class="sda-container">
+
+        <div class="sda-details-layout">
+
+            <!-- ABOUT THE COURSE -->
+            <div class="sda-course-description">
+
+                <span class="sda-section-tag">PROGRAM OVERVIEW</span>
+
+                <h2>About the Course</h2>
+
+                <p>
+                    Structural Design with AI Tools is an advanced and
+                    industry-oriented training program that combines core
+                    structural engineering principles with the power of
+                    Artificial Intelligence. The course is designed to help
+                    learners understand modern structural design methodologies
+                    while leveraging AI-driven tools to enhance accuracy,
+                    efficiency, and design intelligence.
+                </p>
+
+                <p>
+                    The curriculum covers structural analysis, modeling,
+                    load calculations, design optimization, and technical
+                    documentation using AI-assisted software. Learners gain
+                    practical experience in designing safe and efficient
+                    structures, minimizing manual effort, reducing errors,
+                    and improving overall project quality through data-driven
+                    design approaches.
+                </p>
+
+                <p>
+                    The program emphasizes modern construction practices,
+                    smart infrastructure development, and compliance with
+                    global engineering standards. By integrating AI into
+                    structural design workflows, students are well prepared
+                    for roles such as structural designer, design engineer,
+                    or AI-enabled structural professional in the evolving
+                    construction and infrastructure industry.
+                </p>
+
+            </div>
+
+
+            <!-- ENQUIRY FORM -->
+            <div class="sda-enquiry-box" id="sdaEnquiryForm">
+
+                <span class="sda-section-tag">GET STARTED</span>
+
+                <h2>Enquire Now</h2>
+
+                <p class="sda-enquiry-subtitle">
+                    Interested in building your career in AI-enabled
+                    structural design? Submit your details and connect
+                    with our team.
+                </p>
+
+                <form id="sdaEnquiryFormElement">
+
+                    <div class="sda-form-group">
+                        <label for="sdaName">Full Name</label>
+                        <input
+                            type="text"
+                            id="sdaName"
+                            name="name"
+                            class="sda-form-control"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="sda-form-group">
+                        <label for="sdaEmail">Email Address</label>
+                        <input
+                            type="email"
+                            id="sdaEmail"
+                            name="email"
+                            class="sda-form-control"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="sda-form-group">
+                        <label for="sdaPhone">Phone Number</label>
+                        <input
+                            type="tel"
+                            id="sdaPhone"
+                            name="phone"
+                            class="sda-form-control"
+                            placeholder="Enter your phone number"
+                            autocomplete="tel"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="sda-form-group">
+                        <label for="sdaMessage">Your Message</label>
+                        <textarea
+                            id="sdaMessage"
+                            name="message"
+                            class="sda-form-control"
+                            rows="4"
+                            placeholder="Tell us about your learning goals (optional)"
+                        ></textarea>
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="sda-submit-btn"
+                    >
+                        Submit Enquiry
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                </form>
+
+            </div>
+
         </div>
-        <div class="form-group">
-          <textarea id="message" class="form-control" rows="4" placeholder="Your Message"></textarea>
+
+    </div>
+</section>
+
+
+
+<!-- =========================
+     TRAINING MODES
+========================= -->
+
+<section class="sda-training-section">
+
+    <div class="sda-container">
+
+        <div class="sda-section-heading">
+
+            <span class="sda-section-tag">FLEXIBLE LEARNING</span>
+
+            <h2>Training Modes</h2>
+
+            <p>
+                Choose a learning format that suits your schedule
+                and professional requirements.
+            </p>
+
         </div>
-        <button type="submit" class="submit-btn">Submit Enquiry</button>
-      </form>
+
+
+        <div class="sda-training-grid">
+
+
+            <!-- TRAINING MODE 1 -->
+            <div class="sda-training-card">
+
+                <div class="sda-training-icon">
+                    🏫
+                </div>
+
+                <h3>Classroom Training</h3>
+
+                <p>
+                    Learn through structured face-to-face sessions
+                    with direct trainer interaction and guided practice.
+                </p>
+
+            </div>
+
+
+            <!-- TRAINING MODE 2 -->
+            <div class="sda-training-card">
+
+                <div class="sda-training-icon">
+                    💻
+                </div>
+
+                <h3>Online Live Instructor-Led Sessions</h3>
+
+                <p>
+                    Attend interactive online sessions with expert
+                    guidance and real-time learning support.
+                </p>
+
+            </div>
+
+
+            <!-- TRAINING MODE 3 -->
+            <div class="sda-training-card">
+
+                <div class="sda-training-icon">
+                    🔄
+                </div>
+
+                <h3>Hybrid Mode (Classroom + Online)</h3>
+
+                <p>
+                    Combine classroom learning and online sessions
+                    for greater flexibility and convenience.
+                </p>
+
+            </div>
+
+
+            <!-- TRAINING MODE 4 -->
+            <div class="sda-training-card">
+
+                <div class="sda-training-icon">
+                    🛠️
+                </div>
+
+                <h3>Practical Lab Sessions</h3>
+
+                <p>
+                    Develop practical skills through software-based
+                    exercises, structural modeling and design practice.
+                </p>
+
+            </div>
+
+
+            <!-- TRAINING MODE 5 -->
+            <div class="sda-training-card">
+
+                <div class="sda-training-icon">
+                    🏗️
+                </div>
+
+                <h3>Real-Time Structural Design Projects</h3>
+
+                <p>
+                    Apply your knowledge through practical structural
+                    design projects based on real-world requirements.
+                </p>
+
+            </div>
+
+
+        </div>
+
     </div>
 
-  </div>
+</section>
+<!-- =========================
+     KEY AREAS OF TRAINING
+========================= -->
+
+<section class="sda-key-areas-section">
+
+    <div class="sda-container">
+
+        <div class="sda-section-heading">
+
+            <span class="sda-section-tag">WHAT YOU WILL LEARN</span>
+
+            <h2>Key Areas of Training</h2>
+
+            <p>
+                Develop practical structural engineering skills by
+                combining engineering fundamentals with modern
+                AI-assisted design workflows.
+            </p>
+
+        </div>
+
+
+        <div class="sda-areas-grid">
+
+
+            <!-- AREA 01 -->
+            <div class="sda-area-card">
+
+                <h3>
+                    <span>01.</span>
+                    Fundamentals of Structural Engineering
+                </h3>
+
+                <p>
+                    Structural systems, load concepts, RCC &amp; steel
+                    materials, design codes, and core principles.
+                </p>
+
+            </div>
+
+
+            <!-- AREA 02 -->
+            <div class="sda-area-card">
+
+                <h3>
+                    <span>02.</span>
+                    AI-Based Structural Analysis
+                </h3>
+
+                <p>
+                    Intelligent load calculations, automated analysis,
+                    and error reduction using AI tools.
+                </p>
+
+            </div>
+
+
+            <!-- AREA 03 -->
+            <div class="sda-area-card">
+
+                <h3>
+                    <span>03.</span>
+                    RCC Structural Design with AI Assistance
+                </h3>
+
+                <p>
+                    Design of slabs, beams, columns, footings, and
+                    staircases with AI-supported optimization.
+                </p>
+
+            </div>
+
+
+            <!-- AREA 04 -->
+            <div class="sda-area-card">
+
+                <h3>
+                    <span>04.</span>
+                    Steel Structure Design Using AI Tools
+                </h3>
+
+                <p>
+                    Industrial buildings, trusses, frames, and
+                    connection design with smart analysis.
+                </p>
+
+            </div>
+
+
+            <!-- AREA 05 -->
+            <div class="sda-area-card">
+
+                <h3>
+                    <span>05.</span>
+                    AI-Powered Modeling &amp; Simulation
+                </h3>
+
+                <p>
+                    Advanced 3D structural modeling, simulations,
+                    and structural behavior prediction.
+                </p>
+
+            </div>
+
+
+            <!-- AREA 06 -->
+            <div class="sda-area-card">
+
+                <h3>
+                    <span>06.</span>
+                    Seismic &amp; Wind Load Analysis
+                </h3>
+
+                <p>
+                    AI-based analysis for earthquake-resistant
+                    and wind-resistant structural design.
+                </p>
+
+            </div>
+
+
+            <!-- AREA 07 -->
+            <div class="sda-area-card">
+
+                <h3>
+                    <span>07.</span>
+                    Design Optimization &amp; Value Engineering
+                </h3>
+
+                <p>
+                    AI-driven optimization for material efficiency,
+                    cost control, and structural safety.
+                </p>
+
+            </div>
+
+
+            <!-- AREA 08 -->
+            <div class="sda-area-card">
+
+                <h3>
+                    <span>08.</span>
+                    Construction Drawings &amp; Detailing Automation
+                </h3>
+
+                <p>
+                    Automated structural drawings, reinforcement
+                    detailing, and bar bending schedules.
+                </p>
+
+            </div>
+
+
+            <!-- AREA 09 -->
+            <div class="sda-area-card">
+
+                <h3>
+                    <span>09.</span>
+                    Structural Safety, Quality Checks &amp; Compliance
+                </h3>
+
+                <p>
+                    AI-assisted design validation, code compliance
+                    checks, and quality assurance.
+                </p>
+
+            </div>
+
+
+            <!-- AREA 10 -->
+            <div class="sda-area-card">
+
+                <h3>
+                    <span>10.</span>
+                    Introduction to BIM &amp; AI Integration
+                </h3>
+
+                <p>
+                    Understanding AI-driven BIM workflows for
+                    multi-discipline structural coordination.
+                </p>
+
+            </div>
+
+
+            <!-- AREA 11 -->
+            <div class="sda-area-card">
+
+                <h3>
+                    <span>11.</span>
+                    Professional Portfolio Development
+                </h3>
+
+                <p>
+                    Creating an industry-ready portfolio with
+                    AI-powered structural design projects.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+<!-- =========================
+     COURSE HIGHLIGHTS
+========================= -->
+
+<section class="sda-highlights-section">
+
+    <div class="sda-container">
+
+        <div class="sda-section-heading">
+
+            <span class="sda-section-tag">WHY CHOOSE THIS PROGRAM</span>
+
+            <h2>Course Highlights</h2>
+
+            <p>
+                Gain practical knowledge, industry-relevant skills
+                and professional support to advance your career.
+            </p>
+
+        </div>
+
+
+        <div class="sda-highlights-grid">
+
+
+            <!-- HIGHLIGHT 1 -->
+            <div class="sda-highlight-item">
+
+                <div class="sda-highlight-icon">🚀</div>
+
+                <h3>Industry-Relevant, Future-Ready Curriculum</h3>
+
+            </div>
+
+
+            <!-- HIGHLIGHT 2 -->
+            <div class="sda-highlight-item">
+
+                <div class="sda-highlight-icon">🤖</div>
+
+                <h3>Hands-on Training with Modern AI Structural Tools</h3>
+
+            </div>
+
+
+            <!-- HIGHLIGHT 3 -->
+            <div class="sda-highlight-item">
+
+                <div class="sda-highlight-icon">🏗️</div>
+
+                <h3>Real-World Residential, Commercial &amp; Industrial Projects</h3>
+
+            </div>
+
+
+            <!-- HIGHLIGHT 4 -->
+            <div class="sda-highlight-item">
+
+                <div class="sda-highlight-icon">⚡</div>
+
+                <h3>Faster Design Workflows with Higher Accuracy</h3>
+
+            </div>
+
+
+            <!-- HIGHLIGHT 5 -->
+            <div class="sda-highlight-item">
+
+                <div class="sda-highlight-icon">🛡️</div>
+
+                <h3>Reduced Errors &amp; Improved Structural Safety</h3>
+
+            </div>
+
+
+            <!-- HIGHLIGHT 6 -->
+            <div class="sda-highlight-item">
+
+                <div class="sda-highlight-icon">📁</div>
+
+                <h3>Portfolio-Ready AI-Based Structural Designs</h3>
+
+            </div>
+
+
+            <!-- HIGHLIGHT 7 -->
+            <div class="sda-highlight-item">
+
+                <div class="sda-highlight-icon">👨‍🏫</div>
+
+                <h3>Expert Trainers with Industry Experience</h3>
+
+            </div>
+
+
+            <!-- HIGHLIGHT 8 -->
+            <div class="sda-highlight-item">
+
+                <div class="sda-highlight-icon">🎓</div>
+
+                <h3>Certification upon Successful Completion</h3>
+
+            </div>
+
+
+            <!-- HIGHLIGHT 9 -->
+            <div class="sda-highlight-item">
+
+                <div class="sda-highlight-icon">💼</div>
+
+                <h3>Career Guidance &amp; Freelance Support</h3>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
 </section>
 
-<!-- TRAINING MODE SECTION -->
-<section class="training-mode-section">
-  <div class="training-container">
-    <h2 class="section-title">Training Modes</h2>
-    <div class="training-grid">
 
-      <div class="training-card">
-        <div class="training-icon">🏫</div>
-        <h4>Classroom Training</h4>
-      </div>
 
-      <div class="training-card">
-        <div class="training-icon">💻</div>
-        <h4>Online Live Instructor-Led Sessions</h4>
-      </div>
+<!-- =========================
+     FUTURE SCOPE & CAREER
+========================= -->
 
-      <div class="training-card">
-        <div class="training-icon">🔄</div>
-        <h4>Hybrid Mode (Classroom + Online)</h4>
-      </div>
+<section class="sda-career-section">
 
-      <div class="training-card">
-        <div class="training-icon">🧪</div>
-        <h4>Practical Lab Sessions</h4>
-      </div>
+    <div class="sda-container">
 
-      <div class="training-card">
-        <div class="training-icon">🚀</div>
-        <h4>Real-Time Structural Design Projects</h4>
-      </div>
+        <div class="sda-section-heading">
+
+            <span class="sda-section-tag">BUILD YOUR FUTURE</span>
+
+            <h2>Future Scope &amp; Career Opportunities</h2>
+
+        </div>
+
+
+        <div class="sda-career-intro">
+
+            <p>
+                Artificial Intelligence is transforming structural
+                engineering by enabling smarter analysis, optimized
+                designs, and safer, more efficient structures.
+                This program prepares learners for advanced structural
+                roles using AI-driven design and analysis tools.
+            </p>
+
+        </div>
+
+
+        <div class="sda-career-grid">
+
+
+            <!-- CAREER 1 -->
+            <div class="sda-career-card">
+
+                <h3>AI-Enabled Structural Engineer</h3>
+
+                <p>
+                    Design and analyze structures using AI-powered
+                    structural analysis and optimization tools.
+                </p>
+
+            </div>
+
+
+            <!-- CAREER 2 -->
+            <div class="sda-career-card">
+
+                <h3>Structural Design Engineer</h3>
+
+                <p>
+                    Develop safe and efficient RCC and steel structural
+                    designs for buildings and infrastructure.
+                </p>
+
+            </div>
+
+
+            <!-- CAREER 3 -->
+            <div class="sda-career-card">
+
+                <h3>RCC &amp; Steel Design Specialist</h3>
+
+                <p>
+                    Specialize in reinforced concrete and steel structure
+                    design with AI-supported workflows.
+                </p>
+
+            </div>
+
+
+            <!-- CAREER 4 -->
+            <div class="sda-career-card">
+
+                <h3>Structural BIM Engineer</h3>
+
+                <p>
+                    Integrate structural design with BIM models for
+                    coordinated and clash-free construction.
+                </p>
+
+            </div>
+
+
+            <!-- CAREER 5 -->
+            <div class="sda-career-card">
+
+                <h3>Structural Analysis Consultant</h3>
+
+                <p>
+                    Provide expert analysis, validation, and optimization
+                    solutions for complex structures.
+                </p>
+
+            </div>
+
+
+            <!-- CAREER 6 -->
+            <div class="sda-career-card">
+
+                <h3>Design Technologist</h3>
+
+                <p>
+                    Apply advanced design technologies and AI tools
+                    to improve structural efficiency and safety.
+                </p>
+
+            </div>
+
+
+            <!-- CAREER 7 -->
+            <div class="sda-career-card">
+
+                <h3>Freelance Structural Designer</h3>
+
+                <p>
+                    Work independently on residential, commercial,
+                    and infrastructure structural projects.
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- CAREER OUTLOOK -->
+        <div class="sda-career-outlook">
+
+            <p>
+                <strong>Career Outlook:</strong>
+                With increasing demand for smart infrastructure,
+                high-rise buildings, and BIM-based construction,
+                AI-skilled structural engineers enjoy strong career
+                prospects in India and internationally.
+            </p>
+
+        </div>
+
+
+
+        <!-- =========================
+             WHO CAN JOIN
+        ========================= -->
+
+        <div class="sda-eligibility-heading">
+
+            <span class="sda-section-tag">YOUR NEXT STEP STARTS HERE</span>
+
+            <h2>Who Can Join This Course?</h2>
+
+            <p>
+                This program is suitable for learners and professionals
+                looking to develop skills in structural design and
+                emerging engineering technologies.
+            </p>
+
+        </div>
+
+
+        <div class="sda-eligibility-grid">
+
+
+            <!-- ELIGIBILITY 1 -->
+            <div class="sda-eligibility-card">
+
+                <span class="sda-eligibility-check">✓</span>
+
+                <h3>Civil Engineering Students &amp; Graduates</h3>
+
+            </div>
+
+
+            <!-- ELIGIBILITY 2 -->
+            <div class="sda-eligibility-card">
+
+                <span class="sda-eligibility-check">✓</span>
+
+                <h3>Diploma Holders in Civil Engineering</h3>
+
+            </div>
+
+
+            <!-- ELIGIBILITY 3 -->
+            <div class="sda-eligibility-card">
+
+                <span class="sda-eligibility-check">✓</span>
+
+                <h3>Working Structural &amp; Site Engineers</h3>
+
+            </div>
+
+
+            <!-- ELIGIBILITY 4 -->
+            <div class="sda-eligibility-card">
+
+                <span class="sda-eligibility-check">✓</span>
+
+                <h3>BIM Professionals &amp; Coordinators</h3>
+
+            </div>
+
+
+            <!-- ELIGIBILITY 5 -->
+            <div class="sda-eligibility-card">
+
+                <span class="sda-eligibility-check">✓</span>
+
+                <h3>Construction &amp; Infrastructure Professionals</h3>
+
+            </div>
+
+
+            <!-- ELIGIBILITY 6 -->
+            <div class="sda-eligibility-card">
+
+                <span class="sda-eligibility-check">✓</span>
+
+                <h3>Freelancers &amp; Consultants</h3>
+
+            </div>
+
+
+            <!-- ELIGIBILITY 7 -->
+            <div class="sda-eligibility-card">
+
+                <span class="sda-eligibility-check">✓</span>
+
+                <h3>Anyone Interested in Structural Design &amp; Technology</h3>
+
+            </div>
+
+
+        </div>
+
     </div>
-  </div>
+
 </section>
+<!-- =========================
+     FOOTER
+========================= -->
 
-<!-- KEY AREAS SECTION -->
-<section class="key-areas-section">
-  <div class="key-areas-container">
-    <h2 class="section-title">Key Areas of Training</h2>
+<footer class="sda-footer">
 
-    <div class="areas-grid">
+    <div class="sda-container">
 
-      <div class="area-card">
-        <h3>Fundamentals of Structural Engineering</h3>
-        <p>Structural systems, load concepts, RCC & steel materials, design codes, and core principles.</p>
-      </div>
+        <div class="sda-footer-content">
 
-      <div class="area-card">
-        <h3>AI-Based Structural Analysis</h3>
-        <p>Intelligent load calculations, automated analysis, and error reduction using AI tools.</p>
-      </div>
+            <!-- BRAND -->
+            <div class="sda-footer-brand">
 
-      <div class="area-card">
-        <h3>RCC Structural Design with AI Assistance</h3>
-        <p>Design of slabs, beams, columns, footings, and staircases with AI-supported optimization.</p>
-      </div>
+                <a href="../">
+                    <img
+                        src="{% static 'img/isonpnglogo.png' %}"
+                        alt="ISON Academy"
+                        loading="lazy"
+                    >
+                </a>
 
-      <div class="area-card">
-        <h3>Steel Structure Design Using AI Tools</h3>
-        <p>Industrial buildings, trusses, frames, and connection design with smart analysis.</p>
-      </div>
+                <p>
+                    Empowering learners with industry-relevant skills,
+                    practical training and career-focused education.
+                </p>
 
-      <div class="area-card">
-        <h3>AI-Powered Modeling & Simulation</h3>
-        <p>Advanced 3D structural modeling, simulations, and structural behavior prediction.</p>
-      </div>
-
-      <div class="area-card">
-        <h3>Seismic & Wind Load Analysis</h3>
-        <p>AI-based analysis for earthquake-resistant and wind-resistant structural design.</p>
-      </div>
-
-      <div class="area-card">
-        <h3>Design Optimization & Value Engineering</h3>
-        <p>AI-driven optimization for material efficiency, cost control, and structural safety.</p>
-      </div>
-
-      <div class="area-card">
-        <h3>Construction Drawings & Detailing Automation</h3>
-        <p>Automated structural drawings, reinforcement detailing, and bar bending schedules.</p>
-      </div>
-
-      <div class="area-card">
-        <h3>Structural Safety, Quality Checks & Compliance</h3>
-        <p>AI-assisted design validation, code compliance checks, and quality assurance.</p>
-      </div>
-
-      <div class="area-card">
-        <h3>Introduction to BIM & AI Integration</h3>
-        <p>Understanding AI-driven BIM workflows for multi-discipline structural coordination.</p>
-      </div>
-
-      <div class="area-card">
-        <h3>Professional Portfolio Development</h3>
-        <p>Creating an industry-ready portfolio with AI-powered structural design projects.</p>
-      </div>
-
-    </div>
-  </div>
-</section>
+            </div>
 
 
+            <!-- QUICK LINKS -->
+            <div class="sda-footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="../">Home</a>
+                <a href="../courses">Courses</a>
+                <a href="../about">About Us</a>
+                <a href="../gallery">Gallery</a>
+                <a href="../contact">Contact</a>
+
+            </div>
 
 
-<!-- HIGHLIGHTS SECTION -->
-<section class="highlights-section">
-  <div class="highlights-container">
-    <h2 class="section-title" style="color:white;">Course Highlights</h2>
-    <div class="highlights-grid">
+            <!-- COURSE INFORMATION -->
+            <div class="sda-footer-links">
 
-      <div class="highlight-item">
-        <div class="highlight-icon">🎯</div>
-        <h4>Industry-Relevant, Future-Ready Curriculum</h4>
-      </div>
+                <h3>Course Information</h3>
 
-      <div class="highlight-item">
-        <div class="highlight-icon">🤖</div>
-        <h4>Hands-on Training with Modern AI Structural Tools</h4>
-      </div>
+                <a href="#sdaCourseDetails">About the Course</a>
+                <a href="#sdaEnquiryForm">Enquire Now</a>
+                <a href="#sdaCourseDetails">Training Details</a>
 
-      <div class="highlight-item">
-        <div class="highlight-icon">🏗️</div>
-        <h4>Real-World Residential, Commercial & Industrial Projects</h4>
-      </div>
+            </div>
 
-      <div class="highlight-item">
-        <div class="highlight-icon">⚡</div>
-        <h4>Faster Design Workflows with Higher Accuracy</h4>
-      </div>
 
-      <div class="highlight-item">
-        <div class="highlight-icon">🛡️</div>
-        <h4>Reduced Errors & Improved Structural Safety</h4>
-      </div>
+            <!-- CONTACT -->
+            <div class="sda-footer-links">
 
-      <div class="highlight-item">
-        <div class="highlight-icon">📁</div>
-        <h4>Portfolio-Ready AI-Based Structural Designs</h4>
-      </div>
+                <h3>Get in Touch</h3>
 
-      <div class="highlight-item">
-        <div class="highlight-icon">👨‍🏫</div>
-        <h4>Expert Trainers with Industry Experience</h4>
-      </div>
+                <p>ISON Academy</p>
 
-      <div class="highlight-item">
-        <div class="highlight-icon">🎓</div>
-        <h4>Certification upon Successful Completion</h4>
-      </div>
+                <a href="tel:+918136818329">
+                    +91 81368 18329
+                </a>
 
-      <div class="highlight-item">
-        <div class="highlight-icon">💼</div>
-        <h4>Career Guidance & Freelance Support</h4>
-      </div>
+                <a href="https://www.isonacademy.com">
+                    www.isonacademy.com
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="sda-footer-bottom">
+
+            <p>
+                © 2026 ISON Academy. All Rights Reserved.
+            </p>
+
+            <p>
+                Learn Today. Lead Tomorrow.
+            </p>
+
+        </div>
 
     </div>
-  </div>
-</section>
 
-
-
-
-<!-- CAREER OPPORTUNITIES SECTION -->
-<section class="career-section">
-  <div class="career-container">
-
-    <!-- Future Scope -->
-    <h2 class="section-title">Future Scope & Career Opportunities</h2>
-
-    <p style="text-align:center; font-size:18px; color:#4a5568; max-width:900px; margin:0 auto 40px;">
-      Artificial Intelligence is transforming structural engineering by enabling smarter analysis,
-      optimized designs, and safer, more efficient structures. This program prepares learners for
-      advanced structural roles using AI-driven design and analysis tools.
-    </p>
-
-    <div class="career-grid">
-      <div class="career-card">
-        <h4>AI-Enabled Structural Engineer</h4>
-        <p>Design and analyze structures using AI-powered structural analysis and optimization tools.</p>
-      </div>
-
-      <div class="career-card">
-        <h4>Structural Design Engineer</h4>
-        <p>Develop safe and efficient RCC and steel structural designs for buildings and infrastructure.</p>
-      </div>
-
-      <div class="career-card">
-        <h4>RCC & Steel Design Specialist</h4>
-        <p>Specialize in reinforced concrete and steel structure design with AI-supported workflows.</p>
-      </div>
-
-      <div class="career-card">
-        <h4>Structural BIM Engineer</h4>
-        <p>Integrate structural design with BIM models for coordinated and clash-free construction.</p>
-      </div>
-
-      <div class="career-card">
-        <h4>Structural Analysis Consultant</h4>
-        <p>Provide expert analysis, validation, and optimization solutions for complex structures.</p>
-      </div>
-
-      <div class="career-card">
-        <h4>Design Technologist</h4>
-        <p>Apply advanced design technologies and AI tools to improve structural efficiency and safety.</p>
-      </div>
-
-      <div class="career-card">
-        <h4>Freelance Structural Designer</h4>
-        <p>Work independently on residential, commercial, and infrastructure structural projects.</p>
-      </div>
-    </div>
-
-    <p style="text-align:center; font-size:17px; color:#4a5568; max-width:950px; margin:40px auto 60px;">
-      With increasing demand for smart infrastructure, high-rise buildings, and BIM-based construction,
-      AI-skilled structural engineers enjoy strong career prospects in India and internationally.
-    </p>
-
-    <!-- Who Can Join -->
-    <h2 class="section-title">Who Can Join</h2>
-
-    <div class="career-grid">
-      <div class="career-card">
-        <h4>Civil Engineering Students & Graduates</h4>
-      </div>
-      <div class="career-card">
-        <h4>Diploma Holders in Civil Engineering</h4>
-      </div>
-      <div class="career-card">
-        <h4>Working Structural & Site Engineers</h4>
-      </div>
-      <div class="career-card">
-        <h4>BIM Professionals & Coordinators</h4>
-      </div>
-      <div class="career-card">
-        <h4>Construction & Infrastructure Professionals</h4>
-      </div>
-      <div class="career-card">
-        <h4>Freelancers & Consultants</h4>
-      </div>
-      <div class="career-card">
-        <h4>Anyone Interested in Structural Design & Technology</h4>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-
-
-
-<!-- FOOTER -->
-<footer>
-  © 2025 Ison Academy. All Rights Reserved.
 </footer>
 
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
 <script>
-function toggleMenu() {
-  const menu = document.getElementById("navMenu");
-  const icon = document.querySelector(".menu-toggle");
+document.addEventListener("DOMContentLoaded", function () {
 
-  menu.classList.toggle("active");
-  icon.classList.toggle("active");
+    /* =================================
+       MOBILE NAVIGATION
+    ================================= */
 
-  icon.innerHTML = menu.classList.contains("active") ? "✖" : "☰";
-}
+    const menuToggle = document.getElementById("sdaMenuToggle");
+    const navMenu = document.getElementById("sdaNavMenu");
 
-// Close menu when clicking outside
-document.addEventListener('click', function(event) {
-  const navMenu = document.getElementById('navMenu');
-  const menuToggle = document.querySelector('.menu-toggle');
-  
-  if (!navMenu.contains(event.target) && !menuToggle.contains(event.target)) {
-    navMenu.classList.remove('active');
-    menuToggle.classList.remove('active');
-    menuToggle.innerHTML = "☰";
-  }
-});
+    if (menuToggle && navMenu) {
 
-// Close menu when clicking on a link
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', function() {
-    const navMenu = document.getElementById('navMenu');
-    const menuToggle = document.querySelector('.menu-toggle');
-    
-    navMenu.classList.remove('active');
-    menuToggle.classList.remove('active');
-    menuToggle.innerHTML = "☰";
-  });
-});
+        menuToggle.addEventListener("click", function () {
 
-// Form submission
-document.getElementById("enquiryForm").addEventListener("submit", function(e) {
-  e.preventDefault();
+            const isOpen = navMenu.classList.toggle("sda-nav-open");
 
-  let name = document.getElementById("name").value;
-  let email = document.getElementById("email").value;
-  let phone = document.getElementById("phone").value;
-  let message = document.getElementById("message").value;
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
 
-  let whatsappMessage = `New Enquiry - Architecture Design with AI:
-Name: ${name}
-Email: ${email}
-Phone: ${phone}
-Message: ${message}`;
+            menuToggle.textContent = isOpen ? "✕" : "☰";
 
-  let whatsappNumber = "917012707099";
-  let url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+        });
 
-  window.open(url, "_blank");
+
+        // Close menu after selecting a navigation link
+        navMenu.querySelectorAll("a").forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                navMenu.classList.remove("sda-nav-open");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.textContent = "☰";
+
+            });
+
+        });
+
+
+        // Close menu when clicking outside
+        document.addEventListener("click", function (event) {
+
+            const clickedInsideMenu = navMenu.contains(event.target);
+            const clickedToggle = menuToggle.contains(event.target);
+
+            if (!clickedInsideMenu && !clickedToggle) {
+
+                navMenu.classList.remove("sda-nav-open");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.textContent = "☰";
+
+            }
+
+        });
+
+
+        // Reset mobile navigation when returning to desktop layout
+        window.addEventListener("resize", function () {
+
+            if (window.innerWidth > 768) {
+
+                navMenu.classList.remove("sda-nav-open");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.textContent = "☰";
+
+            }
+
+        });
+
+    }
+
+
+
+    /* =================================
+       ENQUIRY FORM - WHATSAPP
+    ================================= */
+
+    const enquiryForm = document.getElementById("sdaEnquiryFormElement");
+
+    if (enquiryForm) {
+
+        enquiryForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+
+            // Get form values
+            const name = document.getElementById("sdaName").value.trim();
+
+            const email = document.getElementById("sdaEmail").value.trim();
+
+            const phone = document.getElementById("sdaPhone").value.trim();
+
+            const message = document.getElementById("sdaMessage").value.trim();
+
+
+            // Basic validation
+            if (!name || !email || !phone) {
+
+                alert("Please fill in all required fields.");
+
+                return;
+
+            }
+
+
+            // Validate email format
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailPattern.test(email)) {
+
+                alert("Please enter a valid email address.");
+
+                return;
+
+            }
+
+
+            // Validate phone number
+            const phoneDigits = phone.replace(/\D/g, "");
+
+            if (phoneDigits.length < 7 || phoneDigits.length > 15) {
+
+                alert("Please enter a valid phone number.");
+
+                return;
+
+            }
+
+
+            // ISON Academy WhatsApp number
+            const whatsappNumber = "917012707099";
+
+
+            // Prepare enquiry message
+            const whatsappMessage =
+                "New Enquiry - Structural Design with AI Tools\n\n" +
+                "Name: " + name + "\n" +
+                "Email: " + email + "\n" +
+                "Phone: " + phone + "\n" +
+                "Course: Structural Design with AI Tools\n" +
+                "Message: " + (message || "Not provided");
+
+
+            // Encode message for WhatsApp
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+
+
+            // Open WhatsApp
+            const whatsappURL =
+                "https://wa.me/" +
+                whatsappNumber +
+                "?text=" +
+                encodedMessage;
+
+
+            window.open(
+                whatsappURL,
+                "_blank",
+                "noopener,noreferrer"
+            );
+
+        });
+
+    }
+
 });
 </script>
 
